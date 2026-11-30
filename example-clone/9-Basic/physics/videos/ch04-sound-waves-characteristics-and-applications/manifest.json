@@ -1,0 +1,153 @@
+{
+  "chapter": {
+    "id": 75835,
+    "sequence": 4,
+    "name": "Sound Waves: Characteristics and Applications"
+  },
+  "package": 67,
+  "subject": "physics",
+  "at": "2026-11-30T08:54:42.188Z",
+  "videos": [
+    {
+      "id": 129878,
+      "title": "Numericals Based on Relation between Wave Velocity (v), Frequency (n) and Wavelength (l)",
+      "tag": "Olympiad",
+      "duration": 417,
+      "file": "example-clone/9-Basic/physics/videos/ch04-sound-waves-characteristics-and-applications/57-numericals-based-on-relation-between-wave-velocity-v-frequency-n-and-wavelength-.mp4",
+      "bytes": 38257364,
+      "sha256": "c18e947dec91e8b60c6c880a15a558835d5c103065a959a4199422577af3e70a",
+      "resolution": "1920x1080",
+      "containerSeconds": 417.99,
+      "skipped": true,
+      "source": "CDN HLS (previously fetched)"
+    },
+    {
+      "id": 129879,
+      "title": "Numericals Based on Speed of Sound",
+      "tag": "Olympiad",
+      "duration": 359,
+      "file": "example-clone/9-Basic/physics/videos/ch04-sound-waves-characteristics-and-applications/58-numericals-based-on-speed-of-sound.mp4",
+      "bytes": 32329914,
+      "sha256": "10542659324fc16f4b5801f3ff976cafa6ecc705b4fd0c0f12680c00b69d6928",
+      "resolution": "1920x1080",
+      "containerSeconds": 359.15,
+      "skipped": true,
+      "source": "CDN HLS (previously fetched)"
+    }
+  ],
+  "ebooks": [
+    {
+      "id": 125541,
+      "title": "NSEJS (Physics)_Ch-7_Wave Motion and Sound",
+      "pages": 15,
+      "file": "example-clone/9-Basic/physics/ebooks/ch04-sound-waves-characteristics-and-applications/48-nsejs-physics-ch-7-wave-motion-and-sound.pdf",
+      "bytes": 7172133,
+      "password": "9oyZh/o6OGGwX3d6RGahV2ckxyg8WjAP",
+      "skipped": true,
+      "source": "https://d3vo8rtp78h2dc.cloudfront.net/Media/AssetLibrary/Ebook/16603/NSEJS-2026 (Phy-C-VIII, IX & X)_Ch-7_Wave Motion and Sound.pdf",
+      "decrypted": true
+    },
+    {
+      "id": 125545,
+      "title": "SOL-NSEJS (Physics)_Ch-7_Wave Motion and Sound",
+      "pages": 9,
+      "file": "example-clone/9-Basic/physics/ebooks/ch04-sound-waves-characteristics-and-applications/49-sol-nsejs-physics-ch-7-wave-motion-and-sound.pdf",
+      "bytes": 2492401,
+      "password": "RCRCZ2DCt3ru8LrNhEaxx+7J4WMc7GEc",
+      "skipped": true,
+      "source": "https://d3vo8rtp78h2dc.cloudfront.net/Media/AssetLibrary/Ebook/16610/SOL-NSEJS-2026 (Phy-C-VIII, IX & X)_Ch-7_Wave Motion and Sound.pdf",
+      "decrypted": true
+    },
+    {
+      "id": 126350,
+      "title": "FDN-09_Phy - Sound Waves-Characteristics and Applications",
+      "pages": 30,
+      "file": "example-clone/9-Basic/physics/ebooks/ch04-sound-waves-characteristics-and-applications/51-fdn-09-phy-sound-waves-characteristics-and-applications.pdf",
+      "bytes": 19764277,
+      "password": "SfrIi74lLyUniRPA6XGqxzgoDs47HbqU",
+      "skipped": true,
+      "source": "https://d3vo8rtp78h2dc.cloudfront.net/Media/AssetLibrary/Ebook/14690/CBSE26-IX-PHY-M-2_Ch-4_Sound Waves-Characteristics and Applications.pdf",
+      "decrypted": true
+    },
+    {
+      "id": 126896,
+      "title": "FDN-09_Phy - SOL-Sound Waves-Characteristics and Applications",
+      "pages": 14,
+      "file": "example-clone/9-Basic/physics/ebooks/ch04-sound-waves-characteristics-and-applications/52-fdn-09-phy-sol-sound-waves-characteristics-and-applications.pdf",
+      "bytes": 5808969,
+      "password": "iaOtFy+XLjiD/F3d8nmjoXcGG6+75MtF",
+      "skipped": true,
+      "source": "https://d3vo8rtp78h2dc.cloudfront.net/Media/AssetLibrary/Ebook/15689/SOL-CBSE26-IX-PHY-M-2_Ch-4_Sound Waves-Characteristics and Applications.pdf",
+      "decrypted": true
+    }
+  ],
+  "practice": [
+    {
+      "id": 86822,
+      "title": "JCAPS-01 - Sound (Class-09)",
+      "test_id": 15350,
+      "file": "01-jcaps-01-sound-class-09.html",
+      "files": [
+        "relative://01-jcaps-01-sound-class-09.html",
+        "relative://01-jcaps-01-sound-class-09.pdf"
+      ],
+      "questions": 5,
+      "bytes": 14940,
+      "attempt_id": "40f85b90-8fae-4712-adee-cae8012b2023"
+    },
+    {
+      "id": 90446,
+      "title": "JCAPS-02 - Sound (Class-09)",
+      "test_id": 19938,
+      "file": "01-jcaps-02-sound-class-09.html",
+      "files": [
+        "relative://01-jcaps-02-sound-class-09.html",
+        "relative://01-jcaps-02-sound-class-09.pdf"
+      ],
+      "questions": 5,
+      "bytes": 24986,
+      "attempt_id": "1f129376-f5d7-4416-8d1a-81ce812e7e38"
+    },
+    {
+      "id": 86821,
+      "title": "JCAPS-03 - Sound (Class-09)",
+      "test_id": 15355,
+      "file": "01-jcaps-03-sound-class-09.html",
+      "files": [
+        "relative://01-jcaps-03-sound-class-09.html",
+        "relative://01-jcaps-03-sound-class-09.pdf"
+      ],
+      "questions": 5,
+      "bytes": 14719,
+      "attempt_id": "3fb3de6a-fe98-477f-815e-f1c168c7877b"
+    },
+    {
+      "id": 109447,
+      "title": "NSO Assignment : Sound (Class-09)",
+      "test_id": 58871,
+      "file": "01-nso-assignment-sound-class-09.html",
+      "files": [
+        "relative://01-nso-assignment-sound-class-09.html",
+        "relative://01-nso-assignment-sound-class-09.pdf"
+      ],
+      "questions": 20,
+      "bytes": 57430,
+      "attempt_id": "d1ebcc77-c442-4bb1-9153-c0317808346e"
+    },
+    {
+      "id": 101067,
+      "title": "Micro Assignment-Sound",
+      "test_id": null,
+      "skipped": "no test_id",
+      "files": []
+    },
+    {
+      "id": 219670,
+      "title": "Adv. Level QB - Sound Waves-Characteristics and Applications",
+      "test_id": null,
+      "skipped": "no test_id",
+      "files": []
+    }
+  ],
+  "note": "trimmed example: 2 videos of 30, all 4 eBooks, all 4 practice papers of chapter 4"
+}

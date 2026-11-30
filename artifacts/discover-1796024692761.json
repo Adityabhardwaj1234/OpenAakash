@@ -1,0 +1,1739 @@
+{
+  "at": "2026-11-30T07:44:16.654Z",
+  "subject": "physics",
+  "chapterHint": "Sound Waves",
+  "steps": [
+    {
+      "label": "subject-page",
+      "at": "2026-11-30T07:44:30.680Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/student/home-adc0fc52527c9624.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/8685-f3b6562b6b127f8a.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2909-be4228469a88eee6.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/css/21985b433db14b8b.css",
+          "status": 200,
+          "type": "fetch",
+          "ct": "text/css; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/7763-16697b88f2e9e33c.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5141-af82121bc60510ab.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/6651-76c4cf50fe2fcef2.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/888-c9a62d46ed475776.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3122-87e925e19b332c55.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4008-b7f474032e9e409a.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2900-64d4d00ea5137253.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/798-1ab1cb1f888ba455.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/8685-f3b6562b6b127f8a.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5182-5218ed0488bfbcd0.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4288-6a05a0e8bd9b2346.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/student/home-adc0fc52527c9624.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/fonts/Gilroy-Bold.woff2",
+          "status": 200,
+          "type": "font",
+          "ct": "font/woff2",
+          "len": 44580
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "chapter-click",
+      "at": "2026-11-30T07:44:32.229Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 2083
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/images/no-courses.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 23370,
+          "h": {
+            "accept-ranges": "bytes",
+            "cache-control": "public, max-age=0",
+            "content-length": "23370",
+            "content-type": "image/png",
+            "etag": "W/\"5b4a-1a1f4abeb30\"",
+            "last-modified": "Thu, 19 Nov 2026 16:37:50 GMT",
+            "via": "1.1 73348af64360c624039124c7da04df3c.cloudfront.net (CloudFront)",
+            "x-amz-cf-id": "JJ7kcUMnKvUSlxrb930dzswXzEHDVywySarM3N3XeVm4h4LKrkyuag==",
+            "x-amz-cf-pop": "DEL54-P1",
+            "x-cache": "Miss from cloudfront"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/css/f3570bb42171dc46.css",
+          "status": 200,
+          "type": "fetch",
+          "ct": "text/css; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://cdnvc.netcoresmartech.com/vc/prod/wntoken.txt?ts=1796024670126",
+          "status": 200,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 33
+        },
+        {
+          "m": "GET",
+          "url": "https://cdnvc.netcoresmartech.com/vc/prod/wntoken_8b950e2d81dc8aa6352c7d3cb3361b9e.txt?ts=1796024670128",
+          "status": 403,
+          "type": "fetch",
+          "ct": "application/xml",
+          "len": 263
+        },
+        {
+          "m": "GET",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-R3FJZK7LXK",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": 182868
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject%20icon-round=Maths.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 25817,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "25817",
+            "content-type": "image/png",
+            "etag": "\"7150a2b333f425bb7ef8b78e453e338b\"",
+            "last-modified": "Fri, 12 Jan 2024 08:48:11 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "ijT+3qHs2R7w30gSO6Gsv3dE/rmN2ipNc9Ipxs1MbYCk7EE/eInP9AokCmKvNHd8HLjLJdgFtVu2+pCCV6XWrrWEKbAhr7gc",
+            "x-amz-request-id": "07YMFQTPBD3JV5XT",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject%20icon-round=Chemistry.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 29469,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "29469",
+            "content-type": "image/png",
+            "etag": "\"b1da1ce89f2a7ef8f3bf57b2bcc1dd62\"",
+            "last-modified": "Fri, 12 Jan 2024 08:47:59 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "5MBsG0KPXHai77vL/PLIRT3BLvCxGgeQpQJ2zhYE3eu6kQh9XSmlnQSWoU0HAdFEYQetJYzjPjYbAfGCrFV3uiLfX2dLtn7r",
+            "x-amz-request-id": "07YYB6Y7ZYHJPW1R",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject%20icon-round=Physics.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 32158,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "32158",
+            "content-type": "image/png",
+            "etag": "\"2e724226d6e540c1e1b803e9ef1ff052\"",
+            "last-modified": "Fri, 12 Jan 2024 08:53:34 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "PvlcJ4DPs9+SkNEGRBxM9F3Z/whLVFAiXWCK1ZqE5iUu1/6qIt5PWQhnxbI4g1w3ZY4RWjBCnYs01/T2ey61/AZwmka71dJI",
+            "x-amz-request-id": "07YW86193ESQ4F5T",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject%20icon-round=MAT.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 31388,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "31388",
+            "content-type": "image/png",
+            "etag": "\"533266d466b57169b3f2b34548258d17\"",
+            "last-modified": "Fri, 12 Jan 2024 08:50:57 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "miEEqzUrIeO+Dmp/jfK6iFjqavFZ4MS6SmKMSL2gYeebOWrbCujGrMpbXH2HubAGgSXNN44utI8swv5GGDi4c7ymZy4ThnpU",
+            "x-amz-request-id": "07YJVSZSKR44ZVBY",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject%20icon-round=English%20Language.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 32404,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "32404",
+            "content-type": "image/png",
+            "etag": "\"485a4fb24dd78a2e52d4abbb709f74ad\"",
+            "last-modified": "Fri, 12 Jan 2024 08:52:12 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "ZDA3IH/nIJAtxtXkSdmlgo23jE8Md+cqk0BPVmcJmLmGF+OaQgRACzSnSAVCMMkjdcdmRbkOakBZDcbq9aUo7xCgRTMj7rk/",
+            "x-amz-request-id": "3M7D5C9QC9GSHSG3",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+          "status": 200,
+          "body": "{\"data\":{\"chapters\":[{\"id\":76171,\"sequence\":1,\"name\":\"Describing Motion Around Us\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792035047666Motion.jpg\",\"asset_info\":{\"video\":{\"count\":58,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":8,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.061577935},{\"id\":76087,\"sequence\":2,\"name\":\"How Forces Affect Motion\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043143122Force and Laws of Motion.jpg\",\"asset_info\":{\"video\":{\"count\":25,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":75919,\"sequence\":3,\"name\":\"Work, Energy and Simple Machines\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":33,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":5,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.16391861},{\"id\":75835,\"sequence\":4,\"name\":\"Sound Waves: Characteristics and Applications\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":30,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":6,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":76006,\"sequence\":5,\"name\":\"Gravitation\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1754544352705Gravitation.jpg\",\"asset_info\":{\"video\":{\"count\":29,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":127388,\"sequence\":6,\"name\":\"Measurement\",\"asset_info\":{\"video\":{\"count\":0,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":0,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":100.0}]},\"message\":\"OK\"}"
+        }
+      ],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "tab:Video",
+      "at": "2026-11-30T07:44:35.359Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "tab:Videos",
+      "at": "2026-11-30T07:44:35.386Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "tab:eBook",
+      "at": "2026-11-30T07:44:35.405Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "tab:Ebooks",
+      "at": "2026-11-30T07:44:35.438Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "tab:E-Book",
+      "at": "2026-11-30T07:44:35.471Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "tab:e-Books",
+      "at": "2026-11-30T07:44:35.500Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "video-play",
+      "at": "2026-11-30T07:44:35.528Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject%20icon-round=Social%20Science.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 34105,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "34105",
+            "content-type": "image/png",
+            "etag": "\"779a3832694039bc520228d1a8a95343\"",
+            "last-modified": "Fri, 12 Jan 2024 08:54:01 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "b9t496CGiCbqOnKds6G5PtLbkerfcGoufZQsD4GNraUPIZa0UE3kW8VVjVSE0+jtWkgnawt5v4d9eYiNpMMTEqGO86bwNbkP",
+            "x-amz-request-id": "3M7EWYR1TDYX2TZR",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject%20icon-round=Biology.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 31014,
+          "h": {
+            "accept-ranges": "bytes",
+            "content-length": "31014",
+            "content-type": "image/png",
+            "etag": "\"52f6d0927e65ee3e05633e4998644789\"",
+            "last-modified": "Fri, 12 Jan 2024 08:50:29 GMT",
+            "server": "AmazonS3",
+            "x-amz-id-2": "ygqrGsdBVUumFtDsRkDpyXBGHMmDziSO8Ltb0+30T64EATK9eNmSFqucsLk94G/wMx2T8sL5sDes9IFxtXo7Syrc+Uyx/T3a",
+            "x-amz-request-id": "3M7E0PGP7ZPS458N",
+            "x-amz-server-side-encryption": "AES256"
+          }
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bi0h2v9244091740za200zd9244091740xf1&_p=1796024669825&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=13&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=2&tag_exp=115616986~115938466~115938468~120213116~120385423~120469145~120469153~121246026~121246034&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&en=app_started&_ee=1&ep.current_country_code=IN&ep.profile=student&ep.persona=regular&_et=7&up.class=10&up.stream=SOF%2CSOF&up.course=OY%20One%20Year%20Integrated%20Classroom%20Course%20for%20Olympiads%20NTSE%20Class%20X%2COY%20Phase%201%20Integrated%20Classroom%20Course%20for%20Olympiads%20and%20Class%20IX&up.batch_id=9W01&up.program_status=MATR%2CMATR&up.branch=DL699%2CDL699&up.academic_career=RCC%2CRCC&up.course_component=ONL%2CONL&up.term=2728%2C2627&up.course_id=723767%2C720460&up.psid_uuid=3252e364-1225-59e1-9868-38019c466249&tfd=11856",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bi0h2v9244091740za208zd9244091740xf1&_p=1796024669825&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=13&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=1&tag_exp=115616986~115938466~115938468~120213116~120385423~120469145~120469153~121246026~121246034&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&en=page_view&_ee=1&up.psid=00014243774&tfd=11829",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/v1/js-versioning?clientkey=ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG&siteid=8b950e2d81dc8aa6352c7d3cb3361b9e&rc=s&tk1=202610270006&tk2=1796024670128",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://cdnt.netcoresmartech.com/webactivity/ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript",
+          "len": 108
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-webpush.fabe4b30.chunk.js",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": 31272
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-onsite.0404cf99.chunk.js",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": 12281
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/dispatchngn",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bi0h2v9244091740za200zd9244091740xf1&_p=1796024669825&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=13&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=3&tag_exp=115616986~115938466~115938468~120213116~120385423~120469145~120469153~121246026~121246034&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&en=scroll&epn.percent_scrolled=90&_et=17&upn.package_id=67&up.language=en&tfd=16877",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    },
+    {
+      "label": "ebook-open",
+      "at": "2026-11-30T07:44:46.670Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 11580
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject%20icon-round=Physics.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 32158,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"2e724226d6e540c1e1b803e9ef1ff052\"",
+            "x-amz-request-id": "07YW86193ESQ4F5T",
+            "accept-ranges": "bytes",
+            "content-length": "32158",
+            "last-modified": "Fri, 12 Jan 2024 08:53:34 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "PvlcJ4DPs9+SkNEGRBxM9F3Z/whLVFAiXWCK1ZqE5iUu1/6qIt5PWQhnxbI4g1w3ZY4RWjBCnYs01/T2ey61/AZwmka71dJI"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject%20icon-round=Chemistry.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 29469,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"b1da1ce89f2a7ef8f3bf57b2bcc1dd62\"",
+            "x-amz-request-id": "07YYB6Y7ZYHJPW1R",
+            "accept-ranges": "bytes",
+            "content-length": "29469",
+            "last-modified": "Fri, 12 Jan 2024 08:47:59 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "5MBsG0KPXHai77vL/PLIRT3BLvCxGgeQpQJ2zhYE3eu6kQh9XSmlnQSWoU0HAdFEYQetJYzjPjYbAfGCrFV3uiLfX2dLtn7r"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject%20icon-round=Maths.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 25817,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"7150a2b333f425bb7ef8b78e453e338b\"",
+            "x-amz-request-id": "07YMFQTPBD3JV5XT",
+            "accept-ranges": "bytes",
+            "content-length": "25817",
+            "last-modified": "Fri, 12 Jan 2024 08:48:11 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "ijT+3qHs2R7w30gSO6Gsv3dE/rmN2ipNc9Ipxs1MbYCk7EE/eInP9AokCmKvNHd8HLjLJdgFtVu2+pCCV6XWrrWEKbAhr7gc"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject%20icon-round=Biology.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 31014,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"52f6d0927e65ee3e05633e4998644789\"",
+            "x-amz-request-id": "3M7E0PGP7ZPS458N",
+            "accept-ranges": "bytes",
+            "content-length": "31014",
+            "last-modified": "Fri, 12 Jan 2024 08:50:29 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "ygqrGsdBVUumFtDsRkDpyXBGHMmDziSO8Ltb0+30T64EATK9eNmSFqucsLk94G/wMx2T8sL5sDes9IFxtXo7Syrc+Uyx/T3a"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject%20icon-round=MAT.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 31388,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"533266d466b57169b3f2b34548258d17\"",
+            "x-amz-request-id": "07YJVSZSKR44ZVBY",
+            "accept-ranges": "bytes",
+            "content-length": "31388",
+            "last-modified": "Fri, 12 Jan 2024 08:50:57 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "miEEqzUrIeO+Dmp/jfK6iFjqavFZ4MS6SmKMSL2gYeebOWrbCujGrMpbXH2HubAGgSXNN44utI8swv5GGDi4c7ymZy4ThnpU"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject%20icon-round=English%20Language.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 32404,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"485a4fb24dd78a2e52d4abbb709f74ad\"",
+            "x-amz-request-id": "3M7D5C9QC9GSHSG3",
+            "accept-ranges": "bytes",
+            "content-length": "32404",
+            "last-modified": "Fri, 12 Jan 2024 08:52:12 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "ZDA3IH/nIJAtxtXkSdmlgo23jE8Md+cqk0BPVmcJmLmGF+OaQgRACzSnSAVCMMkjdcdmRbkOakBZDcbq9aUo7xCgRTMj7rk/"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject%20icon-round=Social%20Science.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 34105,
+          "h": {
+            "x-amz-server-side-encryption": "AES256",
+            "etag": "\"779a3832694039bc520228d1a8a95343\"",
+            "x-amz-request-id": "3M7EWYR1TDYX2TZR",
+            "accept-ranges": "bytes",
+            "content-length": "34105",
+            "last-modified": "Fri, 12 Jan 2024 08:54:01 GMT",
+            "content-type": "image/png",
+            "server": "AmazonS3",
+            "x-amz-id-2": "b9t496CGiCbqOnKds6G5PtLbkerfcGoufZQsD4GNraUPIZa0UE3kW8VVjVSE0+jtWkgnawt5v4d9eYiNpMMTEqGO86bwNbkP"
+          }
+        },
+        {
+          "m": "GET",
+          "url": "https://cdnt.netcoresmartech.com/webactivity/ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG.js",
+          "status": 304,
+          "type": "script",
+          "ct": "application/javascript",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-onsite.0404cf99.chunk.js",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": 12281
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/images/no-courses.png",
+          "status": 304,
+          "type": "image",
+          "ct": "",
+          "len": null,
+          "h": {
+            "accept-ranges": "bytes",
+            "cache-control": "public, max-age=0",
+            "etag": "W/\"5b4a-1a1f4abeb30\"",
+            "last-modified": "Thu, 19 Nov 2026 16:37:50 GMT",
+            "vary": "Accept-Encoding",
+            "via": "1.1 73348af64360c624039124c7da04df3c.cloudfront.net (CloudFront)",
+            "x-amz-cf-id": "SGFEb7xf7lYhnJOMpkdLlTCVYf_j7DdoQ2kVdIfknEZVQsToc3Xy7w==",
+            "x-amz-cf-pop": "DEL54-P1",
+            "x-cache": "Miss from cloudfront"
+          }
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 2083
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bi0h2v9244091740za200zd9244091740xf1&_p=1796024684303&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=14&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=2&tag_exp=115616986~115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785233&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&en=scroll&epn.percent_scrolled=90&_et=16&up.class=10&up.stream=SOF%2CSOF&up.course=OY%20One%20Year%20Integrated%20Classroom%20Course%20for%20Olympiads%20NTSE%20Class%20X%2COY%20Phase%201%20Integrated%20Classroom%20Course%20for%20Olympiads%20and%20Class%20IX&up.batch_id=9W01&up.program_status=MATR%2CMATR&up.branch=DL699%2CDL699&up.academic_career=RCC%2CRCC&up.course_component=ONL%2CONL&up.term=2728%2C2627&up.course_id=723767%2C720460&up.psid_uuid=3252e364-1225-59e1-9868-38019c466249&tfd=7883",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/",
+          "status": 200,
+          "body": "{\"data\":{\"packages\":[{\"id\":67,\"title\":\"Class 9 CBSE for Foundation\",\"package_ext_id\":\"SOF_09_CBSE Board_2023_Class09\",\"is_selected\":true,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":259,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"SOF CBSE Board-09-Physics\",\"subject_id\":22663,\"total_chapters\":6,\"progress_percentage\":0.05052485,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":260,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"SOF CBSE Board-09-Chemistry\",\"subject_id\":22664,\"total_chapters\":5,\"progress_percentage\":0.0068834494,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":262,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"SOF CBSE Board-09-Mathematics\",\"subject_id\":22665,\"total_chapters\":22,\"progress_percentage\":2.4869664,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":261,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"SOF CBSE Board-09-Biology\",\"subject_id\":22668,\"total_chapters\":11,\"progress_percentage\":0.0792762,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":283,\"slug\":\"mental ability\",\"subject_name\":\"Mental Ability\",\"name\":\"SOF CBSE Board-09-Mental Ability\",\"subject_id\":22669,\"total_chapters\":18,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject icon-round=MAT.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":265,\"slug\":\"english\",\"subject_name\":\"English\",\"name\":\"SOF CBSE Board-09-English\",\"subject_id\":22678,\"total_chapters\":17,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject icon-round=English Language.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":264,\"slug\":\"social science\",\"subject_name\":\"Social Science\",\"name\":\"SOF CBSE Board-09-Social Science\",\"subject_id\":22683,\"total_chapters\":35,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject icon-round=Social Science.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1}],\"languages\":[\"en\"],\"selected_language\":\"en\",\"exam_type\":\"Class09\",\"contains_flashcard\":true,\"class\":\"9\",\"stream\":\"SOF\"},{\"id\":189,\"title\":\"Class 09 for Olympiad-CBSE\",\"package_ext_id\":\"SOF_09_CBSE_2023_Junior Olympiad_189\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":688,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(NSEJS)\",\"subject_id\":22663,\"total_chapters\":28,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[9,9,10,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":719,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(INJSO)\",\"subject_id\":22663,\"total_chapters\":22,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":689,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(NSEJS)\",\"subject_id\":22664,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":720,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(INJSO)\",\"subject_id\":22664,\"total_chapters\":16,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":686,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics\",\"subject_id\":22665,\"total_chapters\":23,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"IOQM\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":687,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics(RMO)\",\"subject_id\":22665,\"total_chapters\":7,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"RMO/INMO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":690,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(NSEJS)\",\"subject_id\":22668,\"total_chapters\":17,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":721,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(INJSO)\",\"subject_id\":22668,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"olympiad\",\"contains_flashcard\":false,\"class\":\"9\",\"stream\":\"SOF\"},{\"id\":64,\"title\":\"Class 10 CBSE for Foundation\",\"package_ext_id\":\"SOF_10_CBSE Board_2023_Class10\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":244,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"SOF CBSE Board-10 Physics\",\"subject_id\":22663,\"total_chapters\":8,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":245,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"SOF CBSE Board-10 Chemistry\",\"subject_id\":22664,\"total_chapters\":6,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":246,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"SOF CBSE Board-10 Mathematics\",\"subject_id\":22665,\"total_chapters\":19,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":243,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"SOF CBSE Board-10 Biology\",\"subject_id\":22668,\"total_chapters\":11,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":247,\"slug\":\"mental ability\",\"subject_name\":\"Mental Ability\",\"name\":\"SOF CBSE Board-10 Mental Ability\",\"subject_id\":22669,\"total_chapters\":27,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject icon-round=MAT.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":248,\"slug\":\"english\",\"subject_name\":\"English\",\"name\":\"SOF CBSE Board-10 English\",\"subject_id\":22678,\"total_chapters\":19,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject icon-round=English Language.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":250,\"slug\":\"social science\",\"subject_name\":\"Social Science\",\"name\":\"SOF CBSE Board-10 Social Science\",\"subject_id\":22683,\"total_chapters\":25,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject icon-round=Social Science.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"Class10\",\"contains_flashcard\":true,\"class\":\"10\",\"stream\":\"SOF\"},{\"id\":188,\"title\":\"Class 10 for Olympiad-CBSE\",\"package_ext_id\":\"SOF_10_CBSE_2023_Junior Olympiad_188\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":688,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(NSEJS)\",\"subject_id\":22663,\"total_chapters\":28,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[9,9,10,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":719,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(INJSO)\",\"subject_id\":22663,\"total_chapters\":22,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":689,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(NSEJS)\",\"subject_id\":22664,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":720,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(INJSO)\",\"subject_id\":22664,\"total_chapters\":16,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":686,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics\",\"subject_id\":22665,\"total_chapters\":23,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"IOQM\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":687,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics(RMO)\",\"subject_id\":22665,\"total_chapters\":7,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"RMO/INMO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":690,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(NSEJS)\",\"subject_id\":22668,\"total_chapters\":17,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":721,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(INJSO)\",\"subject_id\":22668,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"olympiad\",\"contains_flashcard\":false,\"class\":\"10\",\"stream\":\"SOF\"}]},\"message\":\"OK\"}"
+        },
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+          "status": 200,
+          "body": "{\"data\":{\"chapters\":[{\"id\":76171,\"sequence\":1,\"name\":\"Describing Motion Around Us\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792035047666Motion.jpg\",\"asset_info\":{\"video\":{\"count\":58,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":8,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.061577935},{\"id\":76087,\"sequence\":2,\"name\":\"How Forces Affect Motion\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043143122Force and Laws of Motion.jpg\",\"asset_info\":{\"video\":{\"count\":25,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":75919,\"sequence\":3,\"name\":\"Work, Energy and Simple Machines\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":33,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":5,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.16391861},{\"id\":75835,\"sequence\":4,\"name\":\"Sound Waves: Characteristics and Applications\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":30,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":6,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":76006,\"sequence\":5,\"name\":\"Gravitation\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1754544352705Gravitation.jpg\",\"asset_info\":{\"video\":{\"count\":29,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":127388,\"sequence\":6,\"name\":\"Measurement\",\"asset_info\":{\"video\":{\"count\":0,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":0,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":100.0}]},\"message\":\"OK\"}"
+        }
+      ],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ],
+        "buttons": [
+          "Create Test\n+"
+        ]
+      }
+    }
+  ],
+  "videoClick": false,
+  "ebookClick": false
+}

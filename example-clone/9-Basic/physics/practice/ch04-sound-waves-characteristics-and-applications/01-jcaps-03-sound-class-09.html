@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JCAPS-03 - Sound (Class-09)</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2430;--muted:#68708a;--line:#e3e7f0;
+--brand:#5b4bff;--ok:#0f9d58;--soft:#eef0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);
+display:flex;align-items:center;gap:14px;padding:12px 22px}
+header h1{font-size:16px;margin:0;font-weight:650}
+header .meta{color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
+.wrap{display:grid;grid-template-columns:1fr 232px;gap:22px;max-width:1180px;margin:22px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.qnum{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;
+border-radius:8px;padding:2px 9px;font-size:12.5px;margin-right:8px}
+.qtext{font-size:15.5px;margin:6px 0 16px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;
+padding:10px 13px;margin:9px 0}
+.opt:hover{border-color:#c9cffb;background:#fafbff}
+.opt .k{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#f0f2f8;color:#515a75;
+display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px}
+.opt.correct{border-color:#b7e3c9;background:#f2fbf6}
+.opt.correct .k{background:var(--ok);color:#fff}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;
+padding:1px 6px;margin-left:6px}
+.hints{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:13.5px;color:#3a4257}
+.hints b{color:var(--brand)}
+aside{position:sticky;top:74px;align-self:start}
+.palette{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.palette h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.grid a{display:flex;align-items:center;justify-content:center;height:31px;border-radius:8px;
+background:#f4f6fb;color:#39405a;text-decoration:none;font-weight:600;font-size:12.5px}
+.grid a:hover{background:var(--brand);color:#fff}
+.bar{margin-top:12px;font-size:12.5px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto 40px;padding:0 18px;color:var(--muted);font-size:12px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}}
+</style></head><body>
+<header><h1>JCAPS-03 - Sound (Class-09)</h1><div class="meta">Physics &middot; Chapter Sound Waves: Characteristics and Applications<br>5 questions</div></header>
+<div class="wrap"><main>
+<section class="card" id="q1"><div class="qtext"><span class="qnum">Q1</span><span class="tag">M</span><p><span style="color:black;">Which of the following statement is incorrect?</span></p></div><div class="opt"><div class="k">A</div><div class="o"><p><span style="color:black;">Loudness depends on amplitude</span></p></div></div><div class="opt"><div class="k">B</div><div class="o"><p><span style="color:black;">Pitch depends on frequency</span></p></div></div><div class="opt"><div class="k">C</div><div class="o"><p><span style="color:black;">SI unit of intensity W/m</span><sup>2</sup></p></div></div><div class="opt correct"><div class="k">D</div><div class="o"><p><span style="color:black;">The intensity of sound is inversely proportional to the density of the medium</span></p></div></div><div class="hints"><b>AI hints</b><ol><li>Review the definitions of loudness, pitch, and intensity to identify any discrepancies in the statements provided.</li><li>Loudness is related to amplitude, while pitch is related to frequency. The SI unit of intensity is indeed W/m², but consider how intensity relates to medium density.</li><li>Focus on the relationship between sound intensity and medium density. Analyze each statement carefully to find the one that contradicts established principles.</li></ol></div></section>
+<section class="card" id="q2"><div class="qtext"><span class="qnum">Q2</span><span class="tag">M</span><p><span style="color:black;">A girl stands at a distance of 170 m in front of a high wall and claps. What will be the time interval when she hears its echo? [Speed of sound = 340 m/s]</span></p></div><div class="opt correct"><div class="k">A</div><div class="o"><p><span style="color:black;">1 s</span></p></div></div><div class="opt"><div class="k">B</div><div class="o"><p><span style="color:black;">2 s</span></p></div></div><div class="opt"><div class="k">C</div><div class="o"><p><span style="color:black;">1.5 s</span></p></div></div><div class="opt"><div class="k">D</div><div class="o"><p><span style="color:black;">0.5 s</span></p></div></div><div class="hints"><b>AI hints</b><ol><li>Consider the total distance the sound travels to the wall and back to the girl. How does this affect the time taken?</li><li>To find the time taken for sound to travel a distance, use the formula: time = distance/speed. Remember to account for the round trip to the wall.</li><li>First, calculate the total distance (to the wall and back). Then, use the speed of sound to find the time: time = total distance / speed of sound.</li></ol></div></section>
+<section class="card" id="q3"><div class="qtext"><span class="qnum">Q3</span><span class="tag">E</span><p>Pitch of a sound depends upon the</p></div><div class="opt"><div class="k">A</div><div class="o"><p>Amplitude</p></div></div><div class="opt correct"><div class="k">B</div><div class="o"><p>Frequency</p></div></div><div class="opt"><div class="k">C</div><div class="o"><p>Wavelength</p></div></div><div class="opt"><div class="k">D</div><div class="o"><p>Wave velocity</p></div></div><div class="hints"><b>AI hints</b><ol><li>Focus on the relationship between frequency and pitch in sound waves.</li><li>Pitch is determined by the frequency of sound waves; higher frequency results in a higher pitch. Remember this key concept when analyzing sound.</li><li>Consider which of the options directly relates to how we perceive sound. Eliminate choices that do not affect pitch directly.</li></ol></div></section>
+<section class="card" id="q4"><div class="qtext"><span class="qnum">Q4</span><span class="tag">E</span><p><span style="color:black;">Which among the following frequency is not infrasonic?</span></p></div><div class="opt"><div class="k">A</div><div class="o"><p><span style="color:black;">18 Hz</span></p></div></div><div class="opt"><div class="k">B</div><div class="o"><p><span style="color:black;">15 Hz</span></p></div></div><div class="opt"><div class="k">C</div><div class="o"><p><span style="color:black;">1 Hz</span></p></div></div><div class="opt correct"><div class="k">D</div><div class="o"><p><span style="color:black;">21 Hz</span></p></div></div><div class="hints"><b>AI hints</b><ol><li>Remember that infrasonic frequencies are below 20 Hz. Identify which of the given options exceeds this threshold.</li><li>Infrasonic sound refers to frequencies below the range of human hearing, typically below 20 Hz. Use this definition to evaluate the options provided.</li><li>List the frequencies given and compare each to the 20 Hz threshold. Eliminate options that are below this limit to find the one that is not infrasonic.</li></ol></div></section>
+<section class="card" id="q5"><div class="qtext"><span class="qnum">Q5</span><span class="tag">M</span><p>If the intensity of a sound of same frequency is increased to 25 times. Then its amplitude will be increased to</p></div><div class="opt correct"><div class="k">A</div><div class="o"><p> 5 times</p></div></div><div class="opt"><div class="k">B</div><div class="o"><p>
+ <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mfrac>
+   <mn>
+    5
+   </mn>
+   <mn>
+    2
+   </mn>
+  </mfrac>
+ </math>&nbsp;times</p></div></div><div class="opt"><div class="k">C</div><div class="o"><p> 125 times</p></div></div><div class="opt"><div class="k">D</div><div class="o"><p> 625 times</p></div></div><div class="hints"><b>AI hints</b><ol><li>Remember that intensity is proportional to the square of the amplitude. How does this relationship help you find the new amplitude when intensity changes?</li><li>The intensity (I) of a sound is related to its amplitude (A) by the formula I ∝ A². If intensity increases, you can find the new amplitude by taking the square root of the ratio of the new intensity to the original intensity.</li><li>To find the new amplitude, use the formula: new amplitude = original amplitude × √(new intensity/original intensity). Since the intensity is increased to 25 times, calculate √25 to find the factor by which the amplitude increases.</li></ol></div></section>
+</main><aside><div class="palette"><h2>Questions</h2><div class="grid">
+<a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a><a href="#q4">4</a><a href="#q5">5</a>
+</div><div class="bar">5 questions &middot; key in green</div></div></aside></div>
+<footer>5 questions &middot; key in green</footer>
+</body></html>

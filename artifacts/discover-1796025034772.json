@@ -1,0 +1,1551 @@
+{
+  "at": "2026-11-30T07:49:20.931Z",
+  "subject": "physics",
+  "chapterHint": "Sound Waves",
+  "steps": [
+    {
+      "label": "chapter-open",
+      "at": "2026-11-30T07:49:33.323Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "requests": [
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5141-af82121bc60510ab.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/7763-16697b88f2e9e33c.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/fonts/Gilroy-Medium.woff2",
+          "status": 200,
+          "type": "font",
+          "ct": "font/woff2",
+          "len": 45616
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2909-be4228469a88eee6.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/888-c9a62d46ed475776.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/6651-76c4cf50fe2fcef2.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3122-87e925e19b332c55.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/798-1ab1cb1f888ba455.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 11580
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2900-64d4d00ea5137253.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5182-5218ed0488bfbcd0.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4008-b7f474032e9e409a.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4288-6a05a0e8bd9b2346.js",
+          "status": 200,
+          "type": "other",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/",
+          "status": 200,
+          "body": "{\"data\":{\"packages\":[{\"id\":67,\"title\":\"Class 9 CBSE for Foundation\",\"package_ext_id\":\"SOF_09_CBSE Board_2023_Class09\",\"is_selected\":true,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":259,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"SOF CBSE Board-09-Physics\",\"subject_id\":22663,\"total_chapters\":6,\"progress_percentage\":0.05052485,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":260,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"SOF CBSE Board-09-Chemistry\",\"subject_id\":22664,\"total_chapters\":5,\"progress_percentage\":0.0068834494,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":262,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"SOF CBSE Board-09-Mathematics\",\"subject_id\":22665,\"total_chapters\":22,\"progress_percentage\":2.4869664,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":261,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"SOF CBSE Board-09-Biology\",\"subject_id\":22668,\"total_chapters\":11,\"progress_percentage\":0.0792762,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":283,\"slug\":\"mental ability\",\"subject_name\":\"Mental Ability\",\"name\":\"SOF CBSE Board-09-Mental Ability\",\"subject_id\":22669,\"total_chapters\":18,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject icon-round=MAT.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":265,\"slug\":\"english\",\"subject_name\":\"English\",\"name\":\"SOF CBSE Board-09-English\",\"subject_id\":22678,\"total_chapters\":17,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject icon-round=English Language.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":264,\"slug\":\"social science\",\"subject_name\":\"Social Science\",\"name\":\"SOF CBSE Board-09-Social Science\",\"subject_id\":22683,\"total_chapters\":35,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject icon-round=Social Science.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1}],\"languages\":[\"en\"],\"selected_language\":\"en\",\"exam_type\":\"Class09\",\"contains_flashcard\":true,\"class\":\"9\",\"stream\":\"SOF\"},{\"id\":189,\"title\":\"Class 09 for Olympiad-CBSE\",\"package_ext_id\":\"SOF_09_CBSE_2023_Junior Olympiad_189\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":688,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(NSEJS)\",\"subject_id\":22663,\"total_chapters\":28,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[9,9,10,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":719,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(INJSO)\",\"subject_id\":22663,\"total_chapters\":22,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":689,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(NSEJS)\",\"subject_id\":22664,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":720,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(INJSO)\",\"subject_id\":22664,\"total_chapters\":16,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":686,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics\",\"subject_id\":22665,\"total_chapters\":23,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"IOQM\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":687,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics(RMO)\",\"subject_id\":22665,\"total_chapters\":7,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"RMO/INMO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":690,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(NSEJS)\",\"subject_id\":22668,\"total_chapters\":17,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":721,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(INJSO)\",\"subject_id\":22668,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"olympiad\",\"contains_flashcard\":false,\"class\":\"9\",\"stream\":\"SOF\"},{\"id\":64,\"title\":\"Class 10 CBSE for Foundation\",\"package_ext_id\":\"SOF_10_CBSE Board_2023_Class10\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":244,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"SOF CBSE Board-10 Physics\",\"subject_id\":22663,\"total_chapters\":8,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":245,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"SOF CBSE Board-10 Chemistry\",\"subject_id\":22664,\"total_chapters\":6,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":246,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"SOF CBSE Board-10 Mathematics\",\"subject_id\":22665,\"total_chapters\":19,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":243,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"SOF CBSE Board-10 Biology\",\"subject_id\":22668,\"total_chapters\":11,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":247,\"slug\":\"mental ability\",\"subject_name\":\"Mental Ability\",\"name\":\"SOF CBSE Board-10 Mental Ability\",\"subject_id\":22669,\"total_chapters\":27,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject icon-round=MAT.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":248,\"slug\":\"english\",\"subject_name\":\"English\",\"name\":\"SOF CBSE Board-10 English\",\"subject_id\":22678,\"total_chapters\":19,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject icon-round=English Language.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":250,\"slug\":\"social science\",\"subject_name\":\"Social Science\",\"name\":\"SOF CBSE Board-10 Social Science\",\"subject_id\":22683,\"total_chapters\":25,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject icon-round=Social Science.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"Class10\",\"contains_flashcard\":true,\"class\":\"10\",\"stream\":\"SOF\"},{\"id\":188,\"title\":\"Class 10 for Olympiad-CBSE\",\"package_ext_id\":\"SOF_10_CBSE_2023_Junior Olympiad_188\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":688,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(NSEJS)\",\"subject_id\":22663,\"total_chapters\":28,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[9,9,10,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":719,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(INJSO)\",\"subject_id\":22663,\"total_chapters\":22,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":689,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(NSEJS)\",\"subject_id\":22664,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":720,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(INJSO)\",\"subject_id\":22664,\"total_chapters\":16,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":686,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics\",\"subject_id\":22665,\"total_chapters\":23,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"IOQM\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":687,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics(RMO)\",\"subject_id\":22665,\"total_chapters\":7,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"RMO/INMO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":690,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(NSEJS)\",\"subject_id\":22668,\"total_chapters\":17,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":721,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(INJSO)\",\"subject_id\":22668,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"olympiad\",\"contains_flashcard\":false,\"class\":\"10\",\"stream\":\"SOF\"}]},\"message\":\"OK\"}"
+        }
+      ],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          },
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:Videos",
+      "at": "2026-11-30T07:49:35.784Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Video",
+      "requests": [
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2909-be4228469a88eee6.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/css/21985b433db14b8b.css",
+          "status": 200,
+          "type": "fetch",
+          "ct": "text/css; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5141-af82121bc60510ab.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/7763-16697b88f2e9e33c.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/6651-76c4cf50fe2fcef2.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/798-1ab1cb1f888ba455.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3122-87e925e19b332c55.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/888-c9a62d46ed475776.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2900-64d4d00ea5137253.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4008-b7f474032e9e409a.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/8685-f3b6562b6b127f8a.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4288-6a05a0e8bd9b2346.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5182-5218ed0488bfbcd0.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/student/home-adc0fc52527c9624.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-R3FJZK7LXK",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": 182863
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject%20icon-round=Chemistry.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 29469
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject%20icon-round=Physics.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 32158
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject%20icon-round=Maths.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 25817
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject%20icon-round=English%20Language.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 32404
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject%20icon-round=MAT.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 31388
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject%20icon-round=Biology.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 31014
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/css/f3570bb42171dc46.css",
+          "status": 200,
+          "type": "fetch",
+          "ct": "text/css; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject%20icon-round=Social%20Science.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 34105
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/student/itutor/subject/%5Bsubject%5D/chapter/%5BchapterId%5D-135f287f169049be.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/_next/static/chunks/7900-7a5b2de64f1b2ad9.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript; charset=UTF-8",
+          "len": null
+        },
+        {
+          "m": "GET",
+          "url": "https://www.googletagmanager.com/a?v=3&t=l&pid=1474872901&rv=6bh1&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&u=AAAAAAAAAAAAACCA&h=Ag&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&ccid=244091740&cid=G-R3FJZK7LXK&l=L8927.S45.Y21.B189.E349.I1411.TC17.HTC0.F4424.C6~gtm.init_consent.S22.V18.E314~gtm.init.S7.V7.TS5ogtautoevents.TI9.TE1.TS5ogt1pdatav2.TI11.TE2.TS5ccdgafirst.TI24.TE0.TS5setproductsettings.TI23.TE0.TS5ccdgaregscope.TI22.TE1.TS5ccdemdownload.TI21.TE2.TS5ccdemform.TI20.TE2.TS5ccdemoutboundclick.TI19.TE0.TS5ccdempageview.TI18.TE5.TS5ccdemscroll.TI17.TE9.TS5ccdemsitesearch.TI16.TE1.TS5ccdemvideo.TI15.TE3.TS5ccdconversionmarking.TI14.TE0.TS5ccdautoredact.TI13.TE0.TS5ccdgalast.TI12.TE0~gtm.js.S1.V1.TS5gct.TI7.TE3~*.S2.V1.TS5destga.TI4.TE10~*.S1.V0.E161~*.S0.V0.E64~gtm.dom.S0.V0.E37~gtm.load.S1.V0.E36~gtm.scrollDepth.S1.V0~GA4570.4590.4688.4747",
+          "status": 200,
+          "type": "image",
+          "ct": "text/html",
+          "len": 0
+        },
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/custom-test/meta-info/",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 182
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/v1/js-versioning?clientkey=ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG&siteid=8b950e2d81dc8aa6352c7d3cb3361b9e&rc=s&tk1=202610270006&tk2=1796024972259",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": null
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&_s=2&tfd=13669",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za208zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=1&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&en=page_view&_ee=1&_et=1&up.psid=00014243774&tfd=13512",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        },
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v2/itutor/package/67/course/259/chapter/?asset_source=all&node_id=76171",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 24725
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/form",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/dispatchngn",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "POST",
+          "url": "https://twa.netcoresmartech.com/dispatchngn",
+          "status": 200,
+          "type": "xhr",
+          "ct": "text/plain",
+          "len": 7
+        },
+        {
+          "m": "GET",
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+          "status": 200,
+          "type": "fetch",
+          "ct": "application/json",
+          "len": 2083
+        },
+        {
+          "m": "GET",
+          "url": "https://cdnt.netcoresmartech.com/webactivity/ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG.js",
+          "status": 200,
+          "type": "script",
+          "ct": "application/javascript",
+          "len": 108
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-webpush.fabe4b30.chunk.js",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": 31272
+        },
+        {
+          "m": "GET",
+          "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-onsite.0404cf99.chunk.js",
+          "status": 200,
+          "type": "script",
+          "ct": "text/javascript",
+          "len": 12281
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/custom-test/meta-info/",
+          "status": 200,
+          "body": "{\"data\":{\"test_creation_limit\":5,\"test_daily_limit\":5,\"time_left_for_the_day\":38425,\"test_question_count\":[5,10,15],\"max_subjects_allowed\":4,\"max_chapters_allowed\":4},\"message\":\"OK\"}"
+        },
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v2/itutor/package/67/course/259/chapter/?asset_source=all&node_id=76171",
+          "status": 200,
+          "body": "{\"data\":{\"chapter\":{\"id\":76171,\"video_tags\":[\"Concept\",\"Olympiad\"],\"practice_types\":[\"NSO-IMO ASSIGNMENT\",\"JCAP\"],\"sequence\":1,\"name\":\"Describing Motion Around Us\",\"node_type\":\"Chapter\",\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/assets/1792035047666Motion.jpg\",\"asset_analytics\":[{\"asset_type\":\"Video\",\"count\":58,\"completed\":0,\"progress_percentage\":0.0,\"total_duration\":38758,\"is_unlocked\":true},{\"asset_type\":\"Ebook\",\"count\":5,\"completed\":0,\"progress_percentage\":0.0,\"total_duration\":124,\"is_unlocked\":true},{\"asset_type\":\"Practice\",\"count\":8,\"completed\":1,\"progress_percentage\":12.5,\"is_unlocked\":true}],\"assets\":{\"videos\":[{\"id\":78302,\"title\":\"Motion and Rest\",\"total_duration\":289,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":1,\"topics\":[{\"id\":76244,\"title\":\"State of a Body\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78303,\"title\":\"Types of Motion, Vectors and Scalars\",\"total_duration\":653,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":2,\"topics\":[{\"id\":76241,\"title\":\"Types of Motion\"},{\"id\":76238,\"title\":\"Scalar and Vector Quantities\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78304,\"title\":\"Distance and Displacement\",\"total_duration\":382,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":3,\"topics\":[{\"id\":76232,\"title\":\"Distance and Displacement\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78306,\"title\":\"Difference between Distance and Displacement\",\"total_duration\":475,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":4,\"topics\":[{\"id\":76232,\"title\":\"Distance and Displacement\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78305,\"title\":\"Numericals based on distance and displacement Part (a)\",\"total_duration\":879,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":5,\"topics\":[{\"id\":76232,\"title\":\"Distance and Displacement\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78307,\"title\":\"Numericals based on distance and displacement Part (b)\",\"total_duration\":281,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":6,\"topics\":[{\"id\":76232,\"title\":\"Distance and Displacement\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78313,\"title\":\"Speed\",\"total_duration\":885,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":7,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78315,\"title\":\"Velocity\",\"total_duration\":884,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":8,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78314,\"title\":\"Average Speed\",\"total_duration\":583,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":9,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78316,\"title\":\"Average Velocity\",\"total_duration\":527,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":10,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78317,\"title\":\"Instantaneous Speed and velocity\",\"total_duration\":281,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":11,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78308,\"title\":\"Numericals based on Average Speed and velocity Part (a)\",\"total_duration\":751,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":12,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78309,\"title\":\"Numericals based on Average Speed and velocity Part (b)\",\"total_duration\":802,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":13,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78310,\"title\":\"Numericals based on Average Speed and velocity Part (c)\",\"total_duration\":696,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":14,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78311,\"title\":\"Numericals based on Average Speed and velocity Part (d)\",\"total_duration\":495,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":15,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78312,\"title\":\"Numericals based on Average Speed and velocity Part (e)\",\"total_duration\":270,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":16,\"topics\":[{\"id\":76223,\"title\":\"Speed and Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78320,\"title\":\"Introduction to acceleration\",\"total_duration\":581,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":17,\"topics\":[{\"id\":76199,\"title\":\"Acceleration-time Graph\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78319,\"title\":\"Uniform and Non-uniform Acceleration\",\"total_duration\":362,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":18,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78321,\"title\":\"Retardation and Deceleration\",\"total_duration\":639,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":19,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78318,\"title\":\"Numericals based on Acceleration\",\"total_duration\":1038,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":20,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78322,\"title\":\"Slope of a Line and Curve\",\"total_duration\":469,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":21,\"topics\":[{\"id\":76208,\"title\":\"Slope of a Line\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78323,\"title\":\"Distance-time Graph\",\"total_duration\":903,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":22,\"topics\":[{\"id\":76202,\"title\":\"Graphical Representation of Motion\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78324,\"title\":\"Velocity-time Graph\",\"total_duration\":806,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":23,\"topics\":[{\"id\":76202,\"title\":\"Graphical Representation of Motion\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78276,\"title\":\"Introduction to equations of motion\",\"total_duration\":535,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":24,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78327,\"title\":\"Sign conventions\",\"total_duration\":668,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":25,\"topics\":[{\"id\":76187,\"title\":\"Sign Convention\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78282,\"title\":\"Displacement in nth second\",\"total_duration\":710,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":28,\"topics\":[{\"id\":76184,\"title\":\"Distance Covered in nth Second\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78289,\"title\":\"Numericals based on Uniformly accelerated motion part (a)\",\"total_duration\":1065,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":29,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78295,\"title\":\"Numericals based on Uniformly accelerated motion part (b)\",\"total_duration\":448,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":30,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78297,\"title\":\"Numericals based on Uniformly accelerated motion part (c)\",\"total_duration\":717,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":31,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78299,\"title\":\"Numericals based on Uniformly accelerated motion part (d)\",\"total_duration\":975,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":32,\"topics\":[{\"id\":76211,\"title\":\"Acceleration and Retardation\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78275,\"title\":\"Numericals based on equations of motion Part-1 (a)\",\"total_duration\":809,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":43,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78280,\"title\":\"Numericals based on equations of motion Part-1 (b)\",\"total_duration\":511,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":44,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78285,\"title\":\"Numericals based on equations of motion Part-1 (c)\",\"total_duration\":877,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":45,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"},{\"id\":76184,\"title\":\"Distance Covered in nth Second\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78288,\"title\":\"Numericals based on equations of motion Part-1 (d)\",\"total_duration\":657,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":46,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78291,\"title\":\"Numericals based on equations of motion Part-1 (e)\",\"total_duration\":568,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":47,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78286,\"title\":\"Numericals based on equations of motion Part-2 (a)\",\"total_duration\":716,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":48,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78290,\"title\":\"Numericals based on equations of motion Part-2 (b)\",\"total_duration\":421,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":49,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78292,\"title\":\"Numericals based on equations of motion Part-2 (c)\",\"total_duration\":801,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":50,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78294,\"title\":\"Numericals based on equations of motion Part-2 (d)\",\"total_duration\":450,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":51,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127497,\"title\":\"Kinematics Equations \",\"total_duration\":866,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":52,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78296,\"title\":\"Numericals based on equations of motion Part-2 (e)\",\"total_duration\":544,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":52,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127498,\"title\":\"Numerical Based on Kinematics Equations( Part - 01) \",\"total_duration\":814,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":53,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78328,\"title\":\"Important terms regarding circular motion\",\"total_duration\":339,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":53,\"topics\":[{\"id\":76175,\"title\":\"Uniform Circular Motion\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127499,\"title\":\"Numerical Based on Kinematics Equations( Part - 02) \",\"total_duration\":723,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":54,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78330,\"title\":\"Uniform circular motion\",\"total_duration\":466,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":54,\"topics\":[{\"id\":76175,\"title\":\"Uniform Circular Motion\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127500,\"title\":\"Motion of Objects Under the Influence of Gravitational Force of the Earth\",\"total_duration\":737,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":55,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78329,\"title\":\"Numericals based on Uniform circular motion\",\"total_duration\":821,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":55,\"topics\":[{\"id\":76175,\"title\":\"Uniform Circular Motion\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127501,\"title\":\"(Distance or Position) - Time Graph, Velocity - Time Graph, Acceleration - Time Graph\",\"total_duration\":898,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":56,\"topics\":[{\"id\":76202,\"title\":\"Graphical Representation of Motion\"},{\"id\":76199,\"title\":\"Acceleration-time Graph\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":78331,\"title\":\"Relative Velocity\",\"total_duration\":881,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept\",\"sequence\":56,\"topics\":[{\"id\":76172,\"title\":\"Relative Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127502,\"title\":\"Numerical Based on Velocity - Time Graph\",\"total_duration\":789,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":58,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127503,\"title\":\"PYQs Based on Velocity - Time Graph\",\"total_duration\":750,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":59,\"topics\":[{\"id\":76190,\"title\":\"Derivation of Equations of Motion by Graphical Method\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127504,\"title\":\"Relative Velocity\",\"total_duration\":395,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":60,\"topics\":[{\"id\":76172,\"title\":\"Relative Velocity\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127505,\"title\":\"Uniform Circular Motion\",\"total_duration\":632,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":61,\"topics\":[{\"id\":76175,\"title\":\"Uniform Circular Motion\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127506,\"title\":\"Relation Between Linear and Angular Variables\",\"total_duration\":908,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":62,\"topics\":[{\"id\":124828,\"title\":\"Motion in a Plane\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127507,\"title\":\"Numerical Based on Angular Variables\",\"total_duration\":822,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":63,\"topics\":[{\"id\":124828,\"title\":\"Motion in a Plane\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127508,\"title\":\"Projectile Motion (Part -1)\",\"total_duration\":846,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":64,\"topics\":[{\"id\":124828,\"title\":\"Motion in a Plane\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127509,\"title\":\"Projectile Motion (Part -2)\",\"total_duration\":850,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":65,\"topics\":[{\"id\":124828,\"title\":\"Motion in a Plane\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"},{\"id\":127510,\"title\":\"Projectile Motion (Part -3)\",\"total_duration\":818,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Concept,Olympiad\",\"sequence\":66,\"topics\":[{\"id\":124828,\"title\":\"Motion in a Plane\"}],\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"video\",\"asset_source\":\"CMS\"}],\"audios\":[],\"ebooks\":[{\"id\":95832,\"title\":\"NSEJS (Physics)_Ch-3_Motion\",\"total_duration\":39,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Olympiad\",\"sequence\":10,\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"ebook\"},{\"id\":119564,\"title\":\"FDN-09_Phy - Describing Motion Around Us\",\"total_duration\":38,\"current_position\":18,\"max_position\":18,\"is_completed\":false,\"is_bookmarked\":false,\"sequence\":45,\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"ebook\"},{\"id\":119565,\"title\":\"FDN-09_Phy - SOL-Describing Motion Around Us\",\"total_duration\":25,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sequence\":46,\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"ebook\"},{\"id\":119588,\"title\":\"FDN-09_PCB - PCB-M-1A_Answers\",\"total_duration\":6,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sequence\":47,\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"ebook\"},{\"id\":125542,\"title\":\"SOL-NSEJS (Physics)_Ch-3_Motion\",\"total_duration\":16,\"current_position\":0,\"max_position\":0,\"is_completed\":false,\"is_bookmarked\":false,\"tag\":\"Olympiad\",\"sequence\":51,\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"ebook\"}],\"practice\":[{\"id\":86725,\"test_id\":15255,\"title\":\"JCAPS-01 - Motion (Class-09)\",\"total_questions\":5,\"total_attempted\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sub_type\":\"JCAP\",\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"Practice\"},{\"id\":86964,\"test_id\":15259,\"title\":\"JCAPS-02 - Motion (Class-09)\",\"total_questions\":5,\"total_attempted\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sub_type\":\"JCAP\",\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"Practice\"},{\"id\":86960,\"test_id\":15270,\"title\":\"JCAPS-03 - Motion (Class-09)\",\"total_questions\":5,\"total_attempted\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sub_type\":\"JCAP\",\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"Practice\"},{\"id\":86962,\"test_id\":15274,\"title\":\"JCAPS-04 - Motion (Class-09)\",\"total_questions\":5,\"total_attempted\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sub_type\":\"JCAP\",\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"Practice\"},{\"id\":86963,\"test_id\":15287,\"title\":\"JCAPS-05 - Motion (Class-09)\",\"total_questions\":5,\"total_attempted\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sub_type\":\"JCAP\",\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"Practice\"},{\"id\":109451,\"test_id\":58866,\"title\":\"NSO Assignment : Motion (Class-09)\",\"total_questions\":20,\"total_attempted\":0,\"is_completed\":false,\"is_bookmarked\":false,\"sub_type\":\"NSO-IMO ASSIGNMENT\",\"master_sub_tag\":\"General\",\"master_tag\":\"General\",\"asset_type\":\"Practice\"},{\"id\":101107,\"title\":\"Micro Assignment-Motion\",\"total_duration\":4,\"current_position\":4,\"max_position\":4,\"is_completed\":true,\"is_bookmarked\":false,\"sequence\":16,\"master_sub_tag\":\"Micro Assignment\",\"master_tag\":\"Practice\",\"asset_type\":\"ebook\"},{\"id\":107689,\"title\":\"Adv. Level QB - Describing Motion Around Us\",\"total_duration\":14,\"current_position\":2,\"max_position\":2,\"is_completed\":false,\"is_bookmarked\":false,\"sequence\":28,\"master_sub_tag\":\"Advanced Level Question Bank\",\"master_tag\":\"Practice\",\"asset_type\":\"ebook\"}]}}},\"message\":\"OK\"}"
+        },
+        {
+          "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+          "status": 200,
+          "body": "{\"data\":{\"chapters\":[{\"id\":76171,\"sequence\":1,\"name\":\"Describing Motion Around Us\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792035047666Motion.jpg\",\"asset_info\":{\"video\":{\"count\":58,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":8,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.061577935},{\"id\":76087,\"sequence\":2,\"name\":\"How Forces Affect Motion\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043143122Force and Laws of Motion.jpg\",\"asset_info\":{\"video\":{\"count\":25,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":75919,\"sequence\":3,\"name\":\"Work, Energy and Simple Machines\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":33,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":5,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.16391861},{\"id\":75835,\"sequence\":4,\"name\":\"Sound Waves: Characteristics and Applications\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":30,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":6,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":76006,\"sequence\":5,\"name\":\"Gravitation\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1754544352705Gravitation.jpg\",\"asset_info\":{\"video\":{\"count\":29,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":127388,\"sequence\":6,\"name\":\"Measurement\",\"asset_info\":{\"video\":{\"count\":0,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":0,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":100.0}]},\"message\":\"OK\"}"
+        }
+      ],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Video",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nAll\nBookmarks\nMotion and Rest\nTopics : State of a Body\nYet to start\n04:49\nTypes of Motion, Vectors and Scalars\nTopics : Types of Motion, Scalar and Vector Quantities\nYet to start\n10:53\nDistance and Displacement\nTopics : Distance and Displacement\nYet to start\n06:22\nDifference between Distance and Displacement\nTopics : Distance and Displacement\nYet to start\n07:55\nNumericals based on distance and displacement Part (a)\nTopics : Distance and Displacement\nYet to start\n14:39\nNumericals based on distance and displacement Part (b)\nTopics : Distance and Displacement\nYet to start\n04:41\nSpeed\nTopics : Speed and Velocity\nYet to start\n14:45\nVelocity\nTopics : Speed and Velocity\nYet to start\n14:44\nAverage Speed\nTopics : Speed and Velocity\nYet to start\n09:43\nAverage Velocity\nTopics : Speed and Velocity\nYet to start\n08:47\nInstantaneous Speed and velocity\nTopics : Speed and Velocity\nYet to start\n04:41\nNumericals based on Average Speed and velocity Part (a)\nTopics : Speed and Velocity\nYet to start\n12:31\nNumericals based on Average Speed and velocity Part (b)\nTopics : Speed and Velocity\nYet to start\n13:22\nNumericals based on Average Speed and velocity Part (c)\nTopics : Speed and Velocity\nYet to start\n11:36\nNumericals based on Average Speed and velocity Part (d)\nTopics : Speed and Velocity\nYet to start\n08:15\nNumericals based on Average Speed and velocity Part (e)\nTopics : Speed and Velocity\nYet to start\n04:30\nIntroduction to acceleration\nTopics : Acceleration-time Graph\nYet to start\n09:41\nUniform and Non-uniform Acceleration\nTopics : Acceleration and Retardation\nYet to start\n06:02\nRetardation and Deceleration\nTopics : Acceleration and Retardation\nYet to start\n10:39\nNumericals based on Acceleration\nTopics : Acceleration and Retardation\nYet to start\n17:18\nSlope of a Line and Curve\nTopics : Slope of a Line\nYet to start\n07:49\nDistance-time Graph\nTopics : Graphical Representation of Motion\nYet to start\n15:03\nVelocity-time Graph\nTopics : Graphical Representation of Motion\nYet to start\n13:26\nIntroduction to equations of motion\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n08:55\nSign conventions\nTopics : Sign Convention\nYet to start\n11:08\nDisplacement in nth second\nTopics : Distance Covered in nth Second\nYet to start\n11:50\nNumericals based on Uniformly accelerated motion part (a)\nTopics : Acceleration and Retardation\nYet to start\n17:45\nNumericals based on Uniformly accelerated motion part (b)\nTopics : Acceleration and Retardation\nYet to start\n07:28\nNumericals based on Uniformly accelerated motion part (c)\nTopics : Acceleration and Retardation\nYet to start\n11:57\nNumericals based on Uniformly accelerated motion part (d)\nTopics : Acceleration and Retardation\nYet to start\n16:15\nNumericals based on equations of motion Part-1 (a)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:29\nNumericals based on equations of motion Part-1 (b)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n08:31\nNumericals based on equations of motion Part-1 (c)\nTopics : Derivation of Equations of Motion by Graphical Method, Distance Covered in nth Second\nYet to start\n14:37\nNumericals based on equations of motion Part-1 (d)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n10:57\nNumericals based on equations of motion Part-1 (e)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n09:28\nNumericals based on equations of motion Part-2 (a)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n11:56\nNumericals based on equations of motion Part-2 (b)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n07:01\nNumericals based on equations of motion Part-2 (c)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:21\nNumericals based on equations of motion Part-2 (d)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n07:30\nKinematics Equations\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n14:26\nNumericals based on equations of motion Part-2 (e)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n09:04\nNumerical Based on Kinematics Equations( Part - 01)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:34\nImportant terms regarding circular motion\nTopics : Uniform Circular Motion\nYet to start\n05:39\nNumerical Based on Kinematics Equations( Part - 02)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n12:03\nUniform circular motion\nTopics : Uniform Circular Motion\nYet to start\n07:46\nMotion of Objects Under the Influence of Gravitational Force of the Earth\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n12:17\nNumericals based on Uniform circular motion\nTopics : Uniform Circular Motion\nYet to start\n13:41\n(Distance or Position) - Time Graph, Velocity - Time Graph, Acceleration - Time Graph\nTopics : Graphical Representation of Motion, Acceleration-time Graph\nYet to start\n14:58\nRelative Velocity\nTopics : Relative Velocity\nYet to start\n14:41\nNumerical Based on Velocity - Time Graph\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:09\nPYQs Based on Velocity - Time Graph\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n12:30\nRelative Velocity\nTopics : Relative Velocity\nYet to start\n06:35\nUniform Circular Motion\nTopics : Uniform Circular Motion\nYet to start\n10:32\nRelation Between Linear and Angular Variables\nTopics : Motion in a Plane\nYet to start\n15:08\nNumerical Based on Angular Variables\nTopics : Motion in a Plane\nYet to start\n13:42\nProjectile Motion (Part -1)\nTopics : Motion in a Plane\nYet to start\n14:06\nProjectile Motion (Part -2)\nTopics : Motion in a Plane\nYet to start\n14:10\nProjectile Motion (Part -3)\nTopics : Motion in a Plane\nYet to start\n13:38\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:Video",
+      "at": "2026-11-30T07:49:40.762Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Video&subtab=all",
+      "requests": [
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&_s=3&tfd=18681",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Video&subtab=all",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nAll\nBookmarks\nMotion and Rest\nTopics : State of a Body\nYet to start\n04:49\nTypes of Motion, Vectors and Scalars\nTopics : Types of Motion, Scalar and Vector Quantities\nYet to start\n10:53\nDistance and Displacement\nTopics : Distance and Displacement\nYet to start\n06:22\nDifference between Distance and Displacement\nTopics : Distance and Displacement\nYet to start\n07:55\nNumericals based on distance and displacement Part (a)\nTopics : Distance and Displacement\nYet to start\n14:39\nNumericals based on distance and displacement Part (b)\nTopics : Distance and Displacement\nYet to start\n04:41\nSpeed\nTopics : Speed and Velocity\nYet to start\n14:45\nVelocity\nTopics : Speed and Velocity\nYet to start\n14:44\nAverage Speed\nTopics : Speed and Velocity\nYet to start\n09:43\nAverage Velocity\nTopics : Speed and Velocity\nYet to start\n08:47\nInstantaneous Speed and velocity\nTopics : Speed and Velocity\nYet to start\n04:41\nNumericals based on Average Speed and velocity Part (a)\nTopics : Speed and Velocity\nYet to start\n12:31\nNumericals based on Average Speed and velocity Part (b)\nTopics : Speed and Velocity\nYet to start\n13:22\nNumericals based on Average Speed and velocity Part (c)\nTopics : Speed and Velocity\nYet to start\n11:36\nNumericals based on Average Speed and velocity Part (d)\nTopics : Speed and Velocity\nYet to start\n08:15\nNumericals based on Average Speed and velocity Part (e)\nTopics : Speed and Velocity\nYet to start\n04:30\nIntroduction to acceleration\nTopics : Acceleration-time Graph\nYet to start\n09:41\nUniform and Non-uniform Acceleration\nTopics : Acceleration and Retardation\nYet to start\n06:02\nRetardation and Deceleration\nTopics : Acceleration and Retardation\nYet to start\n10:39\nNumericals based on Acceleration\nTopics : Acceleration and Retardation\nYet to start\n17:18\nSlope of a Line and Curve\nTopics : Slope of a Line\nYet to start\n07:49\nDistance-time Graph\nTopics : Graphical Representation of Motion\nYet to start\n15:03\nVelocity-time Graph\nTopics : Graphical Representation of Motion\nYet to start\n13:26\nIntroduction to equations of motion\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n08:55\nSign conventions\nTopics : Sign Convention\nYet to start\n11:08\nDisplacement in nth second\nTopics : Distance Covered in nth Second\nYet to start\n11:50\nNumericals based on Uniformly accelerated motion part (a)\nTopics : Acceleration and Retardation\nYet to start\n17:45\nNumericals based on Uniformly accelerated motion part (b)\nTopics : Acceleration and Retardation\nYet to start\n07:28\nNumericals based on Uniformly accelerated motion part (c)\nTopics : Acceleration and Retardation\nYet to start\n11:57\nNumericals based on Uniformly accelerated motion part (d)\nTopics : Acceleration and Retardation\nYet to start\n16:15\nNumericals based on equations of motion Part-1 (a)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:29\nNumericals based on equations of motion Part-1 (b)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n08:31\nNumericals based on equations of motion Part-1 (c)\nTopics : Derivation of Equations of Motion by Graphical Method, Distance Covered in nth Second\nYet to start\n14:37\nNumericals based on equations of motion Part-1 (d)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n10:57\nNumericals based on equations of motion Part-1 (e)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n09:28\nNumericals based on equations of motion Part-2 (a)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n11:56\nNumericals based on equations of motion Part-2 (b)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n07:01\nNumericals based on equations of motion Part-2 (c)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:21\nNumericals based on equations of motion Part-2 (d)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n07:30\nKinematics Equations\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n14:26\nNumericals based on equations of motion Part-2 (e)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n09:04\nNumerical Based on Kinematics Equations( Part - 01)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:34\nImportant terms regarding circular motion\nTopics : Uniform Circular Motion\nYet to start\n05:39\nNumerical Based on Kinematics Equations( Part - 02)\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n12:03\nUniform circular motion\nTopics : Uniform Circular Motion\nYet to start\n07:46\nMotion of Objects Under the Influence of Gravitational Force of the Earth\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n12:17\nNumericals based on Uniform circular motion\nTopics : Uniform Circular Motion\nYet to start\n13:41\n(Distance or Position) - Time Graph, Velocity - Time Graph, Acceleration - Time Graph\nTopics : Graphical Representation of Motion, Acceleration-time Graph\nYet to start\n14:58\nRelative Velocity\nTopics : Relative Velocity\nYet to start\n14:41\nNumerical Based on Velocity - Time Graph\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n13:09\nPYQs Based on Velocity - Time Graph\nTopics : Derivation of Equations of Motion by Graphical Method\nYet to start\n12:30\nRelative Velocity\nTopics : Relative Velocity\nYet to start\n06:35\nUniform Circular Motion\nTopics : Uniform Circular Motion\nYet to start\n10:32\nRelation Between Linear and Angular Variables\nTopics : Motion in a Plane\nYet to start\n15:08\nNumerical Based on Angular Variables\nTopics : Motion in a Plane\nYet to start\n13:42\nProjectile Motion (Part -1)\nTopics : Motion in a Plane\nYet to start\n14:06\nProjectile Motion (Part -2)\nTopics : Motion in a Plane\nYet to start\n14:10\nProjectile Motion (Part -3)\nTopics : Motion in a Plane\nYet to start\n13:38\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:eBooks",
+      "at": "2026-11-30T07:49:45.405Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+      "requests": [
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F76171%2F%3Ftab%3DVideo%26subtab%3Dall&dr=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F76171%2F%3Ftab%3DVideo&sid=1796024072&sct=1&seg=1&dt=Aakash&uid=1973063&_s=4&tfd=24295",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nGeneral\nNSEJS (Physics)_Ch-3_Motion\n39 pages\nYet to start\nFDN-09_Phy - Describing Motion Around Us\n38 pages\n47%\n18\n/\n38\nFDN-09_Phy - SOL-Describing Motion Around Us\n25 pages\nYet to start\nFDN-09_PCB - PCB-M-1A_Answers\n6 pages\nYet to start\nSOL-NSEJS (Physics)_Ch-3_Motion\n16 pages\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:eBook",
+      "at": "2026-11-30T07:49:50.070Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nGeneral\nNSEJS (Physics)_Ch-3_Motion\n39 pages\nYet to start\nFDN-09_Phy - Describing Motion Around Us\n38 pages\n47%\n18\n/\n38\nFDN-09_Phy - SOL-Describing Motion Around Us\n25 pages\nYet to start\nFDN-09_PCB - PCB-M-1A_Answers\n6 pages\nYet to start\nSOL-NSEJS (Physics)_Ch-3_Motion\n16 pages\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:E-Books",
+      "at": "2026-11-30T07:49:54.656Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nGeneral\nNSEJS (Physics)_Ch-3_Motion\n39 pages\nYet to start\nFDN-09_Phy - Describing Motion Around Us\n38 pages\n47%\n18\n/\n38\nFDN-09_Phy - SOL-Describing Motion Around Us\n25 pages\nYet to start\nFDN-09_PCB - PCB-M-1A_Answers\n6 pages\nYet to start\nSOL-NSEJS (Physics)_Ch-3_Motion\n16 pages\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:Practice",
+      "at": "2026-11-30T07:49:54.822Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+      "requests": [
+        {
+          "m": "GET",
+          "url": "https://www.aakash.ac.in/lms/images/ITutor-Bookmark-Zero-Screen.png",
+          "status": 200,
+          "type": "image",
+          "ct": "image/png",
+          "len": 21699
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nJCAP\nNSO-IMO ASSIGNMENT\nMicro Assignment\nAdvanced Level Question Bank\nChallenge yourself with personalized questions\nCreate Test\n+\nJCAPS-01 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-02 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-03 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-04 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-05 - Motion (Class-09)\n5 Questions\nStart\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "tab:Notes",
+      "at": "2026-11-30T07:49:59.463Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+      "requests": [],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nJCAP\nNSO-IMO ASSIGNMENT\nMicro Assignment\nAdvanced Level Question Bank\nChallenge yourself with personalized questions\nCreate Test\n+\nJCAPS-01 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-02 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-03 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-04 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-05 - Motion (Class-09)\n5 Questions\nStart\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "video-open",
+      "at": "2026-11-30T07:49:59.650Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+      "requests": [
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=5&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F76171%2F%3Ftab%3DPractice%26subtab%3DJCAP&dr=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F76171%2F%3Ftab%3DEbook%26subtab%3DGeneral%253AGeneral&sid=1796024072&sct=1&seg=1&dt=Aakash&uid=1973063&en=page_view&_et=9382&tfd=38340",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n01\nDescribing Motion Around Us\nAB\nAditya Bhardwaj\nVideos\n0/58\neBooks\n0/5\nPractice\n1/8\nJCAP\nNSO-IMO ASSIGNMENT\nMicro Assignment\nAdvanced Level Question Bank\nChallenge yourself with personalized questions\nCreate Test\n+\nJCAPS-01 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-02 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-03 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-04 - Motion (Class-09)\n5 Questions\nStart\nJCAPS-05 - Motion (Class-09)\n5 Questions\nStart\n\nAakash\n\nSelect chapter\n01\nDescribing Motion Around Us\n02\nHow Forces Affect Motion\n03\nWork, Energy and Simple Machines\n04\nSound Waves: Characteristics and Applications\n05\nGravitation\n06\nMeasurement\nDone",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "ebook-open",
+      "at": "2026-11-30T07:50:23.664Z",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/75835/?tab=Ebook&subtab=General%3AGeneral",
+      "requests": [
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796025014644&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938469~120213116~120385423~120469145~120469153~121246026~121246034&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F75835%2F&dr=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&sid=1796024072&sct=1&seg=1&dt=Aakash&uid=1973063&_s=4&tfd=11335",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        },
+        {
+          "m": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796025014644&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=5&tag_exp=115938466~115938469~120213116~120385423~120469145~120469153~121246026~121246034&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F75835%2F%3Ftab%3DEbook%26subtab%3DGeneral%253AGeneral&dr=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F75835%2F%3Ftab%3DVideo&sid=1796024072&sct=1&seg=1&dt=Aakash&uid=1973063&en=page_view&_et=2952&tfd=16770",
+          "status": 204,
+          "type": "fetch",
+          "ct": "text/plain",
+          "len": 0
+        }
+      ],
+      "apis": [],
+      "dom": {
+        "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/75835/?tab=Ebook&subtab=General%3AGeneral",
+        "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\n04\nSound Waves: Characteristics and Applications\nAB\nAditya Bhardwaj\nVideos\n0/30\neBooks\n0/4\nPractice\n0/6\nGeneral\nNSEJS (Physics)_Ch-7_Wave Motion and Sound\n15 pages\nYet to start\nSOL-NSEJS (Physics)_Ch-7_Wave Motion and Sound\n9 pages\nYet to start\nFDN-09_Phy - Sound Waves-Characteristics and Applications\n30 pages\nYet to start\nFDN-09_Phy - SOL-Sound Waves-Characteristics and Applications\n14 pages\nYet to start\n\nAakash",
+        "videos": [
+          {
+            "tag": "SOURCE",
+            "src": "",
+            "type": "",
+            "poster": ""
+          }
+        ],
+        "iframes": [],
+        "links": [
+          {
+            "href": "/lms/student/home/",
+            "text": ""
+          }
+        ]
+      }
+    }
+  ],
+  "clickables-subject": [
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 4,
+      "text": "Home",
+      "x": 0,
+      "y": 137,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 4,
+      "text": "Home",
+      "x": 0,
+      "y": 139,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 4,
+      "text": "Home",
+      "x": 0,
+      "y": 139,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 4,
+      "text": "Home",
+      "x": 60,
+      "y": 154,
+      "w": 38,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 24,
+      "text": "Timetable and Attendance",
+      "x": 0,
+      "y": 190,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 24,
+      "text": "Timetable and Attendance",
+      "x": 0,
+      "y": 192,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 24,
+      "text": "Timetable and Attendance",
+      "x": 0,
+      "y": 192,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 24,
+      "text": "Timetable and Attendance",
+      "x": 60,
+      "y": 207,
+      "w": 172,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 5,
+      "text": "Tests",
+      "x": 0,
+      "y": 243,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 5,
+      "text": "Tests",
+      "x": 0,
+      "y": 245,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 5,
+      "text": "Tests",
+      "x": 0,
+      "y": 245,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 5,
+      "text": "Tests",
+      "x": 60,
+      "y": 260,
+      "w": 31,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 19,
+      "text": "Aakash iTutor (New)",
+      "x": 0,
+      "y": 296,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 19,
+      "text": "Aakash iTutor (New)",
+      "x": 0,
+      "y": 298,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4 active-ta",
+      "len": 19,
+      "text": "Aakash iTutor (New)",
+      "x": 0,
+      "y": 298,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 19,
+      "text": "Aakash iTutor (New)",
+      "x": 60,
+      "y": 313,
+      "w": 134,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 14,
+      "text": "Ask Your Doubt",
+      "x": 0,
+      "y": 349,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 14,
+      "text": "Ask Your Doubt",
+      "x": 0,
+      "y": 351,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 14,
+      "text": "Ask Your Doubt",
+      "x": 0,
+      "y": 351,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 14,
+      "text": "Ask Your Doubt",
+      "x": 60,
+      "y": 366,
+      "w": 97,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 11,
+      "text": "Performance",
+      "x": 0,
+      "y": 402,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 11,
+      "text": "Performance",
+      "x": 0,
+      "y": 404,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 11,
+      "text": "Performance",
+      "x": 0,
+      "y": 404,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 11,
+      "text": "Performance",
+      "x": 60,
+      "y": 419,
+      "w": 82,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 8,
+      "text": "Channels",
+      "x": 0,
+      "y": 455,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 8,
+      "text": "Channels",
+      "x": 0,
+      "y": 457,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 8,
+      "text": "Channels",
+      "x": 0,
+      "y": 457,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 8,
+      "text": "Channels",
+      "x": 60,
+      "y": 472,
+      "w": 60,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 23,
+      "text": "Assignments & Solutions",
+      "x": 0,
+      "y": 508,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 23,
+      "text": "Assignments & Solutions",
+      "x": 0,
+      "y": 510,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 23,
+      "text": "Assignments & Solutions",
+      "x": 0,
+      "y": 510,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 23,
+      "text": "Assignments & Solutions",
+      "x": 60,
+      "y": 525,
+      "w": 154,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 15,
+      "text": "Fee and Payment",
+      "x": 0,
+      "y": 561,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 15,
+      "text": "Fee and Payment",
+      "x": 0,
+      "y": 563,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 15,
+      "text": "Fee and Payment",
+      "x": 0,
+      "y": 563,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 15,
+      "text": "Fee and Payment",
+      "x": 60,
+      "y": 578,
+      "w": 113,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 16,
+      "text": "Faculty Feedback",
+      "x": 0,
+      "y": 614,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 16,
+      "text": "Faculty Feedback",
+      "x": 0,
+      "y": 616,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 16,
+      "text": "Faculty Feedback",
+      "x": 0,
+      "y": 616,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 16,
+      "text": "Faculty Feedback",
+      "x": 60,
+      "y": 631,
+      "w": 116,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-full",
+      "len": 15,
+      "text": "Service Request",
+      "x": 0,
+      "y": 667,
+      "w": 298,
+      "h": 53
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 15,
+      "text": "Service Request",
+      "x": 0,
+      "y": 669,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 15,
+      "text": "Service Request",
+      "x": 0,
+      "y": 669,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 15,
+      "text": "Service Request",
+      "x": 60,
+      "y": 684,
+      "w": 102,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex h-full justify-start items-start flex-col py-0 w-full",
+      "len": 14,
+      "text": "Branch Contact",
+      "x": 0,
+      "y": 812,
+      "w": 298,
+      "h": 88
+    },
+    {
+      "tag": "DIV",
+      "cls": "h-[49px] w-full flex items-center cursor-pointer my-0.5",
+      "len": 14,
+      "text": "Branch Contact",
+      "x": 0,
+      "y": 814,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex pb-0 flex-row w-full h-full items-center px-4",
+      "len": 14,
+      "text": "Branch Contact",
+      "x": 0,
+      "y": 814,
+      "w": 298,
+      "h": 49
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-white text-sm",
+      "len": 14,
+      "text": "Branch Contact",
+      "x": 60,
+      "y": 829,
+      "w": 102,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "sticky flex flex-col items-start right-0 left-0 flex-grow ov",
+      "len": 31,
+      "text": "ABAditya BhardwajRegular Course",
+      "x": 298,
+      "y": 0,
+      "w": 1142,
+      "h": 900
+    },
+    {
+      "tag": "DIV",
+      "cls": "fixed md:w-full w-[calc(100%-298px)] z-20 bg-white shadow-sm",
+      "len": 31,
+      "text": "ABAditya BhardwajRegular Course",
+      "x": 298,
+      "y": 0,
+      "w": 1142,
+      "h": 116
+    },
+    {
+      "tag": "DIV",
+      "cls": "sm:h-[99px] sticky w-full top-0 flex py-5 m-auto max-w-[854p",
+      "len": 31,
+      "text": "ABAditya BhardwajRegular Course",
+      "x": 442,
+      "y": 0,
+      "w": 854,
+      "h": 116
+    },
+    {
+      "tag": "DIV",
+      "cls": "ml-auto flex items-center",
+      "len": 31,
+      "text": "ABAditya BhardwajRegular Course",
+      "x": 1076,
+      "y": 42,
+      "w": 220,
+      "h": 32
+    },
+    {
+      "tag": "DIV",
+      "cls": "ml-auto flex items-center cursor-pointer",
+      "len": 31,
+      "text": "ABAditya BhardwajRegular Course",
+      "x": 1120,
+      "y": 42,
+      "w": 176,
+      "h": 32
+    },
+    {
+      "tag": "DIV",
+      "cls": "w-8 h-8 bg-primary flex justify-center uppercase items-cente",
+      "len": 2,
+      "text": "AB",
+      "x": 1120,
+      "y": 42,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex space-y-0.5 items-center",
+      "len": 29,
+      "text": "Aditya BhardwajRegular Course",
+      "x": 1168,
+      "y": 48,
+      "w": 128,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex flex-col space-y-0.5 sm:space-y-0",
+      "len": 29,
+      "text": "Aditya BhardwajRegular Course",
+      "x": 1168,
+      "y": 48,
+      "w": 109,
+      "h": 20
+    },
+    {
+      "tag": "DIV",
+      "cls": "font-bold text-sm capitalize sm:text-xs",
+      "len": 15,
+      "text": "Aditya Bhardwaj",
+      "x": 1168,
+      "y": 48,
+      "w": 109,
+      "h": 20
+    }
+  ],
+  "tabsTried": [
+    {
+      "tab": "Videos",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Video",
+      "xhr": [
+        "200 https://www.aakash.ac.in/lms/_next/static/css/21985b433db14b8b.css",
+        "200 https://www.aakash.ac.in/lms/_next/static/css/f3570bb42171dc46.css",
+        "200 https://session-service.aakash.ac.in/prod/chl/api/v1/custom-test/meta-info/",
+        "204 https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&_s=2&tfd=13669",
+        "204 https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za208zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=1&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&en=page_view&_ee=1&_et=1&up.psid=00014243774&tfd=13512",
+        "200 https://session-service.aakash.ac.in/prod/chl/api/v2/itutor/package/67/course/259/chapter/?asset_source=all&node_id=76171",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/form",
+        "200 https://twa.netcoresmartech.com/dispatchngn",
+        "200 https://twa.netcoresmartech.com/dispatchngn",
+        "200 https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259"
+      ]
+    },
+    {
+      "tab": "Video",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Video&subtab=all",
+      "xhr": [
+        "204 https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&_s=3&tfd=18681"
+      ]
+    },
+    {
+      "tab": "eBooks",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+      "xhr": [
+        "204 https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1h1v9244091740za200zd9244091740xf1&_p=1796024971872&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=19&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&tag_exp=115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123785232&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F76171%2F%3Ftab%3DVideo%26subtab%3Dall&dr=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2Fchapter%2F76171%2F%3Ftab%3DVideo&sid=1796024072&sct=1&seg=1&dt=Aakash&uid=1973063&_s=4&tfd=24295"
+      ]
+    },
+    {
+      "tab": "eBook",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Ebook&subtab=General%3AGeneral",
+      "xhr": []
+    },
+    {
+      "tab": "Practice",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/chapter/76171/?tab=Practice&subtab=JCAP",
+      "xhr": []
+    }
+  ],
+  "videoOpened": true,
+  "ebookOpened": false
+}

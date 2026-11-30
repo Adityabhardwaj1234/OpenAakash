@@ -1,0 +1,11 @@
+import { openSession, LMS } from './lib/session.mjs';
+import fs from 'node:fs';
+const { ctx, page, close } = await openSession({ headless: true });
+let tok = null;
+page.on('request', r => { const h = r.headers(); if (h['access-token']) tok = h['access-token']; });
+await page.goto(`${LMS}/lms/student/home/`, { waitUntil:'domcontentloaded' });
+await page.waitForTimeout(7000);
+const cookies = (await ctx.cookies()).filter(c => /aakash/.test(c.domain));
+fs.writeFileSync('.pair.json', JSON.stringify({ token: tok, cookies }));
+console.log('captured token', tok?.slice(0,8), 'cookies', cookies.length);
+await close();

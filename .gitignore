@@ -1,0 +1,45 @@
+# --- credentials & session ------------------------------------------------
+.env
+.env.*
+!.env.example
+.aakash_session.json
+.token
+.live.json
+.cookies
+.pair.json
+
+# --- browser profile / live session state ---------------------------------
+auth/profile/
+auth/*.json
+
+# --- local caches (refetched every run) -----------------------------------
+data/
+logs/
+pipeline/state/
+.aakash_tmp/
+
+# --- dependencies ----------------------------------------------------------
+node_modules/
+
+# --- large captured evidence (regenerate with the scripts in scripts/) -----
+artifacts/rea-js.json
+artifacts/rea-player.json
+artifacts/rea-reader.json
+artifacts/shots/
+artifacts/frames/
+re/js/
+re/player/
+re/reader/
+
+# --- downloaded library (example-clone/ holds the committed sample) --------
+/library/
+/9-basic/
+/9-advanced/
+/10-basic/
+/10-advanced/
+
+# --- os noise --------------------------------------------------------------
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

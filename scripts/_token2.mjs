@@ -1,0 +1,13 @@
+import { openSession, LMS } from './lib/session.mjs';
+import fs from 'node:fs';
+const { ctx, page, close } = await openSession({ headless: true });
+let hdr = null;
+page.on('request', r => { if (/chl\/api\/v1\/itutor\/package/.test(r.url())) { const h = r.headers(); hdr = h['access-token']; } });
+await page.goto(`${LMS}/lms/student/home/`, { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(9000);
+console.log('url:', page.url());
+console.log('header token used by SPA:', hdr);
+const ls = await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>/token/i.test(k))));
+console.log('localStorage tokens:', ls);
+if (hdr) fs.writeFileSync('.token', hdr);
+await close();

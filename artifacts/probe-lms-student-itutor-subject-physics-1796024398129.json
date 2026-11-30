@@ -1,0 +1,881 @@
+{
+  "target": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+  "at": "2026-11-30T07:39:58.129Z",
+  "cookies": [
+    "ace-access-token",
+    "SSESSa0e8f32479e6dd02f90001de8e7dd4a7"
+  ],
+  "records": [
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+      "status": 200,
+      "type": "document",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:50.608Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/css/21985b433db14b8b.css",
+      "status": 200,
+      "type": "stylesheet",
+      "contentType": "text/css; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:50.788Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/css/f0b7affad486829b.css",
+      "status": 200,
+      "type": "stylesheet",
+      "contentType": "text/css; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:50.795Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/webpack-ae04504e599362d7.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:50.934Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;700;800&display=swap",
+      "status": 200,
+      "type": "stylesheet",
+      "contentType": "text/css; charset=utf-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:50.978Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/framework-b9fd9bcc3ecde907.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.123Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/main-8abf83247ce8fb35.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.504Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/772-21de8caba2783172.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.665Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/8230-251e23b7a24ff307.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.666Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2988-9ef6070fe5c396db.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.666Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/_app-b3f468efdcc060f3.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.667Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5224-f60a2c98760fc65f.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.673Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3000-1237c1122ace59fc.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.674Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4900-ee75d348706ed2eb.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.675Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/1327-042708736d974c7b.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.676Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5960-4d8194e41aaba337.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.677Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3852-464c686b950c8048.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.677Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3517-20348bd83deeded1.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.892Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/74-82dafd9de22c4f14.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.896Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3848-1e68016b36e7d564.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.923Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/images/aakash-logo-dark.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 105220,
+      "at": "2026-11-30T07:39:52.044Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "105220",
+        "content-type": "image/png",
+        "etag": "W/\"19b04-1a1f4abeb30\"",
+        "via": "1.1 a50c344740ca1c0b99e17f116e2c0b9a.cloudfront.net (CloudFront)",
+        "x-amz-cf-id": "1a-xiSz1NIdeAQVblK-JSTOrlhm0JYCrvFivTYP0H1vg_fzBy7sR_Q==",
+        "x-amz-cf-pop": "DEL54-P1",
+        "x-cache": "Miss from cloudfront"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/pOkXluTujDcZO6oYVjw8q/_buildManifest.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.933Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/pOkXluTujDcZO6oYVjw8q/_ssgManifest.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": 77,
+      "at": "2026-11-30T07:39:51.941Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/student/itutor/subject/%5Bsubject%5D-5b8753323c148c27.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:51.943Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/fonts/Gilroy-Regular.woff2",
+      "status": 200,
+      "type": "font",
+      "contentType": "font/woff2",
+      "bytes": 44328,
+      "at": "2026-11-30T07:39:52.279Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 17026,
+      "at": "2026-11-30T07:39:52.506Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://session-service.aakash.ac.in/prod/sess/api/v1/user/",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "application/json",
+      "bytes": 1230,
+      "at": "2026-11-30T07:39:53.045Z",
+      "json": true
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-MML-AM_CHTML.js?V=2.7.9",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 66465,
+      "at": "2026-11-30T07:39:53.050Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/extensions/TeX/mhchem.js?V=2.7.9",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 2597,
+      "at": "2026-11-30T07:39:53.304Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/jax/output/HTML-CSS/config.js?V=2.7.9",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 1374,
+      "at": "2026-11-30T07:39:53.320Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://session-service.aakash.ac.in/prod/sess/api/v2/user/navigation/",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "application/json",
+      "bytes": 6714,
+      "at": "2026-11-30T07:39:53.390Z",
+      "json": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/images/aakash-logo-light.svg",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/svg+xml",
+      "bytes": null,
+      "at": "2026-11-30T07:39:53.877Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnt.netcoresmartech.com/smartechclient.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "text/javascript",
+      "bytes": 1308,
+      "at": "2026-11-30T07:39:53.890Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/custom-test/meta-info/",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "application/json",
+      "bytes": 182,
+      "at": "2026-11-30T07:39:53.890Z",
+      "json": true
+    },
+    {
+      "method": "GET",
+      "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "application/json",
+      "bytes": 11580,
+      "at": "2026-11-30T07:39:53.891Z",
+      "json": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/fonts/Gilroy-Medium.woff2",
+      "status": 200,
+      "type": "font",
+      "contentType": "font/woff2",
+      "bytes": 45616,
+      "at": "2026-11-30T07:39:54.127Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/fonts/Gilroy-Bold.woff2",
+      "status": 200,
+      "type": "font",
+      "contentType": "font/woff2",
+      "bytes": 44580,
+      "at": "2026-11-30T07:39:54.158Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/7763-16697b88f2e9e33c.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.128Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5141-af82121bc60510ab.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.139Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2909-be4228469a88eee6.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.151Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/888-c9a62d46ed475776.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.212Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/2900-64d4d00ea5137253.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.216Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4008-b7f474032e9e409a.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.221Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/3122-87e925e19b332c55.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.223Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/798-1ab1cb1f888ba455.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.272Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/6651-76c4cf50fe2fcef2.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.327Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/5182-5218ed0488bfbcd0.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.330Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/4288-6a05a0e8bd9b2346.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.330Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/8685-f3b6562b6b127f8a.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.332Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-R3FJZK7LXK",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": 182865,
+      "at": "2026-11-30T07:39:54.353Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/images/no-courses.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 23370,
+      "at": "2026-11-30T07:39:54.630Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "23370",
+        "content-type": "image/png",
+        "etag": "W/\"5b4a-1a1f4abeb30\"",
+        "via": "1.1 a50c344740ca1c0b99e17f116e2c0b9a.cloudfront.net (CloudFront)",
+        "x-amz-cf-id": "Vr9LGOjEly1t8SUer17rw-5MUsMhHQrMAqvlxHQIsH0gKxB4P3vCCQ==",
+        "x-amz-cf-pop": "DEL54-P1",
+        "x-cache": "Miss from cloudfront"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/chunks/pages/student/home-adc0fc52527c9624.js",
+      "status": 200,
+      "type": "other",
+      "contentType": "application/javascript; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:54.352Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnvc.netcoresmartech.com/vc/prod/wntoken.txt?ts=1796024393953",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "text/plain",
+      "bytes": 33,
+      "at": "2026-11-30T07:39:54.657Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject%20icon-round=Maths.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 25817,
+      "at": "2026-11-30T07:39:54.899Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "25817",
+        "content-type": "image/png",
+        "etag": "\"7150a2b333f425bb7ef8b78e453e338b\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "ffRTr76ILAnFsOr0B5cupvhnCnzIV2FwOw6R8/BBw2hYi2aZpd6FmeYI2RCjASfkZ9VPTlMjhNBr3cZy7fh0By+sLbUqfRbC",
+        "x-amz-request-id": "0BBV76N99SBAHDKH",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject%20icon-round=Chemistry.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 29469,
+      "at": "2026-11-30T07:39:54.899Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "29469",
+        "content-type": "image/png",
+        "etag": "\"b1da1ce89f2a7ef8f3bf57b2bcc1dd62\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "eDU/DGkDPmJdzTwLuCIP4RbKDqRPIFjxfL9KKk82WV5UDcyCWfqukqE0GAChKyMwX1FWa6SJ1llWCefP3cXI4Xv3HZwsHE7p",
+        "x-amz-request-id": "0BBQAF00ZHF8JN3N",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject%20icon-round=MAT.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 31388,
+      "at": "2026-11-30T07:39:54.899Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "31388",
+        "content-type": "image/png",
+        "etag": "\"533266d466b57169b3f2b34548258d17\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "O3TVd2A0ljIFQheZT0d2tREzzPfLZ1n6FJpLN1HRhS1IWbnesUn4QO0op+P9FEtAaHR+JgmUf0dDXydq8zVFAQnMeGTT0DzS",
+        "x-amz-request-id": "0BBPG296KPEHKZ30",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject%20icon-round=Biology.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 31014,
+      "at": "2026-11-30T07:39:54.899Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "31014",
+        "content-type": "image/png",
+        "etag": "\"52f6d0927e65ee3e05633e4998644789\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "nRb7cO1uAWMG8Dtn6BG7CtaYUXqGWXmfEGPd4n1adRZ4OTEl1BRB66ClPlcR3+HWNCcSwhx4+l+D+NqJEcbkY0HEQVNKnqe5",
+        "x-amz-request-id": "0BBKD9WESQMQA77C",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject%20icon-round=English%20Language.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 32404,
+      "at": "2026-11-30T07:39:54.899Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "32404",
+        "content-type": "image/png",
+        "etag": "\"485a4fb24dd78a2e52d4abbb709f74ad\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "rWcqqlPYkZPYpgno8XMLwD6NKHNSrq2QuZqAn9c0VrydgdBRMNwJkder80+A+eS5bC+3jkk3h9teCBFO/8SIrN6fE9nr5sel",
+        "x-amz-request-id": "0BBSGH1SBQNB9M8H",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject%20icon-round=Physics.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 32158,
+      "at": "2026-11-30T07:39:54.906Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "32158",
+        "content-type": "image/png",
+        "etag": "\"2e724226d6e540c1e1b803e9ef1ff052\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "zkhC0tZnR6jA6l6gfCfUeD8x8offbGMCRoXkuxgY/w+QlD5MxhnOfierIk2xoQKM7ZL34dV/3O45X8/3CKGTLEi3C3qwi57J",
+        "x-amz-request-id": "0BBVEHW2B53QC8N4",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnvc.netcoresmartech.com/vc/prod/wntoken_8b950e2d81dc8aa6352c7d3cb3361b9e.txt?ts=1796024393955",
+      "status": 403,
+      "type": "fetch",
+      "contentType": "application/xml",
+      "bytes": 263,
+      "at": "2026-11-30T07:39:54.907Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject%20icon-round=Social%20Science.png",
+      "status": 200,
+      "type": "image",
+      "contentType": "image/png",
+      "bytes": 34105,
+      "at": "2026-11-30T07:39:55.226Z",
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "34105",
+        "content-type": "image/png",
+        "etag": "\"779a3832694039bc520228d1a8a95343\"",
+        "server": "AmazonS3",
+        "x-amz-id-2": "BS6l3wFkIMpZ8mmRmljyqsHLRSuybqU/YtuvQrjPWNqxwcLJRNCdE7gfsrc3vBbIi4dBydCfB6yAXK3ZpRfzwVzA+wi76BZO",
+        "x-amz-request-id": "0BBK7CSGPW7T9GMC",
+        "x-amz-server-side-encryption": "AES256"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aakash.ac.in/lms/_next/static/css/f3570bb42171dc46.css",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "text/css; charset=UTF-8",
+      "bytes": null,
+      "at": "2026-11-30T07:39:55.238Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+      "status": 200,
+      "type": "fetch",
+      "contentType": "application/json",
+      "bytes": 2083,
+      "at": "2026-11-30T07:39:55.235Z",
+      "json": true
+    },
+    {
+      "method": "GET",
+      "url": "https://osjs.netcoresmartech.com/v1/js-versioning?clientkey=ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG&siteid=8b950e2d81dc8aa6352c7d3cb3361b9e&rc=s&tk1=202610270006&tk2=1796024393955",
+      "status": 200,
+      "type": "script",
+      "contentType": "text/javascript",
+      "bytes": null,
+      "at": "2026-11-30T07:39:55.631Z"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1v9244091740za208zd9244091740xf1&_p=1796024393477&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=17&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385422~120469145~120469153~121246026~121246034~124411064&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&en=page_view&_ee=1&up.psid=00014243774&tfd=5049",
+      "status": 204,
+      "type": "fetch",
+      "contentType": "text/plain",
+      "bytes": 0,
+      "at": "2026-11-30T07:39:55.722Z"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-R3FJZK7LXK&gtm=45je6bh1v9244091740za200zd9244091740xf1&_p=1796024393477&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1422874162.1796024072&frm=0&ngs=1&pscdl=noapi&rcb=17&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-in&_s=2&tag_exp=115616986~115938465~115938469~120213116~120385422~120469145~120469153~121246026~121246034~124411064&sid=1796024072&sct=1&seg=1&dl=https%3A%2F%2Fwww.aakash.ac.in%2Flms%2Fstudent%2Fitutor%2Fsubject%2Fphysics%2F&dt=Aakash&uid=1973063&en=app_started&_ee=1&ep.current_country_code=IN&ep.profile=student&ep.persona=regular&_et=11&up.class=10&up.stream=SOF%2CSOF&up.course=OY%20One%20Year%20Integrated%20Classroom%20Course%20for%20Olympiads%20NTSE%20Class%20X%2COY%20Phase%201%20Integrated%20Classroom%20Course%20for%20Olympiads%20and%20Class%20IX&up.batch_id=9W01&up.program_status=MATR%2CMATR&up.branch=DL699%2CDL699&up.academic_career=RCC%2CRCC&up.course_component=ONL%2CONL&up.term=2728%2C2627&up.course_id=723767%2C720460&up.psid_uuid=3252e364-1225-59e1-9868-38019c466249&tfd=5119",
+      "status": 204,
+      "type": "fetch",
+      "contentType": "text/plain",
+      "bytes": 0,
+      "at": "2026-11-30T07:39:55.723Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-webpush.fabe4b30.chunk.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "text/javascript",
+      "bytes": 31272,
+      "at": "2026-11-30T07:39:55.936Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdnt.netcoresmartech.com/webactivity/ADGMOT35CHFLVDHBJNIG50K968U3DQL06IBNRHRFT7GMEL4VP1FG.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "application/javascript",
+      "bytes": 108,
+      "at": "2026-11-30T07:39:55.987Z"
+    },
+    {
+      "method": "GET",
+      "url": "https://osjs.netcoresmartech.com/prod-us/js_sdk/stable/smt-onsite.0404cf99.chunk.js",
+      "status": 200,
+      "type": "script",
+      "contentType": "text/javascript",
+      "bytes": 12281,
+      "at": "2026-11-30T07:39:56.193Z"
+    },
+    {
+      "method": "POST",
+      "url": "https://twa.netcoresmartech.com/form",
+      "status": 200,
+      "type": "xhr",
+      "contentType": "text/plain",
+      "bytes": 7,
+      "at": "2026-11-30T07:39:56.340Z"
+    },
+    {
+      "method": "POST",
+      "url": "https://twa.netcoresmartech.com/dispatchngn",
+      "status": 200,
+      "type": "xhr",
+      "contentType": "text/plain",
+      "bytes": 7,
+      "at": "2026-11-30T07:39:56.350Z"
+    }
+  ],
+  "apis": [
+    {
+      "url": "https://session-service.aakash.ac.in/prod/sess/api/v1/user/",
+      "status": 200,
+      "body": "{\"data\":{\"first_name\":\"Aditya\",\"last_name\":\"Bhardwaj\",\"psid\":\"00014243774\",\"psid_uuid\":\"3252e364-1225-59e1-9868-38019c466249\",\"phone\":\"9015943385\",\"user_id\":\"1973063\",\"is_phone_verified\":true,\"is_school_tieup\":false,\"sso_skip_eligible\":false,\"mail\":\"sonybhardwaj4@gmail.com\",\"dob\":\"2012-07-17\",\"email_verification_status\":\"pending\",\"gmail_verification_status\":\"unverified\",\"verification_attempts_left\":3,\"class\":\"10\",\"courses\":[{\"id\":\"723767\",\"type\":\"ONL\",\"name\":\"OY One Year Integrated Classroom Course for Olympiads NTSE Class X\",\"branch\":\"Jasola Vihar\",\"campus_code\":\"DL699\",\"stream\":\"SOF\",\"batches\":[],\"term\":\"2728\",\"prog_action\":\"MATR\",\"career\":\"RCC\"},{\"id\":\"720460\",\"type\":\"ONL\",\"name\":\"OY Phase 1 Integrated Classroom Course for Olympiads and Class IX\",\"branch\":\"Jasola Vihar\",\"campus_code\":\"DL699\",\"stream\":\"SOF\",\"batches\":[\"9W01\"],\"term\":\"2627\",\"prog_action\":\"MATR\",\"career\":\"RCC\"}],\"persona\":\"regular\",\"profile\":\"student\",\"persona_list\":[{\"label\":\"Regular Course\",\"persona\":\"regular\"}],\"streams\":[\"SOF\",\"SOE\",\"SOM\"],\"stream_class\":{\"SOM\":{\"classes\":[\"11\",\"12\"],\"display_name\":\"Medical\"},\"SOE\":{\"classes\":[\"11\",\"12\"],\"display_name\":\"Engineering\"},\"SOF\":{\"classes\":[\"9\",\"10\"],\"display_name\":\"Foundation\"}}},\"message\":\"OK\"}"
+    },
+    {
+      "url": "https://session-service.aakash.ac.in/prod/sess/api/v2/user/navigation/",
+      "status": 200,
+      "body": "{\"data\":{\"items\":[{\"id\":\"aakash_ng.aakash_itutor_beta\",\"title\":\"Aakash iTutor (New)\",\"url\":\"/lms/student/itutor\",\"is_collapsible\":false,\"weight\":6,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.solutions_success_magnet_success_achiever\",\"title\":\"Solutions - Success Magnet / Success Achiever\",\"url\":\"/student-dashboard-data/success-magnet\",\"is_collapsible\":false,\"weight\":7,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.home_assignments\",\"title\":\"Home Assignments\",\"url\":\"/student-dashboard-data/home_assignments\",\"is_collapsible\":false,\"weight\":2,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.test_performance\",\"title\":\"Test Performance\",\"url\":\"/lms/student/performance/test-performance\",\"is_collapsible\":false,\"weight\":1,\"parent\":\"aakash_ng.student_performance\",\"is_external\":false},{\"id\":\"aakash_ng.branch_contact\",\"title\":\"Branch Contact\",\"url\":\"/lms/branch-contact\",\"is_collapsible\":false,\"weight\":1,\"parent\":\"ng-ui-support\",\"is_external\":false},{\"id\":\"aakash_ng.service_request\",\"title\":\"Service Request\",\"url\":\"/lms/student/service-request\",\"is_collapsible\":false,\"weight\":15,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.faculty_feedback\",\"title\":\"Faculty Feedback\",\"url\":\"/lms/student/feedback\",\"is_collapsible\":false,\"weight\":14,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.student_performance\",\"title\":\"Performance\",\"url\":\"/lms/student/performance\",\"is_collapsible\":true,\"weight\":8,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.home\",\"title\":\"Home\",\"url\":\"/lms/student/home/\",\"is_collapsible\":false,\"weight\":1,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.solutions_archive_jee_mains_advanced\",\"title\":\"Solutions - Archive for JEE (Mains & Advanced)\",\"url\":\"/student-dashboard-data/jee-archive\",\"is_collapsible\":false,\"weight\":8,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.learning_section\",\"title\":\"Assignments & Solutions\",\"url\":\"/answer-key-solutions/internal\",\"is_collapsible\":true,\"weight\":11,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":true},{\"id\":\"aakash_ng.answer_key_solutions\",\"title\":\"Answer Key / Solutions\",\"url\":\"/answer-key-solutions/internal\",\"is_collapsible\":false,\"weight\":1,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.timetable_attendance\",\"title\":\"Timetable and Attendance\",\"url\":\"/lms/student/live-classes\",\"is_collapsible\":false,\"weight\":3,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.study_package\",\"title\":\"Study Package\",\"url\":\"/student-dashboard-data/study_package\",\"is_collapsible\":false,\"weight\":3,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.aakash_model_test_paper_solutions\",\"title\":\"Aakash Model Test Paper Solutions\",\"url\":\"/student-dashboard-data/model-test-papers\",\"is_collapsible\":false,\"weight\":5,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.channels\",\"title\":\"Channels\",\"url\":\"/lms/student/channels/\",\"is_collapsible\":false,\"weight\":9,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.aiats_video_solutions\",\"title\":\"AIATS Video Solutions\",\"url\":\"/student-dashboard-data/aiats-video-solution\",\"is_collapsible\":false,\"weight\":4,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true},{\"id\":\"aakash_ng.fee_payment\",\"title\":\"Fee and Payment\",\"url\":\"/lms/student/fee-payment\",\"is_collapsible\":false,\"weight\":13,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.online_tests\",\"title\":\"Tests\",\"url\":\"/lms/student/test\",\"is_collapsible\":false,\"weight\":4,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.ask_your_doubt\",\"title\":\"Ask Your Doubt\",\"url\":\"/lms/student/ask-tutor/\",\"is_collapsible\":false,\"weight\":7,\"parent\":\"classroom-user-dashboard-me\",\"is_external\":false},{\"id\":\"aakash_ng.assignments_solutions_olympiad_ntse_kvpy\",\"title\":\"Assignments & Solutions of Olympiad, NTSE & KVPY\",\"url\":\"/student-dashboard-data/solution_of_olympiad_kvpy\",\"is_collapsible\":false,\"weight\":6,\"parent\":\"aakash_ng.learning_section\",\"is_external\":true}],\"features\":{\"timetable_and_attendance\":{\"id\":\"701a46d3-9b4f-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"branch_contact\":{\"id\":\"85846dfd-2c25-11f0-abfe-02c03ce725ea\",\"is_enabled\":true},\"fee_and_payment\":{\"id\":\"701a45b2-9b4f-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"year_round_practice_tests\":{\"id\":\"544be81d-1508-11f0-abfe-02c03ce725ea\",\"is_enabled\":true},\"add_edit_student_email\":{\"id\":\"b6837215-c6a8-11f1-b27d-02b2cdf3c509\",\"is_enabled\":true},\"custom_test_generator\":{\"id\":\"560b169b-28ef-11f1-ae0d-02b2cdf3c509\",\"is_enabled\":true,\"is_premium\":false},\"qr_code\":{\"id\":\"c9a4ebde-b5eb-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"service_request\":{\"id\":\"701a4746-9b4f-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"test_scores\":{\"id\":\"856ca7f2-2c25-11f0-abfe-02c03ce725ea\",\"is_enabled\":true},\"test_schedule\":{\"id\":\"0787cd2b-3bd8-4a03-a64e-00cd9e18d2b9\",\"is_enabled\":true},\"comments\":{\"id\":\"e260927b-bb16-11f1-b27d-02b2cdf3c509\",\"is_enabled\":true},\"ask_an_expert\":{\"id\":\"9faad987-7aaf-11ed-bf1f-0257f379fe5e\",\"is_enabled\":true},\"flashcard\":{\"id\":\"12d6cd8c-4a85-11f0-abfe-02c03ce725ea\",\"is_enabled\":true},\"school_plus\":{\"id\":\"0686b28b-84bb-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"doubts_on_chat\":{\"id\":\"d5300634-625b-47b0-8c32-edb35ca02ba1\",\"is_enabled\":true},\"parent_profile\":{\"id\":\"701a4651-9b4f-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"assignment_solution\":{\"id\":\"701a7994-9b4f-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"test_performance_v2\":{\"id\":\"e942b84e-20ee-11f0-abfe-02c03ce725ea\",\"is_enabled\":true},\"website_test_scores\":{\"id\":\"91a0f714-43e1-11f1-b27d-02b2cdf3c509\",\"is_enabled\":true},\"itutor\":{\"id\":\"bf3144b6-c1a9-11ee-b27f-02c03ce725ea\",\"is_enabled\":true},\"faculty_feedback\":{\"id\":\"701a4819-9b4f-11ef-abfe-02c03ce725ea\",\"is_enabled\":true},\"net_promoter_score\":{\"id\":\"c278236b-7ca4-4643-b191-0f3cb9508724\",\"is_enabled\":true},\"download_app_banner\":{\"id\":\"b42ff2d8-c6a8-11f1-b27d-02b2cdf3c509\",\"is_enabled\":true},\"channels\":{\"id\":\"b8d6be3e-99e9-11f0-8180-02c03ce725ea\",\"is_enabled\":true},\"practice_test\":{\"id\":\"70a4974a-500c-11f0-8180-02c03ce725ea\",\"is_enabled\":true}},\"configurations\":{\"in_app_feedback\":{\"appstore_feedback\":false,\"in_app_feedback\":true,\"in_app_feedback_popup\":false,\"playstore_feedback\":false},\"notification_popup\":{\"time_interval_in_hours\":24,\"launch_interval\":5,\"notification_enabled\":true},\"service_request\":{\"profile\":true,\"timetable_and_attendance\":true,\"fee_payment\":{\"payment_failed\":true,\"receipt_not_received\":true}}}},\"message\":\"OK\"}"
+    },
+    {
+      "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/custom-test/meta-info/",
+      "status": 200,
+      "body": "{\"data\":{\"test_creation_limit\":5,\"test_daily_limit\":5,\"time_left_for_the_day\":39009,\"test_question_count\":[5,10,15],\"max_subjects_allowed\":4,\"max_chapters_allowed\":4},\"message\":\"OK\"}"
+    },
+    {
+      "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/",
+      "status": 200,
+      "body": "{\"data\":{\"packages\":[{\"id\":67,\"title\":\"Class 9 CBSE for Foundation\",\"package_ext_id\":\"SOF_09_CBSE Board_2023_Class09\",\"is_selected\":true,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":259,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"SOF CBSE Board-09-Physics\",\"subject_id\":22663,\"total_chapters\":6,\"progress_percentage\":0.05052485,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":260,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"SOF CBSE Board-09-Chemistry\",\"subject_id\":22664,\"total_chapters\":5,\"progress_percentage\":0.0068834494,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":262,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"SOF CBSE Board-09-Mathematics\",\"subject_id\":22665,\"total_chapters\":22,\"progress_percentage\":2.4869664,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":261,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"SOF CBSE Board-09-Biology\",\"subject_id\":22668,\"total_chapters\":11,\"progress_percentage\":0.0792762,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":283,\"slug\":\"mental ability\",\"subject_name\":\"Mental Ability\",\"name\":\"SOF CBSE Board-09-Mental Ability\",\"subject_id\":22669,\"total_chapters\":18,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject icon-round=MAT.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":265,\"slug\":\"english\",\"subject_name\":\"English\",\"name\":\"SOF CBSE Board-09-English\",\"subject_id\":22678,\"total_chapters\":17,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject icon-round=English Language.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1},{\"id\":264,\"slug\":\"social science\",\"subject_name\":\"Social Science\",\"name\":\"SOF CBSE Board-09-Social Science\",\"subject_id\":22683,\"total_chapters\":35,\"progress_percentage\":0.0,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject icon-round=Social Science.png\",\"language\":\"en\",\"exam\":\"Class09\",\"sequence\":1}],\"languages\":[\"en\"],\"selected_language\":\"en\",\"exam_type\":\"Class09\",\"contains_flashcard\":true,\"class\":\"9\",\"stream\":\"SOF\"},{\"id\":189,\"title\":\"Class 09 for Olympiad-CBSE\",\"package_ext_id\":\"SOF_09_CBSE_2023_Junior Olympiad_189\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":688,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(NSEJS)\",\"subject_id\":22663,\"total_chapters\":28,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[9,9,10,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":719,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(INJSO)\",\"subject_id\":22663,\"total_chapters\":22,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":689,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(NSEJS)\",\"subject_id\":22664,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":720,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(INJSO)\",\"subject_id\":22664,\"total_chapters\":16,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":686,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics\",\"subject_id\":22665,\"total_chapters\":23,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"IOQM\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":687,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics(RMO)\",\"subject_id\":22665,\"total_chapters\":7,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"RMO/INMO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":690,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(NSEJS)\",\"subject_id\":22668,\"total_chapters\":17,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":721,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(INJSO)\",\"subject_id\":22668,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"olympiad\",\"contains_flashcard\":false,\"class\":\"9\",\"stream\":\"SOF\"},{\"id\":64,\"title\":\"Class 10 CBSE for Foundation\",\"package_ext_id\":\"SOF_10_CBSE Board_2023_Class10\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":244,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"SOF CBSE Board-10 Physics\",\"subject_id\":22663,\"total_chapters\":8,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":245,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"SOF CBSE Board-10 Chemistry\",\"subject_id\":22664,\"total_chapters\":6,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":246,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"SOF CBSE Board-10 Mathematics\",\"subject_id\":22665,\"total_chapters\":19,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":243,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"SOF CBSE Board-10 Biology\",\"subject_id\":22668,\"total_chapters\":11,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":247,\"slug\":\"mental ability\",\"subject_name\":\"Mental Ability\",\"name\":\"SOF CBSE Board-10 Mental Ability\",\"subject_id\":22669,\"total_chapters\":27,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject icon-round=MAT.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":248,\"slug\":\"english\",\"subject_name\":\"English\",\"name\":\"SOF CBSE Board-10 English\",\"subject_id\":22678,\"total_chapters\":19,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject icon-round=English Language.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1},{\"id\":250,\"slug\":\"social science\",\"subject_name\":\"Social Science\",\"name\":\"SOF CBSE Board-10 Social Science\",\"subject_id\":22683,\"total_chapters\":25,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject icon-round=Social Science.png\",\"language\":\"en\",\"exam\":\"Class10\",\"sequence\":1}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"Class10\",\"contains_flashcard\":true,\"class\":\"10\",\"stream\":\"SOF\"},{\"id\":188,\"title\":\"Class 10 for Olympiad-CBSE\",\"package_ext_id\":\"SOF_10_CBSE_2023_Junior Olympiad_188\",\"is_selected\":false,\"is_selected_flashcard\":false,\"user_class\":null,\"user_class_flashcard\":null,\"courses\":[{\"id\":688,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(NSEJS)\",\"subject_id\":22663,\"total_chapters\":28,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[9,9,10,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":719,\"slug\":\"physics\",\"subject_name\":\"Physics\",\"name\":\"Olympiad Class-10_Physics(INJSO)\",\"subject_id\":22663,\"total_chapters\":22,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject icon-round=Physics.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":689,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(NSEJS)\",\"subject_id\":22664,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":720,\"slug\":\"chemistry\",\"subject_name\":\"Chemistry\",\"name\":\"Olympiad Class-10_Chemistry(INJSO)\",\"subject_id\":22664,\"total_chapters\":16,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject icon-round=Chemistry.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":686,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics\",\"subject_id\":22665,\"total_chapters\":23,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"IOQM\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":687,\"slug\":\"mathematics\",\"subject_name\":\"Mathematics\",\"name\":\"Olympiad Class-10_Mathematics(RMO)\",\"subject_id\":22665,\"total_chapters\":7,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject icon-round=Maths.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"RMO/INMO\",\"exam\":\"Junior Olympiad\",\"sequence\":2},{\"id\":690,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(NSEJS)\",\"subject_id\":22668,\"total_chapters\":17,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,9,10],\"language\":\"en\",\"stage\":\"NSEJS\",\"exam\":\"Junior Olympiad\",\"sequence\":1},{\"id\":721,\"slug\":\"biology\",\"subject_name\":\"Biology\",\"name\":\"Olympiad Class-10_Biology(INJSO)\",\"subject_id\":22668,\"total_chapters\":12,\"icon\":\"https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject icon-round=Biology.png\",\"classes\":[8,8,9,9,10,10],\"language\":\"en\",\"stage\":\"INJSO\",\"exam\":\"Junior Olympiad\",\"sequence\":2}],\"languages\":[\"en\"],\"selected_language\":null,\"exam_type\":\"olympiad\",\"contains_flashcard\":false,\"class\":\"10\",\"stream\":\"SOF\"}]},\"message\":\"OK\"}"
+    },
+    {
+      "url": "https://session-service.aakash.ac.in/prod/chl/api/v1/itutor/package/67/subject/?class=&course_id=259",
+      "status": 200,
+      "body": "{\"data\":{\"chapters\":[{\"id\":76171,\"sequence\":1,\"name\":\"Describing Motion Around Us\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792035047666Motion.jpg\",\"asset_info\":{\"video\":{\"count\":58,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":8,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.061577935},{\"id\":76087,\"sequence\":2,\"name\":\"How Forces Affect Motion\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043143122Force and Laws of Motion.jpg\",\"asset_info\":{\"video\":{\"count\":25,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":75919,\"sequence\":3,\"name\":\"Work, Energy and Simple Machines\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":33,\"is_unlocked\":true},\"ebook\":{\"count\":5,\"is_unlocked\":true},\"practice\":{\"count\":5,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.16391861},{\"id\":75835,\"sequence\":4,\"name\":\"Sound Waves: Characteristics and Applications\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1792043158903Sound.jpg\",\"asset_info\":{\"video\":{\"count\":30,\"is_unlocked\":true},\"ebook\":{\"count\":4,\"is_unlocked\":true},\"practice\":{\"count\":6,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":76006,\"sequence\":5,\"name\":\"Gravitation\",\"icon\":\"https://d3vo8rtp78h2dc.cloudfront.net/lcmsnode/assets/1754544352705Gravitation.jpg\",\"asset_info\":{\"video\":{\"count\":29,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":7,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":0.0},{\"id\":127388,\"sequence\":6,\"name\":\"Measurement\",\"asset_info\":{\"video\":{\"count\":0,\"is_unlocked\":true},\"ebook\":{\"count\":0,\"is_unlocked\":true},\"practice\":{\"count\":0,\"is_unlocked\":true},\"audio\":{\"count\":0,\"is_unlocked\":true}},\"progress_percentage\":100.0}]},\"message\":\"OK\"}"
+    }
+  ],
+  "dom": {
+    "url": "https://www.aakash.ac.in/lms/student/itutor/subject/physics/",
+    "title": "Aakash",
+    "text": "Home\nTimetable and Attendance\nTests\nAakash iTutor (New)\nAsk Your Doubt\nPerformance\nChannels\nAssignments & Solutions\nFee and Payment\nFaculty Feedback\nService Request\nSUPPORT\nBranch Contact\nClass 9 CBSE for Foundation\nAB\nAditya Bhardwaj\nPhysics\n6 Chapters\n0% Completed\nChemistry\n5 Chapters\n0% Completed\nMathematics\n22 Chapters\n2% Completed\nBiology\n11 Chapters\n0% Completed\nMental Ability\n18 Chapters\nYet to Start\nEnglish\n17 Chapters\nYet to Start\nSocial Science\n35 Chapters\nYet to Start\nChallenge yourself with personalized questions\nCreate Test\n+\n01Describing Motion Around Us\n58 Videos\n5 eBooks\n8 Practice\n0%\n02How Forces Affect Motion\n25 Videos\n4 eBooks\n7 Practice\nYet to start\n03Work, Energy and Simple Machines\n33 Videos\n5 eBooks\n5 Practice\n0%\n04Sound Waves: Characteristics and Applications\n30 Videos\n4 eBooks\n6 Practice\nYet to start\n05Gravitation\n29 Videos\n7 Practice\nYet to start\n\nAakash",
+    "links": [
+      {
+        "href": "/lms/student/home/",
+        "text": ""
+      }
+    ],
+    "buttons": [
+      "Create Test\n+"
+    ],
+    "imgs": [
+      {
+        "src": "https://www.aakash.ac.in/lms/images/aakash-logo-light.svg",
+        "alt": "Aakash Logo"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049613120Subject%20icon-round=Physics.png",
+        "alt": "Subject Icon"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049278281Subject%20icon-round=Chemistry.png",
+        "alt": "Subject Icon"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049290098Subject%20icon-round=Maths.png",
+        "alt": "Subject Icon"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049428162Subject%20icon-round=Biology.png",
+        "alt": "Subject Icon"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049456712Subject%20icon-round=MAT.png",
+        "alt": "Subject Icon"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049531132Subject%20icon-round=English%20Language.png",
+        "alt": "Subject Icon"
+      },
+      {
+        "src": "https://content-aakash.s3.ap-south-1.amazonaws.com/lcmsnode/subject-icon/1705049640579Subject%20icon-round=Social%20Science.png",
+        "alt": "Subject Icon"
+      }
+    ],
+    "videos": [
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      },
+      {
+        "tag": "SOURCE",
+        "src": ""
+      }
+    ]
+  }
+}
