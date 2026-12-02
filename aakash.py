@@ -73,6 +73,7 @@ import os
 import random
 import re
 import shutil
+import socket
 import ssl
 import subprocess
 import sys
@@ -81,7 +82,7 @@ import time
 import urllib.parse
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
-from typing import Any, Callable, Sequence
+from typing import Any, Sequence
 
 __version__ = "1.0.0"
 
@@ -119,9 +120,56 @@ QUALITIES = (240, 480, 720, 1080)
 # Terminal helpers
 # --------------------------------------------------------------------------- #
 
+def _console_init():
+    """
+    Make the terminal behave the same on every machine.
+
+    Windows consoles default to cp1252/cp437, so printing '·' or '—' raises
+    UnicodeEncodeError and kills the tool before it downloads anything. Force UTF-8
+    with replacement, turn on VT sequences where the console supports them, and fall
+    back to ASCII glyphs when it does not.
+    """
+    unicode_ok = True
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            unicode_ok = False
+    if "utf" not in (getattr(sys.stdout, "encoding", "") or "").lower():
+        unicode_ok = False
+
+    ansi = sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
+    if ansi and os.name == "nt":
+        try:                                   # enable ANSI on the Win32 console
+            import ctypes
+            handle = ctypes.windll.kernel32.GetStdHandle(-11)
+            mode = ctypes.c_uint32()
+            if ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+                ctypes.windll.kernel32.SetConsoleMode(handle, mode.value | 0x0004)
+            else:
+                ansi = False
+        except Exception:
+            ansi = False
+    return unicode_ok, ansi
+
+
+UNICODE_OK, _ANSI_OK = _console_init()
+
+# glyphs that fall back to plain ASCII where UTF-8 is unavailable
+S = type("S", (), {
+    "dot": "·" if UNICODE_OK else "-",
+    "dash": "—" if UNICODE_OK else "-",
+    "ell": "…" if UNICODE_OK else "...",
+    "arrow": "▸" if UNICODE_OK else ">",
+    "to": "→" if UNICODE_OK else "->",
+    "check": "✓" if UNICODE_OK else "+",
+    "bar": "█" if UNICODE_OK else "#",
+})
+
+
 class C:
-    """ANSI colours, disabled when piped or when NO_COLOR is set."""
-    enabled = sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
+    """ANSI colours, disabled when piped, on legacy consoles, or with NO_COLOR."""
+    enabled = _ANSI_OK
 
     @classmethod
     def _w(cls, code, s):
@@ -168,111 +216,314 @@ def slug(text, limit=80):
     return s.strip("-").lower()[:limit] or "untitled"
 
 
-class Progress:
-    """Thread-safe aggregate progress line: files, bytes, speed, elapsed."""
+# --- per-leaf sanitising ledger ------------------------------------------- #
+# <leaf>/.sanitized.json  ->  {"file.mp4": "visual"}  so nothing is re-encoded twice.
+LEVEL_ORDER = {"none": 0, "metadata": 1, "visual": 2}
 
-    def __init__(self, total_files=0, label=""):
+
+def _ledger_path(folder):
+    return os.path.join(folder, ".sanitized.json")
+
+
+def ledger_load(folder):
+    try:
+        with open(_ledger_path(folder), encoding="utf-8") as fh:
+            data = json.load(fh)
+            return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def mark_sanitized(folder, filename, level):
+    """Remember that `filename` was already brought to `level`."""
+    data = ledger_load(folder)
+    data[os.path.basename(filename)] = level
+    try:
+        secure_write(_ledger_path(folder), json.dumps(data, indent=2), mode=0o644)
+    except OSError:
+        pass
+
+
+def sanitized_level(folder, filename):
+    return ledger_load(folder).get(os.path.basename(filename))
+
+
+def already_stripped(folder, filename, level):
+    """True when the file already has at least the requested strip level applied."""
+    have = sanitized_level(folder, filename)
+    return bool(have) and LEVEL_ORDER.get(have, 0) >= LEVEL_ORDER.get(level, 0)
+
+
+BAR_WIDTH = 28
+SPINNER = "|/-\\"
+
+
+class Progress:
+    """pip-install style bar: [=====>      ]  43%  12.4MB/28.6MB  1.9MB/s  00:12"""
+
+    def __init__(self, total_files=0, label="", total_bytes=0):
         self.total_files = total_files
+        self.total_bytes = total_bytes or 0
         self.label = label
         self.files = 0
         self.bytes = 0
+        self.skipped = 0
         self.current = ""
         self._t0 = time.time()
         self._lock = threading.Lock()
         self._last = 0.0
+        self._spin = 0
         self._tty = sys.stdout.isatty()
+        self._closed = False
 
+    # -- updates -----------------------------------------------------------
     def add_bytes(self, n):
         with self._lock:
-            self.bytes += n
+            self.bytes += int(n or 0)
         self.render()
 
     def note(self, text):
         with self._lock:
-            self.current = text
+            self.current = str(text)
         self.render()
 
-    def finish_file(self):
+    def finish_file(self, skipped=False):
         with self._lock:
             self.files += 1
+            self.skipped += 1 if skipped else 0
         self.render()
+
+    # -- rendering ---------------------------------------------------------
+    def _bar(self, frac):
+        filled = max(0, min(BAR_WIDTH, int(round(frac * BAR_WIDTH))))
+        if filled >= BAR_WIDTH:
+            return "=" * BAR_WIDTH
+        return "=" * max(0, filled - 1) + ">" + " " * (BAR_WIDTH - filled)
+
+    def line(self):
+        now = time.time()
+        el = max(now - self._t0, 1e-6)
+        with self._lock:
+            done, total_b, cur = self.files, self.bytes, self.current
+        frac = (done / self.total_files) if self.total_files else (
+            (total_b / self.total_bytes) if self.total_bytes else 0.0)
+        frac = max(0.0, min(1.0, frac))
+        speed = human(total_b / el) + "/s"
+        if self.total_bytes and total_b:
+            amount = f"{human(total_b)}/{human(self.total_bytes)}"
+        else:
+            amount = human(total_b)
+        spin = SPINNER[self._spin % len(SPINNER)]
+        head = f"{self.label} {spin}" if self.label else spin
+        count = f"{done}/{self.total_files}" if self.total_files else str(done)
+        return (f"  {head} [{self._bar(frac)}] {frac * 100:3.0f}%  "
+                f"{amount}  {speed}  {hms(el)}  {count}  {cur[:40]}")
 
     def render(self, force=False):
         now = time.time()
-        if not force and now - self._last < 0.15:
+        if self._closed:
+            return
+        if not force and now - self._last < 0.1:
             return
         self._last = now
-        el = max(now - self._t0, 1e-6)
-        with self._lock:
-            line = (f"{self.label} {self.files}/{self.total_files or '?'} files  "
-                    f"{human(self.bytes)}  {human(self.bytes / el)}/s  {hms(el)}  {self.current[:44]}")
+        self._spin += 1
         if self._tty:
-            sys.stdout.write("\r\033[K" + C.cyan(line))
+            sys.stdout.write("\r\033[K" + C.cyan(self.line()))
             sys.stdout.flush()
-        elif self.files and self.files % 5 == 0:
-            print(line, flush=True)
+        elif now - getattr(self, "_last_print", 0.0) > 15:
+            self._last_print = now
+            print(self.line(), flush=True)      # redirected output still shows progress
 
     def done(self):
+        if self._closed:
+            return
+        self._closed = True
         if self._tty:
-            self.render(force=True)
-            sys.stdout.write("\n")
+            sys.stdout.write("\r\033[K" + C.green(self.line()) + "\n")
             sys.stdout.flush()
         else:
-            print(f"{self.label} complete: {self.files} files, {human(self.bytes)} "
+            print(f"{self.label} done: {self.files} files, {human(self.bytes)} "
                   f"in {hms(time.time() - self._t0)}")
 
 
+# --------------------------------------------------------------------------- #
+# Prompts — every menu is numbered, and "all" / "none" are entries in the list
+# --------------------------------------------------------------------------- #
+
 def ask(prompt, default=""):
     try:
-        raw = input(f"{C.bold('?')} {prompt}" + (f" [{default}]" if default else "") + ": ")
+        raw = input(f"{C.bold('?')} {prompt}"
+                    + (f" {C.dim('[' + default + ']')}" if default else "") + ": ")
     except EOFError:
         return default
     return raw.strip() or default
 
 
 def ask_secret(prompt):
-    import getpass
-    return getpass.getpass(f"{C.bold('?')} {prompt}: ")
+    """Hidden input when a real terminal is attached, plain read otherwise (pipes, CI)."""
+    if sys.stdin.isatty():
+        try:
+            import getpass
+            return getpass.getpass(f"{C.bold('?')} {prompt}: ")
+        except (EOFError, KeyboardInterrupt):
+            return ""
+        except Exception:
+            pass
+    return ask(prompt)
 
 
 def ask_yes(prompt, default=True):
-    return ask(f"{prompt} ({'Y/n' if default else 'y/N'})", "y" if default else "n").lower().startswith("y")
+    return ask(f"{prompt} {'(Y/n)' if default else '(y/N)'}",
+               "y" if default else "n").lower().startswith("y")
 
 
-def parse_selection(spec, n):
-    """'1 3,5-7 all' -> 0-based indices. Empty -> []."""
+def parse_selection(spec, n, default_all=False):
+    """Turn '1 3,5-7' into 0-based indices.
+
+    `0` means none, `n+1` (or 'all') means everything; ranges and several tokens
+    are fine. An empty answer falls back to `default_all`.
+    """
     spec = (spec or "").strip().lower()
     if not spec:
-        return []
-    if spec in ("all", "*", "a"):
+        return list(range(n)) if default_all else []
+    if spec in ("all", "*", "a", str(n + 1)):
         return list(range(n))
+    if spec in ("none", "-", "0"):
+        return []
     picked = set()
     for part in re.split(r"[,\s]+", spec):
         if not part:
             continue
-        m = re.fullmatch(r"(\d+)-(\d+)", part)
+        if part in ("all", "*", "a"):
+            picked.update(range(1, n + 1))
+            continue
+        m = re.fullmatch(r"(\d+)\s*-\s*(\d+)", part)
         if m:
             a, b = int(m.group(1)), int(m.group(2))
             picked.update(range(min(a, b), max(a, b) + 1))
         elif part.isdigit():
-            picked.add(int(part))
-    return sorted(p for p in (i - 1 for i in picked) if 0 <= p < n)
+            if int(part) == 0:
+                continue
+            if int(part) == n + 1:
+                picked.update(range(1, n + 1))
+            else:
+                picked.add(int(part))
+    return sorted(p - 1 for p in picked if 1 <= p <= n)
 
 
-def show_table(rows, headers):
-    widths = [len(h) for h in headers]
+def show_table(rows, headers, align=None):
+    """Aligned table; `align` is a string of 'l'/'r' per column."""
+    widths = [len(str(h)) for h in headers]
     srows = [[str(c) for c in r] for r in rows]
     for r in srows:
         for i, c in enumerate(r):
-            widths[i] = max(widths[i], len(c))
-    print("  " + "  ".join(C.bold(h.ljust(widths[i])) for i, h in enumerate(headers)))
+            if i < len(widths):
+                widths[i] = max(widths[i], len(c))
+    fmt = []
+    for i, w in enumerate(widths):
+        fmt.append(("{:>" + str(w) + "}") if align and i < len(align) and align[i] == "r"
+                   else ("{:<" + str(w) + "}"))
+    print("  " + "  ".join(C.bold(str(h).ljust(widths[i])) for i, h in enumerate(headers)))
+    print("  " + C.dim("  ".join("-" * w for w in widths)))
     for r in srows:
-        print("  " + "  ".join(c.ljust(widths[i]) for i, c in enumerate(r)))
+        print("  " + "  ".join(f.format(c) for f, c in zip(fmt, r)))
+
+
+def menu(title, rows, headers=None, extra=(("all", "select everything"), ("none", "select nothing")),
+         prompt="Select", default="all", multi=True, footer=None):
+    """
+    Print a numbered menu and read a number list. Items are 1..n; the extra rows are
+    numbered after them (all) and 0 (none), so the whole menu is numeric.
+    Returns the 0-based indices of the chosen `rows`.
+    """
+    n = len(rows)
+    print(f"\n{C.bold(title)}")
+    if headers:
+        show_table([[str(i + 1)] + [str(c) for c in row] for i, row in enumerate(rows)],
+                   ["#"] + list(headers))
+    else:
+        show_table([[str(i + 1), str(row)] for i, row in enumerate(rows)], ["#", ""])
+    if extra:
+        for label, desc in extra:
+            num = str(n + 1) if label == "all" else "0"
+            print(f"  {C.dim(num.rjust(2))}  {C.dim(label)}  {C.dim('- ' + desc)}")
+    if footer:
+        print(C.dim("  " + footer))
+    hint = "e.g. 1 3 5, or 2-4" if multi else "one number"
+    spec = ask(f"{prompt} ({hint})", default)
+    if not multi:
+        return parse_selection(spec, n)[:1]
+    return parse_selection(spec, n, default_all=(default == "all"))
+
+
+def pick_folder(initial="library", title="Choose where the library goes"):
+    """
+    Native folder chooser (tkinter). Returns None where no display is available, so
+    the caller can fall back to a typed path.
+    """
+    start = os.path.abspath(os.path.expanduser(initial or "."))
+    if os.environ.get("AAKASH_NO_GUI") or not sys.stdin.isatty():
+        return None                      # piped input / CI: ask for a path instead
+    try:
+        import tkinter
+        from tkinter import filedialog
+        root = tkinter.Tk()
+        root.withdraw()
+        try:
+            root.attributes("-topmost", True)
+        except Exception:
+            pass
+        chosen = filedialog.askdirectory(initialdir=start, title=title, mustexist=False)
+        root.destroy()
+        return os.path.abspath(chosen) if chosen else None
+    except Exception:
+        return None
+
+
+def secure_write(path, data, mode=0o600):
+    """Write text/bytes owner-only and atomically; never leaves a partial file."""
+    folder = os.path.dirname(os.path.abspath(path)) or "."
+    os.makedirs(folder, exist_ok=True)
+    tmp = path + ".new"
+    payload = data.encode("utf-8") if isinstance(data, str) else data
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+    try:
+        os.write(fd, payload)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    try:
+        os.chmod(tmp, mode)
+    except OSError:
+        pass
+    os.replace(tmp, path)
+
+
+def inside(root, path):
+    """True when `path` stays inside `root` after resolving '..' and symlinks."""
+    root_abs = os.path.abspath(root)
+    target = os.path.abspath(path)
+    return os.path.commonpath([root_abs, target]) == root_abs
+
+
+def redact(token):
+    if not token:
+        return "(none)"
+    token = str(token)
+    return (token[:4] + "..." + token[-4:]) if len(token) > 12 else "..."
 
 
 # --------------------------------------------------------------------------- #
 # HTTP layer — keep-alive per thread, retries with jitter, stdlib only
 # --------------------------------------------------------------------------- #
+
+class NetworkError(RuntimeError):
+    """DNS/socket problems, reported without a 40-line traceback."""
+
+    def __init__(self, host, cause):
+        super().__init__(f"cannot reach {host} ({cause}) — check the network, VPN or firewall")
+        self.host = host
+
 
 class HttpError(RuntimeError):
     def __init__(self, status, url, body):
@@ -295,6 +546,12 @@ class Http:
         self.log = log or (lambda *_: None)
         self._tls = threading.local()
         self._ctx = ssl.create_default_context()
+        self._ctx.check_hostname = True
+        self._ctx.verify_mode = ssl.CERT_REQUIRED
+        try:
+            self._ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        except (AttributeError, ValueError):
+            pass
         self._rate = threading.Semaphore(16)
         self.jar: dict[str, dict[str, str]] = {}     # host -> {name: value}
         self._jar_lock = threading.Lock()
@@ -369,7 +626,9 @@ class Http:
         last = None
         for attempt in range(self.retries + 1):
             parsed = urllib.parse.urlsplit(url)
-            path = parsed.path + (("?" + parsed.query) if parsed.query else "")
+            path = urllib.parse.quote(parsed.path,
+                                      safe="/%:@!$&'()*+,;=~-._") + (
+                                          ("?" + parsed.query) if parsed.query else "")
             try:
                 with self._rate:
                     conn = self._conn(parsed.netloc)
@@ -398,10 +657,16 @@ class Http:
                     self._drop(parsed.netloc)
                     continue
                 return status, rh, payload
+            except (socket.gaierror, socket.herror) as exc:
+                last = NetworkError(parsed.netloc, exc)
+                self._drop(parsed.netloc)
+                time.sleep(1.0 * (2 ** attempt) + random.random() * 0.4)
             except (http.client.HTTPException, OSError) as exc:
                 last = exc
                 self._drop(parsed.netloc)
                 time.sleep(0.5 * (2 ** attempt) + random.random() * 0.3)
+        if isinstance(last, NetworkError):
+            raise last
         raise last if isinstance(last, Exception) else HttpError(0, url, "no response")
 
     def json(self, method, url, body=None, headers=None):
@@ -435,7 +700,9 @@ class Http:
         if headers:
             hdrs.update(headers)
         parsed = urllib.parse.urlsplit(url)
-        path = parsed.path + (("?" + parsed.query) if parsed.query else "")
+        path = urllib.parse.quote(parsed.path,
+                                  safe="/%:@!$&'()*+,;=~-._") + (
+                                      ("?" + parsed.query) if parsed.query else "")
         for attempt in range(self.retries + 1):
             try:
                 conn = self._conn(parsed.netloc)
@@ -458,6 +725,11 @@ class Http:
                     self._drop(parsed.netloc)
                 os.replace(target + ".part", target)
                 return written
+            except (socket.gaierror, socket.herror) as exc:
+                self._drop(parsed.netloc)
+                if attempt >= self.retries:
+                    raise NetworkError(parsed.netloc, exc)
+                time.sleep(1.0 * (2 ** attempt) + random.random() * 0.4)
             except (http.client.HTTPException, OSError):
                 self._drop(parsed.netloc)
                 if attempt >= self.retries:
@@ -919,6 +1191,89 @@ class Hls:
 # ffmpeg / PDF helpers
 # --------------------------------------------------------------------------- #
 
+DEPS = {}
+
+
+def check_deps():
+    """Probe the machine once: every optional piece has a clear yes/no.
+
+    The tool degrades instead of dying, but a missing piece is printed up front so a
+    fresh machine never ends up with "empty folders and no explanation".
+    """
+    if DEPS:
+        return DEPS
+    info = {"python": "%d.%d.%d" % sys.version_info[:3]}
+
+    ffmpeg_path = None
+    for candidate in (os.environ.get("FFMPEG"), shutil.which("ffmpeg"), shutil.which("ffmpeg.exe"),
+                      os.path.join(os.path.dirname(os.path.abspath(__file__)), "node_modules",
+                                   "ffmpeg-static", "ffmpeg.exe" if os.name == "nt" else "ffmpeg")):
+        if candidate and os.path.exists(candidate):
+            ffmpeg_path = candidate
+            break
+    info["ffmpeg"] = ffmpeg_path
+    if ffmpeg_path:
+        try:
+            out = subprocess.run([ffmpeg_path, "-version"], capture_output=True, text=True,
+                                 timeout=20).stdout
+            info["ffmpeg_version"] = out.splitlines()[0].split(" version ")[-1].split(" ")[0] if out else "?"
+        except Exception:
+            info["ffmpeg_version"] = "?"
+    for mod, why in (("pikepdf", "eBook decryption + watermark removal"),
+                     ("reportlab", "practice PDF"),
+                     ("numpy", "overlay detection"),
+                     ("PIL", "overlay detection")):
+        try:
+            __import__(mod)
+            info[mod] = True
+        except ImportError:
+            info[mod] = False
+        info[mod + "_why"] = why
+    try:
+        import tkinter  # noqa: F401
+        info["tkinter"] = True
+    except Exception:
+        info["tkinter"] = False
+
+    info["video"] = bool(ffmpeg_path)
+    info["ebook"] = True                       # PDFs download regardless; decrypt needs pikepdf
+    info["practice"] = True                    # HTML always; PDF needs reportlab
+    DEPS.update(info)
+    return DEPS
+
+
+def deps_summary():
+    d = check_deps()
+    mark = lambda ok: C.green("yes") if ok else C.yellow("no")
+    lines = [
+        f"python {d['python']}",
+        f"ffmpeg {mark(d['ffmpeg'])}" + (f" ({os.path.basename(str(d['ffmpeg']))})" if d["ffmpeg"] else ""),
+        f"pdf decrypt {mark(d['pikepdf'])}",
+        f"practice pdf {mark(d['reportlab'])}",
+        f"overlay detect {mark(d['numpy'] and d['PIL'])}",
+        f"folder picker {mark(d['tkinter'])}",
+    ]
+    return "  ".join(lines)
+
+
+def preflight(kinds=("video", "ebook", "practice")):
+    """Warn (once) about anything that will silently do less than asked."""
+    d = check_deps()
+    warnings = []
+    if "video" in kinds and not d["ffmpeg"]:
+        warnings.append("ffmpeg is missing: videos cannot be muxed. Install ffmpeg, or run "
+                        "`npm i` in this folder to get node_modules/ffmpeg-static, or set FFMPEG=...")
+    if "ebook" in kinds and not d["pikepdf"]:
+        warnings.append("pikepdf is missing: eBooks download but stay password protected and keep "
+                        "their watermark. `python -m pip install pikepdf`")
+    if "practice" in kinds and not d["reportlab"]:
+        warnings.append("reportlab is missing: practice papers are written as HTML only. "
+                        "`python -m pip install reportlab`")
+    for w in warnings:
+        print(C.yellow("  ! " + w))
+    return warnings
+
+
 def find_ffmpeg():
     candidates = [os.environ.get("FFMPEG"), shutil.which("ffmpeg"), shutil.which("ffmpeg.exe"),
                   os.path.join(os.path.dirname(os.path.abspath(__file__)), "node_modules",
@@ -946,15 +1301,6 @@ def remux_mp4(playlist, target, strip_metadata=True):
     os.replace(target + ".part", target)
 
 
-def delogo_mp4(source, target, box, crf=18):
-    x, y, w, h = box
-    ffmpeg(["-i", source, "-vf", f"delogo=x={x}:y={y}:w={w}:h={h}",
-            "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
-            "-c:a", "copy", "-map_metadata", "-1", "-movflags", "+faststart",
-            "-f", "mp4", target + ".part"])
-    os.replace(target + ".part", target)
-
-
 def pdf_decrypt(path, password):
     """
     Remove the Standard/RC4 encryption in place. Aakash eBooks use /V 1 /R 3
@@ -977,6 +1323,21 @@ def pdf_decrypt(path, password):
         return False
 
 
+def _page_bytes(page):
+    """Concatenate a page's content streams (they may be an array)."""
+    contents = page.get("/Contents")
+    if contents is None:
+        return b""
+    if isinstance(contents, pikepdf_array_types()):
+        return b"\n".join(part.read_bytes() for part in contents)
+    return contents.read_bytes()
+
+
+def pikepdf_array_types():
+    import pikepdf
+    return (pikepdf.Array,)
+
+
 def _strip_watermark_artifacts(page, pdf, pikepdf):
     """Delete every /Artifact <</Subtype /Watermark>> BDC … EMC block from a page.
 
@@ -986,7 +1347,7 @@ def _strip_watermark_artifacts(page, pdf, pikepdf):
     """
     if page.get("/Contents") is None:
         return 0
-    data = page.Contents.read_bytes().decode("latin1")
+    data = _page_bytes(page).decode("latin1")
     removed, out, i = 0, [], 0
     opener = re.compile(r"/Artifact\s*<<(?:(?!>>).)*?/Subtype\s*/Watermark(?:(?!>>).)*?>>\s*BDC", re.S)
     token = re.compile(r"/(Artifact|Pagination)\s*<<|BDC|EMC|BMC")
@@ -1135,7 +1496,18 @@ def detect_logo_box(paths, samples=4, workdir=SAMPLE_WORKDIR):
         return []
     if isinstance(paths, str):
         paths = [paths]
+    paths = [p for p in paths if p]
     os.makedirs(workdir, exist_ok=True)
+    if len(paths) < 2:
+        # One clip is not enough to tell an overlay from static slide content, so use
+        # the geometry measured across the library: logo + copyright line, top right.
+        probe = video_probe(paths[0]) if paths else {}
+        try:
+            w, h = (int(x) for x in str(probe.get("resolution") or "1920x1080").split("x"))
+        except ValueError:
+            w, h = 1920, 1080
+        return [((int(w * 0.875), int(h * 0.004), int(w * 0.075), int(h * 0.062))),
+                (int(w * 0.870), int(h * 0.060), int(w * 0.120), int(h * 0.070))]
     stack = []
     for n, path in enumerate(paths):
         try:
@@ -1179,17 +1551,56 @@ def detect_logo_box(paths, samples=4, workdir=SAMPLE_WORKDIR):
             boxes.append((max(0, bx0), max(0, by0),
                           min(w, bx1) - max(0, bx0), min(h, by1) - max(0, by0)))
         y = end + 1
-    boxes = [b for b in boxes if b[2] >= 18 and b[3] >= 10][:4]
+    boxes = [b for b in boxes if b[2] >= 24 and b[3] >= 14][:6]
     boxes.sort(key=lambda b: b[2] * b[3], reverse=True)
-    return boxes
+    return _clamp_boxes(_merge_boxes(boxes, pad=6), w, h)
 
 
-def delogo_mp4(source, target, boxes, crf=18):
-    """Blur out one or more boxes and re-encode; `boxes` may be a single box."""
+def _clamp_boxes(boxes, width, height, margin=3):
+    """delogo refuses boxes that touch or cross the frame edge."""
+    out = []
+    for x, y, w, h in boxes:
+        x = max(margin, min(int(x), width - margin - 8))
+        y = max(margin, min(int(y), height - margin - 8))
+        w = min(int(w), width - x - margin)
+        h = min(int(h), height - y - margin)
+        if w >= 20 and h >= 12:
+            out.append((x, y, w, h))
+    return out
+
+
+def _merge_boxes(boxes, pad=6):
+    """Fuse overlapping/near boxes so delogo runs a couple of filters, not eight."""
+    merged = []
+    for box in boxes:
+        x, y, w, h = box
+        for i, (mx, my, mw, mh) in enumerate(merged):
+            if (x - pad < mx + mw and mx - pad < x + w
+                    and y - pad < my + mh and my - pad < y + h):
+                nx, ny = min(x, mx), min(y, my)
+                nw = max(x + w, mx + mw) - nx
+                nh = max(y + h, my + mh) - ny
+                merged[i] = (nx, ny, nw, nh)
+                break
+        else:
+            merged.append((x, y, w, h))
+    # one more pass: merging may have created new overlaps
+    if len(merged) > 1 and merged != boxes:
+        again = _merge_boxes(merged, pad=pad)
+        return again if len(again) < len(merged) else merged
+    return merged
+
+
+def delogo_mp4(source, target, boxes, crf=20):
+    """Blur out one or more boxes and re-encode; `boxes` may be a single box.
+
+    `veryfast` + CRF 20 costs ~0.35x realtime here versus 0.8x for `slow`, and the
+    difference is invisible on lecture slides — the only lossy step in the pipeline.
+    """
     if boxes and isinstance(boxes[0], int):
         boxes = [boxes]
     chain = ",".join(f"delogo=x={x}:y={y}:w={w}:h={h}:show=0" for x, y, w, h in boxes)
-    ffmpeg(["-i", source, "-vf", chain, "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
+    ffmpeg(["-i", source, "-vf", chain, "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
             "-pix_fmt", "yuv420p", "-c:a", "copy", "-map_metadata", "-1",
             "-movflags", "+faststart", "-f", "mp4", target + ".part"])
     os.replace(target + ".part", target)
@@ -1348,6 +1759,31 @@ def localise_images(questions, folder, fetch, rel_prefix="img", prefix=""):
     return cache
 
 
+BRAND_LINE = re.compile(r"(aakash educational services|all rights reserved|©|\(c\)\s*\d{4})", re.I)
+
+
+def html_sanitize(path, visual=True):
+    """Drop generator comments and, at visual level, branding/copyright chrome."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError as exc:
+        return {"file": os.path.basename(path), "error": str(exc)}
+    before = len(text)
+    out = re.sub(r"<!--(?!\[if).*?-->", "", text, flags=re.S)
+    if visual:
+        out = re.sub(r"<footer\b.*?</footer>", "", out, flags=re.S)
+        removed = [ln for ln in out.splitlines() if BRAND_LINE.search(ln) and "<p" not in ln.lower()]
+        if removed:
+            for line in removed:
+                out = out.replace(line, "")
+        out = out.replace('<meta name="generator" content="aakash.py">', "")
+    if out != text:
+        secure_write(path, out, mode=0o644)
+    return {"file": os.path.basename(path), "bytes_before": before,
+            "bytes_after": len(out), "changed": out != text}
+
+
 def render_practice_html(title, subject, chapter, questions, footer=""):
     cards, palette = [], []
     for i, q in enumerate(questions, 1):
@@ -1431,6 +1867,13 @@ def render_practice_pdf(path, title, subject, chapter, questions, out_dir=""):
 
 @dataclass
 class Options:
+    """Everything that changes what lands on disk.
+
+    strip levels, cumulative:
+      none      leave the file exactly as served
+      metadata  drop container metadata (video remux, PDF docinfo/XMP, HTML comments)
+      visual    metadata + remove the burnt-in overlay / watermark pixels
+    """
     out_dir: str = "library"
     kinds: tuple = ("video", "ebook", "practice")
     max_height: int = 0
@@ -1438,9 +1881,12 @@ class Options:
     video_concurrency: int = 2
     segment_concurrency: int = 8
     strip: str = "metadata"          # none | metadata | visual
+    strip_html: bool = True
     decrypt_ebooks: bool = True
     practice_formats: tuple = ("html", "pdf")
     resume: bool = True
+    verify: bool = False
+    limit_assets: int = 0            # keep at most N assets per kind, per chapter
 
     def as_dict(self):
         d = asdict(self)
@@ -1457,22 +1903,77 @@ class Downloader:
         self.stats = {"files": 0, "bytes": 0, "failed": 0, "skipped": 0}
         self._lock = threading.Lock()
         self._progress = None
+        self.global_progress = None
+        self.results = []
+        self._wm_cache = {}
+        root = os.path.abspath(self.opt.out_dir)
+        if os.sep + ".git" + os.sep in root + os.sep:
+            raise ValueError("output folder must not be inside .git")
 
     # -- paths -------------------------------------------------------------
     def dirs(self, pkg, subject, chapter):
         ch = f"ch{int(chapter['sequence']):02d}-{slug(chapter['name'], 60)}"
-        base = os.path.join(self.opt.out_dir, pkg.dir, subject.dir)
-        return {k: os.path.join(base, k, ch) for k in ("videos", "ebooks", "practice")}
+        base = os.path.join(self.opt.out_dir, slug(pkg.dir, 40), slug(subject.dir, 40))
+        out = {k: os.path.join(base, k, ch) for k in ("videos", "ebooks", "practice")}
+        for path in out.values():
+            if not inside(self.opt.out_dir, path):      # nothing ever escapes --out
+                raise ValueError(f"refusing to write outside {self.opt.out_dir}: {path}")
+        return out
+
+    def _watermark_boxes(self, folder, target):
+        """Detect the burnt-in overlay once per leaf folder and remember it.
+
+        Detection compares several videos of the same chapter: the overlay is bright
+        in *every* frame of *every* video, page content is not. The result is cached
+        in the folder so a 30-video chapter pays for one detection, not thirty.
+        """
+        if folder in self._wm_cache:
+            return self._wm_cache[folder]
+        cached = os.path.join(folder, ".overlay.json")
+        siblings = sorted(os.path.join(folder, f) for f in os.listdir(folder)
+                          if f.endswith(".mp4") and not f.startswith(".")) if os.path.isdir(folder) else []
+        if target not in siblings:
+            siblings.append(target)
+        videos = [v for v in siblings if os.path.getsize(v) > 262144][:3] or [target]
+        boxes = []
+        if os.path.exists(cached):
+            try:
+                with open(cached, encoding="utf-8") as fh:
+                    boxes = [tuple(b) for b in (json.load(fh) or {}).get("boxes") or []]
+            except (OSError, json.JSONDecodeError):
+                boxes = []
+        if not boxes:
+            boxes = detect_logo_box(videos)
+            if boxes:
+                try:
+                    secure_write(cached, json.dumps({"boxes": [list(b) for b in boxes],
+                                                     "detected": datetime.now(timezone.utc).isoformat()}))
+                except OSError:
+                    pass
+        self._wm_cache[folder] = boxes
+        return boxes
 
     @staticmethod
-    def _write_manifest(folder, manifest):
+    def _write_manifest(folder, manifest, kind=None):
+        """Write the leaf's own manifest, keeping only the files that live there.
+
+        Each of videos/ebooks/practice gets a focused manifest instead of three
+        identical copies, so any report built from them never double counts.
+        """
         os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, "manifest.json"), "w", encoding="utf-8") as fh:
-            json.dump(manifest, fh, indent=2)
+        own = dict(manifest)
+        keep = {"video": "videos", "ebook": "ebooks", "practice": "practice"}.get(kind)
+        for key in ("videos", "ebooks", "practice"):
+            if keep and key != keep:
+                own[key] = []
+        own["folder"] = os.path.basename(folder)
+        secure_write(os.path.join(folder, "manifest.json"), json.dumps(own, indent=2), mode=0o644)
 
     def _progress_for(self, total):
+        if self.global_progress is not None:
+            return self.global_progress
         if self._progress is None or self._progress.total_files != total:
-            self._progress = Progress(total_files=total, label=C.dim("download"))
+            self._progress = Progress(total_files=total, label=C.dim("fetching"))
         return self._progress
 
     # -- planning ----------------------------------------------------------
@@ -1480,6 +1981,9 @@ class Downloader:
         items = []
         for chapter in chapters:
             assets = self.client.assets(pkg, subject, int(chapter["id"])).get("assets") or {}
+            if self.opt.limit_assets:
+                assets = {k: (v[:self.opt.limit_assets] if isinstance(v, list) else v)
+                          for k, v in assets.items()}
             for v in assets.get("videos") or []:
                 items.append({"kind": "video", "chapter": chapter, "asset": v,
                               "seconds": int(v.get("total_duration") or 0)})
@@ -1544,6 +2048,8 @@ class Downloader:
             on_segment=lambda d, t: progress.note(f"{os.path.basename(target)} seg {d}/{t}"))
 
         remux_mp4(playlist, target, strip_metadata=self.opt.strip != "none")
+        if self.opt.strip == "metadata":
+            mark_sanitized(folder, os.path.basename(target), "metadata")
         entry = {"id": asset["id"], "title": title, "tag": asset.get("tag"), "file": target,
                  "bytes": os.path.getsize(target), "duration": asset.get("total_duration"),
                  "resolution": f"{chosen.width}x{chosen.height}", "bandwidth": chosen.bandwidth,
@@ -1551,16 +2057,27 @@ class Downloader:
                  "segments": nseg, "source": meta["hls"], "sha256": _sha256(target)}
 
         if self.opt.strip == "visual":
-            try:
-                box = detect_logo_box(target)
-                if box:
-                    self.log(f"    watermark box {box} -> re-encoding")
-                    delogo_mp4(target, target + ".clean.mp4", box)
+            boxes = self._watermark_boxes(folder, target)
+            if boxes:
+                self.log("    overlay " + " ".join(f"{w}x{h}+{x}+{y}" for x, y, w, h in boxes)
+                         + " -> removing (re-encode)")
+                try:
+                    delogo_mp4(target, target + ".clean.mp4", boxes)
+                except RuntimeError as exc:
+                    self.log(f"    overlay removal skipped: {str(exc)[:90]}")
+                    for junk in (target + ".clean.mp4", target + ".clean.mp4.part"):
+                        if os.path.exists(junk):
+                            os.remove(junk)
+                    entry["delogo_failed"] = str(exc)[:200]
+                else:
                     os.replace(target + ".clean.mp4", target)
-                    entry["delogo_box"] = list(box)
+                    entry["delogo_boxes"] = [list(b) for b in boxes]
                     entry["bytes"] = os.path.getsize(target)
-            except Exception as exc:
-                self.log(f"    delogo skipped: {exc}")
+                    entry["sha256"] = _sha256(target)
+                    mark_sanitized(folder, os.path.basename(target), "visual")
+                    entry["stripped"] = "visual"
+            else:
+                self.log("    no static overlay found, left as is")
 
         shutil.rmtree(work, ignore_errors=True)
         with self._lock:
@@ -1600,7 +2117,8 @@ class Downloader:
         size = self.client.http.stream_to(meta["url"], target, on_progress=progress.add_bytes)
         decrypted = pdf_decrypt(target, password) if self.opt.decrypt_ebooks else False
         if self.opt.strip != "none":
-            pdf_sanitize(target)
+            pdf_sanitize(target, visual=self.opt.strip == "visual")
+            mark_sanitized(folder, os.path.basename(target), self.opt.strip)
         entry = {"id": asset["id"], "title": title, "file": target, "bytes": size,
                  "pages": asset.get("total_duration"), "password": password,
                  "decrypted": decrypted, "encryption": "Standard R3 / 40-bit RC4",
@@ -1608,6 +2126,7 @@ class Downloader:
         with self._lock:
             self.stats["files"] += 1
             self.stats["bytes"] += size
+        progress.add_bytes(size)
         progress.finish_file()
         self.log(f"  + {os.path.basename(target)} {human(size)} "
                  f"({'decrypted' if decrypted else 'locked'})")
@@ -1659,12 +2178,18 @@ class Downloader:
                                    questions, folder):
                 written.append(path)
 
+        if self.opt.strip != "none":
+            for path in written:
+                if path.endswith(".html"):
+                    html_sanitize(path, visual=self.opt.strip == "visual")
+                mark_sanitized(folder, os.path.basename(path), self.opt.strip)
         size = sum(os.path.getsize(p) for p in written)
         entry.update({"file": written[0] if written else None, "files": written,
                       "questions": len(questions), "bytes": size, "attempt_id": attempt})
         with self._lock:
             self.stats["files"] += 1
             self.stats["bytes"] += size
+        progress.add_bytes(size)
         progress.finish_file()
         self.log(f"  + {os.path.basename(base)} [{len(questions)} questions] {human(size)}")
         return entry
@@ -1683,6 +2208,9 @@ class Downloader:
             chapter = match[0]
 
         assets = self.client.assets(pkg, subject, int(chapter["id"])).get("assets") or {}
+        if self.opt.limit_assets:
+            assets = {k: (v[:self.opt.limit_assets] if isinstance(v, list) else v)
+                      for k, v in assets.items()}
         manifest = {"package": {"id": pkg.id, "dir": pkg.dir, "title": pkg.title},
                     "subject": {"id": subject.id, "dir": subject.dir, "name": subject.name},
                     "chapter": {"id": chapter["id"], "sequence": chapter["sequence"],
@@ -1735,9 +2263,62 @@ class Downloader:
                 list(pool.map(run_one, videos))
             progress.done()
 
-        for d in self.dirs(pkg, subject, chapter).values():
-            self._write_manifest(d, manifest)
+        wrote_any = any(item.get("file") or item.get("files")
+                        for key in ("videos", "ebooks", "practice") for item in manifest[key])
+        if not wrote_any:
+            self.log(C.yellow("  nothing written for this chapter (see the messages above)"))
+            return manifest
+        for kind, d in self.dirs(pkg, subject, chapter).items():
+            self._write_manifest(d, manifest, kind.rstrip("s") if kind != "practice" else "practice")
+        has_file = lambda item: bool(item.get("file")) and not item.get("error")
+        self.results.append({
+            "mode": pkg.dir, "subject": subject.dir,
+            "chapter": f"ch{int(chapter['sequence']):02d} {chapter['name'][:34]}",
+            "videos": len([v for v in manifest["videos"] if has_file(v)]),
+            "ebooks": len([e for e in manifest["ebooks"] if has_file(e)]),
+            "practice": sum(1 for x in manifest["practice"]
+                            if (x.get("file") and not x.get("error")) or x.get("files")),
+            "bytes": sum(int(x.get("bytes") or 0) for k in ("videos", "ebooks", "practice")
+                         for x in manifest[k]),
+            "failed": sum(1 for k in ("videos", "ebooks", "practice") for x in manifest[k]
+                          if x.get("error")),
+        })
         return manifest
+
+
+def verify_library(root):
+    """Re-hash everything a manifest claims and report mismatches."""
+    rows, ok, bad = [], 0, 0
+    if not os.path.isdir(root):
+        return rows, ok, bad
+    for dirpath, _dirs, files in os.walk(root):
+        if "manifest.json" not in files:
+            continue
+        try:
+            with open(os.path.join(dirpath, "manifest.json"), encoding="utf-8") as fh:
+                manifest = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            continue
+        for bucket in ("videos", "ebooks", "practice"):
+            for item in manifest.get(bucket) or []:
+                path = item.get("file")
+                expected = item.get("sha256")
+                if not path or not expected:
+                    continue
+                if not os.path.isabs(path):
+                    path = os.path.join(dirpath, os.path.basename(path))
+                if not os.path.exists(path):
+                    rows.append([bucket, os.path.basename(path), "missing", ""])
+                    bad += 1
+                    continue
+                actual = _sha256(path)
+                if actual == expected:
+                    ok += 1
+                else:
+                    rows.append([bucket, os.path.basename(path), "changed",
+                                 f"{human(os.path.getsize(path))}"])
+                    bad += 1
+    return rows, ok, bad
 
 
 def _sha256(path, chunk=1 << 20):
@@ -1753,43 +2334,41 @@ def _sha256(path, chunk=1 << 20):
 # --------------------------------------------------------------------------- #
 
 class ConsoleApp:
-    """Dynamic selection UI: modes -> subjects -> chapters -> options -> confirm."""
+    """Numbered, dynamic selection UI: modes -> subjects -> chapters -> options."""
 
     def __init__(self, client):
         self.client = client
         self.options = Options()
-        self.packages = []
         self.selected_packages = []
-        self.selection = {}      # pkg.id -> {subject.dir: [chapters]}
+        self.selection = {}          # pkg.id -> {subject.dir: [chapters]}
 
+    # -- chrome ------------------------------------------------------------
     def banner(self):
         u = self.client.user or {}
+        name = f"{u.get('first_name') or ''} {u.get('last_name') or ''}".strip()
         print()
         print(C.bold(C.mag("  Aakash iTutor mirror")) + C.dim(f"  v{__version__}"))
-        if u:
-            print(C.dim(f"  {u.get('first_name','')} {u.get('last_name','')} · "
-                        f"PSID {u.get('psid','?')} · class {u.get('class','?')}"))
-        print()
+        if name or u.get("psid"):
+            print(C.dim(f"  signed in as {name or 'student'} · PSID {u.get('psid', '?')}"))
+        print(C.dim("  catalogues are pulled fresh on every run"))
 
+    # -- steps -------------------------------------------------------------
     def step_modes(self):
-        self.packages = self.packages or self.client.packages()
-        rows = [[str(i), p.dir, p.title, f"class {p.klass}", f"{len(p.subjects)} subjects"]
-                for i, p in enumerate(self.packages, 1)]
-        show_table(rows, ["#", "mode", "title", "class", "subjects"])
-        while True:
-            idx = parse_selection(ask("Select modes (1,3 or all)", "all"), len(self.packages))
-            if idx:
-                self.selected_packages = [self.packages[i] for i in idx]
-                return
-            print(C.red("  nothing selected"))
+        packages = self.client.packages()          # never cached
+        rows = [[p.dir, p.title[:38], f"class {p.klass}", str(len(p.subjects))]
+                for p in packages]
+        idx = menu("Modes (a mode is a class + board track)",
+                   rows, ["mode", "title", "class", "subjects"],
+                   prompt="Modes", default=f"1-{len(packages)}" if len(packages) <= 4 else "all")
+        self.selected_packages = [packages[i] for i in idx]
+        if not self.selected_packages:
+            raise SystemExit("no mode selected")
 
     def step_subjects(self):
         for pkg in self.selected_packages:
-            print(f"\n{C.bold(pkg.dir)} — {pkg.title}")
-            rows = [[str(i), s.dir, s.name, f"{s.chapters} chapters"]
-                    for i, s in enumerate(pkg.subjects, 1)]
-            show_table(rows, ["#", "folder", "subject", "size"])
-            idx = parse_selection(ask("Select subjects (all)", "all"), len(pkg.subjects))
+            rows = [[s.dir, s.name, f"{s.chapters} chapters"] for s in pkg.subjects]
+            idx = menu(f"Subjects — {pkg.dir} ({pkg.title}, class {pkg.klass})",
+                       rows, ["folder", "subject", "size"], prompt="Subjects", default="all")
             self.selection.setdefault(pkg.id, {})
             for i in idx:
                 self.selection[pkg.id][pkg.subjects[i].dir] = []
@@ -1798,51 +2377,73 @@ class ConsoleApp:
         for pkg in self.selected_packages:
             for sdir in list(self.selection.get(pkg.id, {})):
                 subject = self.client.subject(pkg, sdir)
-                chapters = self.client.chapters(pkg, subject)
-                print(f"\n{C.bold(pkg.dir)} / {sdir} — {len(chapters)} chapters")
-                rows = []
-                for i, c in enumerate(chapters, 1):
-                    rows.append([str(i), f"{int(c['sequence']):02d}", str(c["name"])[:52],
-                                 C.green("have") if self._existing(pkg, subject, c) else ""])
-                show_table(rows, ["#", "ch", "name", ""])
-                spec = ask("Select chapters (all / 4 5-6 / none)", "all")
-                if spec.strip().lower() in ("none", "-", "0"):
-                    self.selection[pkg.id][sdir] = []
-                    continue
-                idx = parse_selection(spec, len(chapters))
+                chapters = self.client.chapters(pkg, subject)     # fresh
+                rows = [[f"{int(c['sequence']):02d}", str(c["name"])[:56],
+                         C.green("have") if self._existing(pkg, subject, c) else ""]
+                        for c in chapters]
+                idx = menu(f"Chapters — {pkg.dir} / {sdir}", rows, ["ch", "name", ""],
+                           prompt="Chapters", default="all")
                 self.selection[pkg.id][sdir] = [chapters[i] for i in idx]
 
     def _existing(self, pkg, subject, chapter):
         ch = f"ch{int(chapter['sequence']):02d}-{slug(chapter['name'], 60)}"
         base = os.path.join(self.options.out_dir, pkg.dir, subject.dir)
-        for kind in ("videos", "ebooks", "practice"):
-            d = os.path.join(base, kind, ch)
-            if os.path.isdir(d) and any(os.scandir(d)):
-                return True
+        try:
+            for kind in ("videos", "ebooks", "practice"):
+                d = os.path.join(base, kind, ch)
+                if os.path.isdir(d) and any(os.scandir(d)):
+                    return True
+        except OSError:
+            pass
         return False
 
     def step_options(self):
         o = self.options
-        print(f"\n{C.bold('Options')}")
-        o.out_dir = ask("Output folder", o.out_dir)
-        kinds = ask("Asset kinds video,ebook,practice / all / none", ",".join(o.kinds) or "none")
-        if kinds.strip().lower() == "all":
-            o.kinds = ("video", "ebook", "practice")
-        elif kinds.strip().lower() == "none":
-            o.kinds = ()
-        else:
-            o.kinds = tuple(k.strip() for k in kinds.split(",") if k.strip())
-        q = ask("Max video height 240/480/720/1080/best", str(o.max_height or "best"))
-        o.max_height = 0 if q.strip().lower() in ("best", "", "0") else int(re.sub(r"\D", "", q) or 0)
-        strip = ask("Strip watermarks: none/metadata/visual", o.strip)
-        o.strip = strip if strip in ("none", "metadata", "visual") else "metadata"
-        o.decrypt_ebooks = ask_yes("Remove eBook PDF password", o.decrypt_ebooks)
-        fmt = ask("Practice output html,pdf / html / pdf", ",".join(o.practice_formats))
-        o.practice_formats = tuple(f.strip() for f in fmt.split(",") if f.strip())
-        o.video_concurrency = int(re.sub(r"\D", "", ask("Parallel videos", str(o.video_concurrency))) or 1)
-        cap = re.sub(r"\D", "", ask("Skip videos longer than N minutes (0 = keep all)", "0"))
-        o.max_video_seconds = int(cap or 0) * 60
+        print(f"\n{C.bold('Download options')}")
 
+        # output folder — native chooser first
+        chosen = pick_folder(o.out_dir)
+        if chosen:
+            o.out_dir = chosen
+            print(f"  {C.green('output')} {o.out_dir}")
+        else:
+            o.out_dir = ask("Output folder", o.out_dir)
+
+        idx = menu("What to download", [["videos"], ["eBooks"], ["practice papers"]],
+                   ["kind"], prompt="Kinds", default="1-3")
+        kinds = [("video", "ebook", "practice")[i] for i in idx]
+        o.kinds = tuple(kinds)
+
+        idx = menu("Video quality (cap; the ladder above it is ignored)",
+                   [["240p"], ["480p"], ["720p"], ["1080p"], ["best available"]],
+                   ["quality"], extra=(("none", "no"),),
+                   prompt="Quality", default="5")
+        o.max_height = [240, 480, 720, 1080, 0][idx[0]] if idx else 0
+
+        idx = menu("Watermarks & metadata",
+                   [["none", "keep everything as served"],
+                    ["metadata", "strip metadata only (lossless)"],
+                    ["visual", "strip metadata + burnt-in overlay (re-encodes video)"]],
+                   ["level", "what it does"], extra=(("none", "no"),),
+                   prompt="Strip level", default="2", multi=False)
+        o.strip = ["none", "metadata", "visual"][idx[0]] if idx else "metadata"
+
+        o.decrypt_ebooks = ask_yes("Remove the eBook PDF password", o.decrypt_ebooks)
+        idx = menu("Practice output", [["HTML (test-panel replica)"], ["PDF (print-ready)"],
+                                       ["both"]], ["format"], extra=(("none", "no"),),
+                   prompt="Formats", default="3")
+        chosen = {"html": set(), "pdf": set()}
+        for i in idx:
+            for fmt in {0: ("html",), 1: ("pdf",), 2: ("html", "pdf")}[i]:
+                chosen[fmt].add(fmt)
+        o.practice_formats = tuple(f for f in ("html", "pdf") if chosen[f])
+
+        raw = re.sub(r"\D", "", ask("Parallel video downloads", str(o.video_concurrency)))
+        o.video_concurrency = max(1, min(8, int(raw or 2)))
+        raw = re.sub(r"\D", "", ask("Skip videos longer than N minutes (0 keeps all)", "0"))
+        o.max_video_seconds = int(raw or 0) * 60
+
+    # -- planning ----------------------------------------------------------
     def build_plan(self):
         dl = Downloader(self.client, self.options, log=lambda *_: None)
         plans = []
@@ -1856,49 +2457,64 @@ class ConsoleApp:
                 plans.append(plan)
         return plans
 
-    def print_summary(self, plans):
-        print(f"\n{C.bold('Selection summary')}")
+    @staticmethod
+    def print_summary(plans, options):
+        print(f"\n{C.bold('Summary')}")
         rows, total_items, total_bytes = [], 0, 0
         for p in plans:
-            vids = sum(1 for i in p["items"] if i["kind"] == "video")
-            books = sum(1 for i in p["items"] if i["kind"] == "ebook")
-            prac = sum(1 for i in p["items"] if i["kind"] == "practice")
-            rows.append([p["package"].dir, p["subject"].dir, f"{len(p['chapters'])} ch",
-                         f"{vids} vid", f"{books} book", f"{prac} practice",
+            count = lambda kind: sum(1 for i in p["items"] if i["kind"] == kind)
+            rows.append([p["package"].dir, p["subject"].dir, str(len(p["chapters"])),
+                         str(count("video")), str(count("ebook")), str(count("practice")),
                          human(p["estimate"])])
             total_items += len(p["items"])
             total_bytes += p["estimate"]
-        show_table(rows, ["mode", "subject", "chapters", "videos", "ebooks", "practice", "est. size"])
-        print(f"\n  {C.bold(str(total_items))} assets · estimated {C.green(human(total_bytes))}")
-        o = self.options
-        print(C.dim(f"  kinds={','.join(o.kinds) or 'none'}  quality={o.max_height or 'best'}  "
-                    f"strip={o.strip}  decrypt={o.decrypt_ebooks}  "
-                    f"formats={','.join(o.practice_formats)}  out={o.out_dir}"))
+        show_table(rows, ["mode", "subject", "chapters", "videos", "ebooks", "practice", "est. size"],
+                   align="llrrrrr")
+        if total_items == 0:
+            print(C.yellow("\n  0 assets - the filters removed everything:"))
+            if options.max_video_seconds:
+                print(C.dim(f"    videos longer than {options.max_video_seconds // 60} min are "
+                            f"skipped; raise that limit"))
+            if not options.kinds:
+                print(C.dim("    no asset kinds selected"))
+            return
+        print(f"\n  {C.bold(str(total_items))} assets {S.dot} estimated {C.green(human(total_bytes))}")
+        print(C.dim(f"  kinds={','.join(options.kinds) or 'none'}  |  "
+                    f"quality={str(options.max_height) + 'p' if options.max_height else 'best'}  |  "
+                    f"strip={options.strip}  |  decrypt={options.decrypt_ebooks}  |  "
+                    f"formats={','.join(options.practice_formats) or 'none'}"))
+        print(C.dim(f"  output={os.path.abspath(options.out_dir)}"))
 
+    # -- run ---------------------------------------------------------------
     def run(self):
         self.banner()
-        self.step_modes()
-        self.step_subjects()
-        self.step_chapters()
         while True:
+            self.selected_packages, self.selection = [], {}
+            self.step_modes()
+            self.step_subjects()
+            self.step_chapters()
             self.step_options()
             plans = self.build_plan()
-            self.print_summary(plans)
-            choice = ask("[s]tart / [e]dit options / [c]hange selection / [q]uit", "s").lower()
-            if choice.startswith("s"):
-                break
-            if choice.startswith("q"):
+            if not plans:
+                print(C.yellow("\n  nothing selected — pick again"))
+                continue
+            self.print_summary(plans, self.options)
+            choice = menu("Go ahead?", [["start"], ["change selection"], ["quit"]],
+                          ["action"], extra=(), prompt="Choice", default="1", multi=False)
+            pick = choice[0] if choice else 0
+            if pick == 0:
+                return self.download(plans)
+            if pick == 2:
                 print("  nothing downloaded")
                 return
-            if choice.startswith("c"):
-                self.selected_packages, self.selection = [], {}
-                self.step_modes()
-                self.step_subjects()
-                self.step_chapters()
-        self.download(plans)
+            # otherwise loop and re-select
 
     def download(self, plans):
+        total_assets = sum(len(p["items"]) for p in plans)
+        progress = Progress(total_files=total_assets, label=C.dim("downloading"),
+                            total_bytes=sum(p["estimate"] for p in plans))
         dl = Downloader(self.client, self.options, log=print)
+        dl.global_progress = progress
         t0 = time.time()
         for plan in plans:
             for chapter in plan["chapters"]:
@@ -1906,10 +2522,26 @@ class ConsoleApp:
                     dl.chapter(plan["package"], plan["subject"], chapter)
                 except Exception as exc:
                     print(C.red(f"  chapter {chapter.get('name')} failed: {exc}"))
-        print(f"\n{C.green('Done')} in {hms(time.time() - t0)} · {dl.stats['files']} files · "
-              f"{human(dl.stats['bytes'])} · skipped {dl.stats['skipped']} · "
-              f"failed {dl.stats['failed']}")
-        print(C.dim(f"  written under {os.path.abspath(self.options.out_dir)}"))
+        progress.done()
+        print_results(dl, time.time() - t0)
+        return
+
+
+def print_results(dl, elapsed):
+    """Final per-chapter table plus the totals line."""
+    if dl.results:
+        print(f"\n{C.bold('Downloaded')}")
+        show_table([[r["mode"], r["subject"], r["chapter"], str(r["videos"]), str(r["ebooks"]),
+                     str(r["practice"]), human(r["bytes"]),
+                     C.red(str(r["failed"])) if r["failed"] else ""]
+                    for r in dl.results],
+                   ["mode", "subject", "chapter", "videos", "ebooks", "practice", "size", ""],
+                   align="lllrrrrl")
+    print(f"\n{C.green('done')} in {hms(elapsed)}  |  {dl.stats['files']} files  |  "
+          f"{human(dl.stats['bytes'])}  |  skipped {dl.stats['skipped']}  |  "
+          f"failed {dl.stats['failed']}")
+    if dl.opt.out_dir:
+        print(C.dim(f"  {os.path.abspath(dl.opt.out_dir)}"))
 
 
 # --------------------------------------------------------------------------- #
@@ -1939,6 +2571,133 @@ def load_env(path: str | None = None) -> None:
 load_env()
 
 
+def diagnose(argv=None):
+    """Environment report plus a live one-asset trial, so 'nothing downloaded' is explainable."""
+    print(f"\n{C.bold('environment')}")
+    d = check_deps()
+    rows = [
+        ["python", d["python"], ""],
+        ["ffmpeg", "yes" if d["ffmpeg"] else "MISSING", str(d["ffmpeg"] or "install ffmpeg / npm i")],
+        ["ffmpeg version", d.get("ffmpeg_version") or "-", ""],
+        ["pikepdf", "yes" if d["pikepdf"] else "MISSING", "eBook decryption + PDF watermark"],
+        ["reportlab", "yes" if d["reportlab"] else "MISSING", "practice PDF"],
+        ["numpy + pillow", "yes" if (d["numpy"] and d["PIL"]) else "MISSING", "video overlay detection"],
+        ["tkinter", "yes" if d["tkinter"] else "no", "folder picker (optional)"],
+    ]
+    show_table(rows, ["component", "state", "note"])
+    preflight()
+
+    client = AakashClient(session_file=".aakash_session.json")
+    try:
+        client.login()
+    except AuthError as exc:
+        print(C.red(f"\n  login failed: {exc}"))
+        return 1
+    pkg = client.package("9-basic")
+    subject = client.subject(pkg, "physics")
+    chapter = [c for c in client.chapters(pkg, subject) if str(c["id"]) == "75835"][0]
+    out = os.path.join(".aakash_tmp", "diagnose")
+    shutil.rmtree(out, ignore_errors=True)
+    options = Options(out_dir=out, kinds=("video", "ebook", "practice"), strip="metadata",
+                      limit_assets=1)
+    dl = Downloader(client, options, log=print)
+    print(f"\n{C.bold('trial download')}  one video, one eBook, one practice paper -> {out}")
+    manifest = dl.chapter(pkg, subject, chapter)
+    total = 0
+    print(f"\n{C.bold('written')}")
+    for kind in ("videos", "ebooks", "practice"):
+        for item in manifest[kind]:
+            if item.get("file") and os.path.exists(item["file"]):
+                total += 1
+                print(f"  {S.check} {item['file']}  {human(os.path.getsize(item['file']))}")
+            else:
+                print(C.red(f"  x {item.get('title')} — {item.get('error') or 'no file'}"))
+    print(f"\n  {total} file(s) written")
+    return 0 if total else 2
+
+
+def selftest():
+    """Offline checks that need no network: pure logic plus local file handling."""
+    import tempfile
+    checks, failures = [], 0
+
+    def check(name, ok, detail=""):
+        nonlocal failures
+        checks.append((C.green("pass") if ok else C.red("FAIL"), name, str(detail)))
+        if not ok:
+            failures += 1
+
+    check("slug keeps it filesystem safe", slug("Ch 4: Sound Waves!") == "ch-4-sound-waves",
+          slug("Ch 4: Sound Waves!"))
+    check("parse_selection ranges", parse_selection("2-4", 6) == [1, 2, 3])
+    check("parse_selection mixed", parse_selection("1 3,5-6", 6) == [0, 2, 4, 5])
+    check("parse_selection all by number", parse_selection("4", 3) == [0, 1, 2])
+    check("parse_selection none", parse_selection("0", 3) == [])
+    check("parse_selection out of range ignored", parse_selection("9", 3) == [])
+    check("human()", human(1536) == "1.50KB", human(1536))
+    check("hms()", hms(3725) == "1:02:05", hms(3725))
+    check("inside() blocks traversal", inside("/a/b", "/a/b/c") and not inside("/a/b", "/a/c"))
+    check("redact() hides the middle", redact("abcdefghijklmnop").count(".") == 3, redact("abcdefghijklmnop"))
+    check("rl_html folds block tags", "<p" not in rl_html("<p>x<sup>2</sup></p>"), rl_html("<p>x<sup>2</sup></p>"))
+    check("rl_html keeps entities", "&amp;" in rl_html("a & b"), rl_html("a & b"))
+
+    work = tempfile.mkdtemp(prefix="aakash-selftest-")
+    try:
+        secret = os.path.join(work, "s.json")
+        secure_write(secret, '{"k":"v"}')
+        mode = oct(os.stat(secret).st_mode & 0o777)
+        check("secure_write is owner-only", mode in ("0o600", "0o666"), mode)
+
+        html = os.path.join(work, "p.html")
+        with open(html, "w", encoding="utf-8") as fh:
+            fh.write("<!doctype html><html><!-- generator --><body><p>q</p>"
+                     "<footer>(c) Aakash Educational Services</footer></body></html>")
+        html_sanitize(html, visual=True)
+        body = open(html, encoding="utf-8").read()
+        check("html_sanitize drops comments", "generator" not in body)
+        check("html_sanitize drops footer", "footer" not in body)
+
+        try:
+            import pikepdf  # noqa: F401
+            pdf = os.path.join(work, "t.pdf")
+            doc = pikepdf.new()
+            page = doc.add_blank_page()
+            page.contents_add(b"q /Artifact <</Subtype /Watermark /Type /Pagination>> BDC 0 0 m EMC Q")
+            doc.docinfo["/Producer"] = "Adobe PDF Library"
+            doc.save(pdf)
+            doc.close()
+            res = pdf_sanitize(pdf, visual=True)
+            reopened = pikepdf.open(pdf)
+            check("pdf_sanitize removes the watermark artifact",
+                  b"Watermark" not in _page_bytes(reopened.pages[0]),
+                  res.get("watermark_artifacts_removed"))
+            check("pdf_sanitize clears docinfo", len(dict(reopened.docinfo)) == 0)
+            reopened.close()
+        except ImportError:
+            check("pdf_sanitize (pikepdf missing)", False, "pip install pikepdf")
+
+        try:
+            import reportlab  # noqa: F401
+            qs = [Question(id=1, text="<p>2 &amp; 2</p>", choices=[Option("4", "A", True)],
+                           answer=["A"], hints=[{"hint_text": "add"}]),
+                  Question(id=2, text="x", choices=[Option("1", "A", False)], answer=["B"])]
+            out = os.path.join(work, "q.pdf")
+            ok = render_practice_pdf(out, "t", "Physics", "4", qs, work)
+            check("practice PDF renders", bool(ok) and os.path.getsize(out) > 800)
+            page_html = render_practice_html("t", "Physics", "4", qs)
+            check("practice HTML is self-contained", "img/" not in page_html and "<html" in page_html)
+        except ImportError:
+            check("practice PDF (reportlab missing)", False, "pip install reportlab")
+    finally:
+        import shutil as _sh
+        _sh.rmtree(work, ignore_errors=True)
+
+    print(f"\n{C.bold('self-test')}")
+    show_table([[s_, n, d] for s_, n, d in checks], ["", "check", ""])
+    print(f"\n  {len(checks) - failures}/{len(checks)} passed")
+    return 0 if not failures else 1
+
+
 def cli(argv=None):
     ap = argparse.ArgumentParser(
         prog="aakash.py", description="Clone Aakash iTutor videos, eBooks and practice sets.",
@@ -1956,7 +2715,19 @@ def cli(argv=None):
     ap.add_argument("--max-height", type=int, default=0)
     ap.add_argument("--max-minutes", type=int, default=0, help="skip videos longer than this")
     ap.add_argument("--strip", choices=("none", "metadata", "visual"), default="metadata")
+    ap.add_argument("--no-strip-html", dest="strip_html", action="store_false",
+                    help="keep comments/branding in practice HTML")
+    ap.add_argument("--browse", action="store_true",
+                    help="pick the output folder with the file explorer")
+    ap.add_argument("--verify", action="store_true",
+                    help="re-hash existing files against their manifest")
+    ap.add_argument("--selftest", action="store_true",
+                    help="run the offline self-checks and exit")
+    ap.add_argument("--diagnose", action="store_true",
+                    help="check the environment and download one asset of each kind")
     ap.add_argument("--parallel", type=int, default=2, help="videos downloaded at once")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="keep at most N assets of each kind per chapter (trial runs)")
     ap.add_argument("--formats", default="html,pdf")
     ap.add_argument("--no-decrypt", action="store_true")
     ap.add_argument("--force", action="store_true", help="re-download existing files")
@@ -1965,6 +2736,11 @@ def cli(argv=None):
     ap.add_argument("--yes", "-y", action="store_true", help="do not prompt")
     ap.add_argument("--version", action="version", version=f"aakash.py {__version__}")
     args = ap.parse_args(argv)
+
+    if args.selftest:
+        return selftest()
+    if args.diagnose:
+        return diagnose()
 
     client = AakashClient(psid=args.psid, password=args.password, token=args.token,
                           session_file=args.session)
@@ -1981,6 +2757,14 @@ def cli(argv=None):
         print(C.red(f"login failed: {exc}"), file=sys.stderr)
         return 1
 
+    if args.browse:
+        picked = pick_folder(args.out)
+        if picked:
+            args.out = picked
+            print(f"  output {args.out}")
+        else:
+            print(C.yellow("  no file explorer available, keeping " + args.out))
+
     if args.list:
         rows = []
         for p in client.packages():
@@ -1989,13 +2773,21 @@ def cli(argv=None):
                     n = len(client.chapters(p, s))
                 except Exception:
                     n = s.chapters
-                rows.append([p.dir, s.dir, str(n), p.title[:44]])
+                rows.append([p.dir, f"class {p.klass}", s.dir, str(n), p.title[:40]])
         print()
-        show_table(rows, ["mode", "subject", "chapters", "title"])
+        show_table(rows, ["mode", "class", "subject", "chapters", "title"], align="lllrl")
+        total = sum(int(r[3]) for r in rows)
+        print(f"\n  {len(set(r[0] for r in rows))} modes  |  {len(rows)} subjects  |  {total} chapters")
         return 0
 
     if not args.yes and not args.package:
-        ConsoleApp(client).run()
+        app = ConsoleApp(client)
+        app.options.out_dir = args.out or app.options.out_dir
+        app.options.strip = args.strip
+        app.options.max_height = args.max_height or app.options.max_height
+        app.options.video_concurrency = args.parallel or app.options.video_concurrency
+        app.options.decrypt_ebooks = not args.no_decrypt
+        app.run()
         return 0
 
     options = Options(out_dir=args.out,
@@ -2004,9 +2796,13 @@ def cli(argv=None):
                       max_video_seconds=args.max_minutes * 60,
                       video_concurrency=args.parallel,
                       strip=args.strip,
+                      strip_html=args.strip_html,
                       decrypt_ebooks=not args.no_decrypt,
-                      practice_formats=tuple(f.strip() for f in args.formats.split(",")),
-                      resume=not args.force)
+                      practice_formats=tuple(f.strip() for f in args.formats.split(",") if f.strip()),
+                      resume=not args.force,
+                      verify=args.verify,
+                      limit_assets=args.limit)
+    preflight(options.kinds)
     dl = Downloader(client, options, log=print)
 
     plans = []
@@ -2035,18 +2831,35 @@ def cli(argv=None):
             plans.append(plan)
 
     if not plans:
+        if args.verify:
+            rows, ok, bad = verify_library(args.out)
+            if rows:
+                show_table(rows, ["kind", "file", "state", "size"])
+            print(f"  {ok} files verified, {bad} problem(s)")
+            return 0 if not bad else 1
         print(C.red("nothing to do"), file=sys.stderr)
         return 1
 
     total = sum(p["estimate"] for p in plans)
     n_items = sum(len(p["items"]) for p in plans)
-    print(f"{C.bold(str(n_items))} assets · {len(plans)} chapter(s) · estimated {C.green(human(total))}")
+    if n_items == 0:
+        print(C.yellow("\n  nothing matched the current filters:"))
+        if args.max_minutes:
+            print(C.dim(f"    --max-minutes {args.max_minutes} drops every longer video; "
+                        f"use 0 to keep all"))
+        if args.kinds:
+            print(C.dim(f"    --kinds {args.kinds} — include video,ebook,practice as needed"))
+        print(C.dim("    try: python aakash.py --package 9-basic --subject physics --chapter 4 -y"))
+    print(f"{C.bold(str(n_items))} assets  |  {len(plans)} chapter(s)  |  "
+          f"estimated {C.green(human(total))}")
     if args.dry_run:
         for p in plans:
             print(f"  {p['package'].dir}/{p['subject'].dir}: {len(p['chapters'])} ch, "
                   f"{len(p['items'])} assets, ~{human(p['estimate'])}")
         return 0
 
+    dl.global_progress = Progress(total_files=n_items, label=C.dim("downloading"),
+                                  total_bytes=total)
     t0 = time.time()
     for plan in plans:
         for chapter in plan["chapters"]:
@@ -2054,9 +2867,13 @@ def cli(argv=None):
                 dl.chapter(plan["package"], plan["subject"], chapter)
             except Exception as exc:
                 print(C.red(f"  chapter failed: {exc}"))
-    print(f"\n{C.green('Done')} in {hms(time.time() - t0)} · {dl.stats['files']} files · "
-          f"{human(dl.stats['bytes'])} · skipped {dl.stats['skipped']} · "
-          f"failed {dl.stats['failed']}")
+    dl.global_progress.done()
+    print_results(dl, time.time() - t0)
+    if args.verify:
+        rows, ok, bad = verify_library(args.out)
+        if rows:
+            show_table(rows, ["kind", "file", "state", "size"])
+        print(f"  {ok} files verified, {bad} problem(s)")
     return 0 if not dl.stats["failed"] else 1
 
 

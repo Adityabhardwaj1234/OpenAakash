@@ -26,9 +26,10 @@ def interactive(catalog: dict) -> dict:
     modes = catalog["modes"]
     rows = [[str(i), m["dir"], m["title"], f"class {m['class']}",
              f"{len(m['subjects'])} subjects"] for i, m in enumerate(modes, 1)]
-    aakash.show_table(rows, ["#", "mode", "title", "class", "subjects"])
-    picked_modes = [modes[i] for i in aakash.parse_selection(
-        aakash.ask("Select modes (1,3 or all)", "all"), len(modes))]
+    picked = aakash.menu("Modes", [[m["dir"], m["title"][:38], f"class {m.get('class')}",
+                                    str(len(m.get("subjects") or []))] for m in modes],
+                         ["mode", "title", "class", "subjects"], prompt="Modes", default="all")
+    picked_modes = [modes[i] for i in picked]
 
     selection = {"createdAt": state.now(), "modes": [], "options": {}}
     for mode in picked_modes:
@@ -57,7 +58,8 @@ def interactive(catalog: dict) -> dict:
         selection["modes"].append(entry)
 
     opts = aakash.Options()
-    opts.out_dir = aakash.ask("Output folder", opts.out_dir)
+    picked = aakash.pick_folder(opts.out_dir)
+    opts.out_dir = picked or aakash.ask("Output folder", opts.out_dir)
     opts.max_height = int(aakash.re.sub(r"\D", "", aakash.ask(
         "Max video height 240/480/720/1080/best", "best")) or 0)
     opts.strip = aakash.ask("Strip watermarks none/metadata/visual", opts.strip)

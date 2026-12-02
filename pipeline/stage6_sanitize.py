@@ -20,7 +20,6 @@ from __future__ import annotations
 import argparse
 import os
 import re
-import shutil
 import sys
 
 import state
@@ -48,12 +47,15 @@ def scrub_html(path: str) -> dict:
 
 def sanitize_video(path: str, visual: bool, crf: int) -> dict:
     if visual:
-        box = aakash.detect_logo_box(path)
-        if box:
-            aakash.delogo_mp4(path, path + ".san.mp4", box, crf=crf)
+        folder = os.path.dirname(path)
+        clip = [p for p in sorted(fs for fs in os.listdir(folder) if fs.endswith(".mp4"))][:3]
+        boxes = aakash.detect_logo_box([os.path.join(folder, c) for c in clip] or [path])
+        if boxes:
+            aakash.delogo_mp4(path, path + ".san.mp4", boxes, crf=crf)
             os.replace(path + ".san.mp4", path)
-            return {"file": os.path.basename(path), "delogo_box": list(box), "reencoded": True}
-        return {"file": os.path.basename(path), "delogo_box": None}
+            return {"file": os.path.basename(path), "delogo_boxes": [list(b) for b in boxes],
+                    "reencoded": True}
+        return {"file": os.path.basename(path), "delogo_boxes": []}
     tmp = path + ".san.mp4"
     aakash.remux_mp4(path, tmp, strip_metadata=True)
     os.replace(tmp, path)
@@ -63,8 +65,8 @@ def sanitize_video(path: str, visual: bool, crf: int) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="stage 6: sanitize")
     ap.add_argument("--mode", choices=("metadata", "visual"), default="metadata")
-    ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--force", action="store_true", help="also redo already-clean files")
+    ap.add_argument("--crf", type=int, default=20, help="x264 CRF for overlay removal")
     args = ap.parse_args(argv)
 
     files = []
@@ -88,17 +90,23 @@ def main(argv=None) -> int:
         if not os.path.exists(path):
             report["results"].append({"file": path, "missing": True})
             continue
+        folder, name = os.path.dirname(path), os.path.basename(path)
+        if not args.force and aakash.already_stripped(folder, name, args.mode):
+            report["results"].append({"file": name, "skipped": "already " +
+                                      str(aakash.sanitized_level(folder, name))})
+            continue
         ext = os.path.splitext(path)[1].lower()
         try:
             if ext in (".mp4", ".mkv", ".webm"):
                 res = sanitize_video(path, args.mode == "visual", args.crf)
             elif ext == ".pdf":
-                res = aakash.pdf_sanitize(path)
+                res = aakash.pdf_sanitize(path, visual=args.mode == "visual")
             elif ext in (".html", ".htm"):
-                res = scrub_html(path)
+                res = aakash.html_sanitize(path, visual=args.mode == "visual")
             else:
                 continue
             res["bytes"] = os.path.getsize(path)
+            aakash.mark_sanitized(folder, name, args.mode)
             report["results"].append(res)
             print(f"  ~ {os.path.basename(path)}")
         except Exception as exc:

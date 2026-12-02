@@ -28,12 +28,15 @@ def main(argv=None) -> int:
     practice = state.load("practice") or {}
     sanitize = state.load("sanitize") or {}
 
-    rows, per_mode, per_kind = [], Counter(), Counter()
+    rows, per_mode, per_kind, seen = [], Counter(), Counter(), set()
     total_bytes = 0
 
     for entry in manifest.get("entries", []):
         for kind, key in (("video", "videos"), ("ebook", "ebooks")):
             for item in entry.get(key) or []:
+                if not item.get("file") or item["file"] in seen:
+                    continue
+                seen.add(item["file"])
                 size = item.get("bytes") or 0
                 total_bytes += size
                 per_mode[entry["mode"]] += size
@@ -44,6 +47,9 @@ def main(argv=None) -> int:
                              "yes" if item.get("decrypted") else ""])
 
     for entry in practice.get("entries", []):
+        if not entry.get("file") or entry["file"] in seen:
+            continue
+        seen.add(entry["file"])
         size = entry.get("bytes") or 0
         total_bytes += size
         per_mode[entry["mode"]] += size
@@ -64,7 +70,8 @@ def main(argv=None) -> int:
     }
     state.save("report", report)
 
-    aakash.show_table(rows[:400], ["mode", "subject", "chapter", "kind", "file", "size", "info", ""])
+    aakash.show_table(rows[:400], ["mode", "subject", "chapter", "kind", "file", "size", "info", ""],
+                      align="lllllrl")
     print(f"\n{len(rows)} files · {aakash.human(total_bytes)} total")
     for kind, size in per_kind.items():
         print(f"  {kind}: {aakash.human(size)}")

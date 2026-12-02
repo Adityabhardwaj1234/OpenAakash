@@ -14,12 +14,33 @@
       "tag": "Olympiad",
       "duration": 417,
       "file": "example-clone/9-Basic/physics/videos/ch04-sound-waves-characteristics-and-applications/57-numericals-based-on-relation-between-wave-velocity-v-frequency-n-and-wavelength-.mp4",
-      "bytes": 38257364,
-      "sha256": "c18e947dec91e8b60c6c880a15a558835d5c103065a959a4199422577af3e70a",
+      "bytes": 38536962,
+      "sha256": "98e57eee2d385771897e86fe292c26e8be7d3c130d67a090d610b3732f7ca4be",
       "resolution": "1920x1080",
       "containerSeconds": 417.99,
       "skipped": true,
-      "source": "CDN HLS (previously fetched)"
+      "source": "CDN HLS (previously fetched)",
+      "delogo_boxes": [
+        [
+          1694,
+          67,
+          195,
+          47
+        ],
+        [
+          1678,
+          121,
+          227,
+          18
+        ],
+        [
+          1761,
+          7,
+          61,
+          44
+        ]
+      ],
+      "stripped": "visual"
     },
     {
       "id": 129879,
@@ -27,12 +48,33 @@
       "tag": "Olympiad",
       "duration": 359,
       "file": "example-clone/9-Basic/physics/videos/ch04-sound-waves-characteristics-and-applications/58-numericals-based-on-speed-of-sound.mp4",
-      "bytes": 32329914,
-      "sha256": "10542659324fc16f4b5801f3ff976cafa6ecc705b4fd0c0f12680c00b69d6928",
+      "bytes": 32222185,
+      "sha256": "d13eea753f0dd1395674242d0b4e361e60691bb6e7d8786fdee8596fdabfa107",
       "resolution": "1920x1080",
       "containerSeconds": 359.15,
       "skipped": true,
-      "source": "CDN HLS (previously fetched)"
+      "source": "CDN HLS (previously fetched)",
+      "delogo_boxes": [
+        [
+          1694,
+          67,
+          195,
+          47
+        ],
+        [
+          1678,
+          121,
+          227,
+          18
+        ],
+        [
+          1761,
+          7,
+          61,
+          44
+        ]
+      ],
+      "stripped": "visual"
     }
   ],
   "ebooks": [

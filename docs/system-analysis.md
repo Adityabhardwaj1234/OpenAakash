@@ -262,3 +262,50 @@ so a full solution copy needs no separate submission step. Practice assets witho
 So "stripping" is: PDF → drop docinfo/XMP/watermark annotations; video → remux with
 `-map_metadata -1` (lossless) and, optionally, auto-detected `delogo` (the only lossy
 step, CRF-controlled); HTML → drop footer/brand rows.
+
+---
+
+## 10. Overlay geometry (the numbers `--strip visual` uses)
+
+The video overlay is a fixed graphic in the **top-right corner**: a small logo above a
+copyright line. It is identical in every frame of every video, which is what makes it
+detectable: sample ~4 frames from 2-3 different videos, keep pixels that stay bright in
+*all* of them, restrict to the four corner bands, and cluster rows/columns into boxes.
+
+| measurement (1080p source) | value |
+|---|---|
+| logo box | `x=1761 y=7 w=61 h=44` |
+| copyright line | `x=1678 y=121 w=227 h=18` |
+| merged delogo boxes | `96x44+1120+2` and `153x50+1113+43` at 720p |
+| effect of removal | edge energy inside the boxes 20.4 / 53.6 → 0.6 / 1.5; rest of the frame differs by 0.01% |
+
+Re-encode settings: `libx264 -preset veryfast -crf 20 -pix_fmt yuv420p`, audio copied,
+`-map_metadata -1`. Measured 0.35x realtime for 720p (0.82x with `-preset slow`), which is
+the only lossy step in the whole pipeline. Detection results are cached in
+`<leaf>/.overlay.json` and per-file strip state in `<leaf>/.sanitized.json` so nothing is
+ever encoded twice.
+
+## 11. Login payload, exactly
+
+PSID and mobile use the **same** endpoint but not the same body. Sending `country_code`
+with a PSID makes the handler answer `500 {"data":null,"message":"Something went wrong!"}`;
+sending an 11-character PSID into the mobile-length field truncates it and yields
+`400 … seems to be incorrect`. Working bodies:
+
+```json
+{"psid_or_mobile":"00014243774","password":"…","profile":"student"}                    // PSID
+{"psid_or_mobile":"9015943385","password":"…","country_code":"+91","profile":"student"} // mobile
+```
+
+Headers: `content-type: application/json` **and** `x-client-id: a6fbf1d2-…`. Without
+`x-client-id` the same body returns 500. The response carries `access_token`,
+`refresh_token`, `web_session_key`/`web_session_value` (the `SSESS…` cookie) and
+`aakash_login_value`; the client stores the cookie itself so the token is enough.
+
+## 12. Portability notes
+
+Windows consoles default to cp1252, so the tool forces UTF-8 on stdout/stderr, enables
+VT100 sequences through `SetConsoleMode` when available, and falls back to ASCII glyphs
+otherwise. Folder picking uses tkinter when a display exists and falls back to a typed
+path. `--diagnose` reports ffmpeg/pikepdf/reportlab/numpy availability and then really
+downloads one asset of each kind, so "it downloaded nothing" is answerable in one command.
