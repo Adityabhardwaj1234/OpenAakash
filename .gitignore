@@ -43,3 +43,4 @@ re/reader/
 Thumbs.db
 __pycache__/
 *.pyc
+.t/

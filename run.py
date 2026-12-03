@@ -216,7 +216,7 @@ def main(argv=None):
     ap.add_argument("--kinds", default="video,ebook,practice")
     ap.add_argument("--max-height", type=int, default=0)
     ap.add_argument("--max-minutes", type=int, default=0)
-    ap.add_argument("--strip", choices=("none", "metadata", "visual"), default="metadata")
+    ap.add_argument("--strip", choices=("none", "metadata", "visual"), default="visual")
     ap.add_argument("--formats", default="html,pdf")
     ap.add_argument("--parallel", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0, help="max assets of each kind per chapter")

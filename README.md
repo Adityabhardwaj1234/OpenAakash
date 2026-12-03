@@ -20,6 +20,7 @@ python -m pip install pikepdf reportlab numpy pillow    # optional extras
 cp .env.example .env      # then put your PSID and password in .env
 
 python aakash.py --diagnose     # what this machine can do + a real one-asset trial
+python aakash.py --install-ffmpeg   # only if the diagnostics say ffmpeg is missing
 python aakash.py                # numbered wizard: modes → subjects → chapters → options
 ```
 
@@ -72,7 +73,7 @@ for sanitize/report, then a sha256 verify. State lands in `pipeline/state/` at e
 |---|---|---|---|
 | `none` | as served | as served | as served |
 | `metadata` | metadata remuxed away (lossless) | docinfo + XMP gone | comments gone |
-| `visual` | + burnt-in overlay blurred (`delogo`) | + `/Artifact /Subtype /Watermark` logo removed | + branding footer gone |
+| `visual` (default) | + burnt-in overlay blurred (`delogo`) | + `/Artifact /Subtype /Watermark` logo removed | + branding footer gone |
 
 Measured, not assumed: the video overlay is a constant top-right box (detected by
 comparing frames across clips), and removing it takes the edge energy inside that box

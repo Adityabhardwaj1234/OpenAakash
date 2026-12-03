@@ -1271,21 +1271,114 @@ def preflight(kinds=("video", "ebook", "practice")):
                         "`python -m pip install reportlab`")
     for w in warnings:
         print(C.yellow("  ! " + w))
+    if "video" in kinds and not d["ffmpeg"] and sys.stdin.isatty():
+        if ask_yes("  fetch ffmpeg automatically now", True):
+            if not install_ffmpeg(print):
+                print(C.red("  could not install ffmpeg automatically"))
+            else:
+                DEPS.clear()
+                check_deps()
     return warnings
 
 
-def find_ffmpeg():
-    candidates = [os.environ.get("FFMPEG"), shutil.which("ffmpeg"), shutil.which("ffmpeg.exe"),
-                  os.path.join(os.path.dirname(os.path.abspath(__file__)), "node_modules",
-                               "ffmpeg-static", "ffmpeg.exe" if os.name == "nt" else "ffmpeg")]
-    for c in candidates:
-        if c and os.path.exists(c):
-            return c
-    raise RuntimeError("ffmpeg not found — put it on PATH or set FFMPEG=/path/to/ffmpeg")
+_FFMPEG = {"path": None}
+
+
+def _ffmpeg_candidates():
+    here = os.path.dirname(os.path.abspath(__file__))
+    home = os.path.join(os.path.expanduser("~"), ".aakash", "bin")
+    names = ("ffmpeg.exe", "ffmpeg") if os.name == "nt" else ("ffmpeg", "ffmpeg.exe")
+    out = [os.environ.get("FFMPEG"), shutil.which("ffmpeg"), shutil.which("ffmpeg.exe")]
+    out += [os.path.join(here, "node_modules", "ffmpeg-static", n) for n in names]
+    out += [os.path.join(home, n) for n in names]
+    try:                                        # pip install imageio-ffmpeg
+        import imageio_ffmpeg
+        out.append(imageio_ffmpeg.get_ffmpeg_exe())
+    except Exception:
+        pass
+    out += ["/usr/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/opt/homebrew/bin/ffmpeg",
+            "/snap/bin/ffmpeg", r"C:\ffmpeg\bin\ffmpeg.exe",
+            r"C:\Program Files\ffmpeg\bin\ffmpeg.exe"]
+    for base in (os.environ.get("LOCALAPPDATA"), os.environ.get("ProgramData"),
+                 os.environ.get("USERPROFILE")):
+        if base:
+            out += [os.path.join(base, "Microsoft", "WinGet", "Links", "ffmpeg.exe"),
+                    os.path.join(base, "scoop", "shims", "ffmpeg.exe"),
+                    os.path.join(base, "chocolatey", "bin", "ffmpeg.exe")]
+    return [c for c in out if c]
+
+
+def find_ffmpeg(required=False):
+    """Locate ffmpeg: env var, PATH, bundled node_modules, imageio-ffmpeg, common dirs."""
+    if _FFMPEG["path"] and os.path.exists(_FFMPEG["path"]):
+        return _FFMPEG["path"]
+    for candidate in _ffmpeg_candidates():
+        if candidate and os.path.exists(candidate):
+            _FFMPEG["path"] = candidate
+            return candidate
+    if required:
+        raise RuntimeError("ffmpeg not found — run `python aakash.py --install-ffmpeg`, "
+                           "install ffmpeg, or set FFMPEG=/path/to/ffmpeg")
+    return None
+
+
+def install_ffmpeg(log=print):
+    """
+    Put a working ffmpeg on this machine without asking the user to read instructions.
+
+    Tries, in order: the imageio-ffmpeg wheel (small, bundles a real binary for every
+    platform), then a static Windows build unpacked into ~/.aakash/bin. Returns the path
+    or None.
+    """
+    found = find_ffmpeg()
+    if found:
+        return found
+    log("  ffmpeg is missing — fetching a static build (one time, ~25 MB)")
+    try:
+        proc = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet",
+                               "--disable-pip-version-check", "imageio-ffmpeg"],
+                              capture_output=True, text=True, timeout=600)
+        if proc.returncode == 0:
+            import importlib
+            import imageio_ffmpeg
+            importlib.reload(imageio_ffmpeg)
+            exe = imageio_ffmpeg.get_ffmpeg_exe()
+            if exe and os.path.exists(exe):
+                _FFMPEG["path"] = exe
+                log(f"  ffmpeg ready: {exe}")
+                return exe
+    except Exception as exc:
+        log(f"  pip route failed: {exc}")
+
+    if os.name == "nt":
+        try:
+            import urllib.request
+            import zipfile
+            target = os.path.join(os.path.expanduser("~"), ".aakash", "bin")
+            os.makedirs(target, exist_ok=True)
+            url = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+            zip_path = os.path.join(target, "ffmpeg.zip")
+            urllib.request.urlretrieve(url, zip_path)
+            with zipfile.ZipFile(zip_path) as archive:
+                for member in archive.namelist():
+                    if member.endswith("/bin/ffmpeg.exe"):
+                        with archive.open(member) as src,                                 open(os.path.join(target, "ffmpeg.exe"), "wb") as dst:
+                            dst.write(src.read())
+                        break
+            os.remove(zip_path)
+            exe = os.path.join(target, "ffmpeg.exe")
+            if os.path.exists(exe):
+                _FFMPEG["path"] = exe
+                log(f"  ffmpeg ready: {exe}")
+                return exe
+        except Exception as exc:
+            log(f"  download route failed: {exc}")
+    return None
 
 
 def ffmpeg(args):
-    proc = subprocess.run([find_ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", *args],
+    proc = subprocess.run([find_ffmpeg(required=True), "-hide_banner", "-loglevel", "error",
+                           "-y", *args],
                           capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg failed: {(proc.stderr or '')[-500:]}")
@@ -1299,6 +1392,25 @@ def remux_mp4(playlist, target, strip_metadata=True):
     args += ["-f", "mp4", target + ".part"]
     ffmpeg(args)
     os.replace(target + ".part", target)
+
+
+def looks_valid(path, kind):
+    """Cheap sanity check: a file that is 0 bytes or has the wrong magic is a dud."""
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        return False, "missing"
+    if size < 4096:
+        return False, f"only {size} bytes"
+    with open(path, "rb") as fh:
+        head = fh.read(64)
+    if kind == "ebook":
+        if not head.startswith(b"%PDF"):
+            return False, "not a PDF"
+    elif kind == "video":
+        if b"ftyp" not in head[:32]:
+            return False, "not an MP4"
+    return True, ""
 
 
 def pdf_decrypt(path, password):
@@ -1529,7 +1641,15 @@ def detect_logo_box(paths, samples=4, workdir=SAMPLE_WORKDIR):
         if score > best:
             band, best = c, score
     if not band or best < 200:
-        return []
+        # Nothing conclusive: fall back to the geometry measured across the library
+        # rather than leaving the overlay in place.
+        probe = video_probe(paths[0]) if paths else {}
+        try:
+            w, h = (int(x) for x in str(probe.get("resolution") or "1920x1080").split("x"))
+        except ValueError:
+            w, h = 1920, 1080
+        return [(int(w * 0.875), int(h * 0.004), int(w * 0.075), int(h * 0.062)),
+                (int(w * 0.870), int(h * 0.060), int(w * 0.120), int(h * 0.070))]
 
     x0, y0, x1, y1 = band
     patch = persistent[y0:y1, x0:x1]
@@ -1604,6 +1724,39 @@ def delogo_mp4(source, target, boxes, crf=20):
             "-pix_fmt", "yuv420p", "-c:a", "copy", "-map_metadata", "-1",
             "-movflags", "+faststart", "-f", "mp4", target + ".part"])
     os.replace(target + ".part", target)
+
+
+def overlay_changed(source, cleaned, boxes, at=None):
+    """True when the pixels inside `boxes` actually differ between the two files."""
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        return True                       # cannot check, assume it worked
+    work = os.path.join(SAMPLE_WORKDIR, "check")
+    os.makedirs(work, exist_ok=True)
+    frames = []
+    for index, path in enumerate((source, cleaned)):
+        stamp = at if at is not None else max(1.0, (video_probe(source).get("seconds") or 10) / 3)
+        out = os.path.join(work, f"cmp_{index}.png")
+        try:
+            ffmpeg(["-ss", f"{stamp:.1f}", "-i", path, "-frames:v", "1", out])
+            frames.append(np.asarray(Image.open(out).convert("L"), dtype=np.int16))
+            os.remove(out)
+        except Exception:
+            shutil.rmtree(work, ignore_errors=True)
+            return True
+    if len(frames) != 2:
+        return True
+    before, after = frames
+    total = 0.0
+    for x, y, w, h in boxes:
+        patch_b = before[max(0, y):y + h, max(0, x):x + w]
+        patch_a = after[max(0, y):y + h, max(0, x):x + w]
+        if patch_b.size and patch_a.shape == patch_b.shape:
+            total += float(np.abs(patch_b - patch_a).mean())
+    shutil.rmtree(work, ignore_errors=True)
+    return total > 1.0
 
 
 # --------------------------------------------------------------------------- #
@@ -1880,7 +2033,7 @@ class Options:
     max_video_seconds: int = 0
     video_concurrency: int = 2
     segment_concurrency: int = 8
-    strip: str = "metadata"          # none | metadata | visual
+    strip: str = "visual"            # none | metadata | visual (default: no watermark)
     strip_html: bool = True
     decrypt_ebooks: bool = True
     practice_formats: tuple = ("html", "pdf")
@@ -1911,10 +2064,21 @@ class Downloader:
             raise ValueError("output folder must not be inside .git")
 
     # -- paths -------------------------------------------------------------
-    def dirs(self, pkg, subject, chapter):
+    KIND_DIRS = {"video": "videos", "ebook": "ebooks", "practice": "practice"}
+
+    def dirs(self, pkg, subject, chapter, only_selected=True):
+        """Leaf folders for the kinds that were actually asked for.
+
+        Asking for eBooks must not leave empty `videos/` and `practice/` folders behind,
+        so only the selected kinds are returned (and thus created).
+        """
         ch = f"ch{int(chapter['sequence']):02d}-{slug(chapter['name'], 60)}"
         base = os.path.join(self.opt.out_dir, slug(pkg.dir, 40), slug(subject.dir, 40))
-        out = {k: os.path.join(base, k, ch) for k in ("videos", "ebooks", "practice")}
+        kinds = [self.KIND_DIRS[k] for k in ("video", "ebook", "practice")
+                 if not only_selected or k in self.opt.kinds]
+        out = {k: os.path.join(base, k, ch) for k in kinds}
+        if os.environ.get("AAKASH_DEBUG"):
+            print(f"[dbg] dirs kinds={self.opt.kinds} -> {list(out)}")
         for path in out.values():
             if not inside(self.opt.out_dir, path):      # nothing ever escapes --out
                 raise ValueError(f"refusing to write outside {self.opt.out_dir}: {path}")
@@ -2000,6 +2164,15 @@ class Downloader:
         return {"package": pkg, "subject": subject, "chapters": list(chapters), "items": items}
 
     @staticmethod
+    def estimate_seconds(items, strip):
+        """Rough wall-clock: download at ~1.5 MB/s plus 0.35x realtime when re-encoding."""
+        mb = Downloader.estimate_bytes(items) / (1024 * 1024)
+        seconds = mb / 1.5
+        if strip == "visual":
+            seconds += sum(it.get("seconds") or 0 for it in items if it["kind"] == "video") / 0.35
+        return int(seconds)
+
+    @staticmethod
     def estimate_bytes(items):
         """Rough: 720p HLS ~0.17 MB/s of video, 1080p ~0.26 MB/s, eBook ~0.65 MB/page,
         practice ~12 KB/question. Within about ±20% of what actually lands."""
@@ -2031,6 +2204,7 @@ class Downloader:
                     "resolution": probe.get("resolution"), "skipped": True,
                     "sha256": _sha256(target)}
 
+        find_ffmpeg(required=True)          # fail before spending bandwidth on segments
         meta = self.client.video_descriptor(pkg, subject, int(chapter["id"]), int(asset["id"]))
         variants = Hls.variants(self.client, meta["hls"])
         if self.opt.max_height:
@@ -2048,6 +2222,17 @@ class Downloader:
             on_segment=lambda d, t: progress.note(f"{os.path.basename(target)} seg {d}/{t}"))
 
         remux_mp4(playlist, target, strip_metadata=self.opt.strip != "none")
+        okay, why = looks_valid(target, "video")
+        if not okay:                       # a truncated mux: fetch it again, once
+            self.log(C.yellow(f"    {os.path.basename(target)} looks broken ({why}) — retrying"))
+            shutil.rmtree(work, ignore_errors=True)
+            playlist, nseg = Hls.download(
+                self.client, chosen, int(asset["id"]), meta["auth_token"], work,
+                concurrency=self.opt.segment_concurrency, on_bytes=progress.add_bytes)
+            remux_mp4(playlist, target, strip_metadata=self.opt.strip != "none")
+            okay, why = looks_valid(target, "video")
+            if not okay:
+                raise RuntimeError(f"downloaded file is not playable ({why})")
         if self.opt.strip == "metadata":
             mark_sanitized(folder, os.path.basename(target), "metadata")
         entry = {"id": asset["id"], "title": title, "tag": asset.get("tag"), "file": target,
@@ -2070,7 +2255,11 @@ class Downloader:
                             os.remove(junk)
                     entry["delogo_failed"] = str(exc)[:200]
                 else:
+                    changed = overlay_changed(target, target + ".clean.mp4", boxes)
                     os.replace(target + ".clean.mp4", target)
+                    if not changed:
+                        self.log(C.yellow("    warning: the overlay area looks unchanged — "
+                                          "check --strip visual on this file"))
                     entry["delogo_boxes"] = [list(b) for b in boxes]
                     entry["bytes"] = os.path.getsize(target)
                     entry["sha256"] = _sha256(target)
@@ -2115,6 +2304,15 @@ class Downloader:
 
         progress.note(os.path.basename(target))
         size = self.client.http.stream_to(meta["url"], target, on_progress=progress.add_bytes)
+        okay, why = looks_valid(target, "ebook")
+        if not okay:                       # blank/short body: retry once from scratch
+            self.log(C.yellow(f"    {os.path.basename(target)} looks broken ({why}) — retrying"))
+            if os.path.exists(target):
+                os.remove(target)
+            size = self.client.http.stream_to(meta["url"], target, on_progress=progress.add_bytes)
+            okay, why = looks_valid(target, "ebook")
+            if not okay:
+                raise RuntimeError(f"downloaded eBook is not a PDF ({why})")
         decrypted = pdf_decrypt(target, password) if self.opt.decrypt_ebooks else False
         if self.opt.strip != "none":
             pdf_sanitize(target, visual=self.opt.strip == "visual")
@@ -2268,8 +2466,11 @@ class Downloader:
         if not wrote_any:
             self.log(C.yellow("  nothing written for this chapter (see the messages above)"))
             return manifest
-        for kind, d in self.dirs(pkg, subject, chapter).items():
-            self._write_manifest(d, manifest, kind.rstrip("s") if kind != "practice" else "practice")
+        per_kind = {"videos": "video", "ebooks": "ebook", "practice": "practice"}
+        for dirname, d in self.dirs(pkg, subject, chapter).items():
+            if not any(item.get("file") or item.get("files") for item in manifest[dirname]):
+                continue                       # no files of this kind: create nothing
+            self._write_manifest(d, manifest, per_kind.get(dirname))
         has_file = lambda item: bool(item.get("file")) and not item.get("error")
         self.results.append({
             "mode": pkg.dir, "subject": subject.dir,
@@ -2398,10 +2599,11 @@ class ConsoleApp:
         return False
 
     def step_options(self):
+        """Ask only what applies: no quality menu when no videos were chosen, etc."""
         o = self.options
-        print(f"\n{C.bold('Download options')}")
+        print("")
+        print(C.bold("Download options"))
 
-        # output folder — native chooser first
         chosen = pick_folder(o.out_dir)
         if chosen:
             o.out_dir = chosen
@@ -2409,39 +2611,46 @@ class ConsoleApp:
         else:
             o.out_dir = ask("Output folder", o.out_dir)
 
-        idx = menu("What to download", [["videos"], ["eBooks"], ["practice papers"]],
-                   ["kind"], prompt="Kinds", default="1-3")
-        kinds = [("video", "ebook", "practice")[i] for i in idx]
-        o.kinds = tuple(kinds)
+        while True:
+            idx = menu("What to download", [["videos"], ["eBooks"], ["practice papers"]],
+                       ["kind"], prompt="Kinds", default="1-3")
+            picks = {("video", "ebook", "practice")[i] for i in idx}
+            if picks:
+                o.kinds = tuple(k for k in ("video", "ebook", "practice") if k in picks)
+                break
+            print(C.yellow("  pick at least one kind"))
 
-        idx = menu("Video quality (cap; the ladder above it is ignored)",
-                   [["240p"], ["480p"], ["720p"], ["1080p"], ["best available"]],
-                   ["quality"], extra=(("none", "no"),),
-                   prompt="Quality", default="5")
-        o.max_height = [240, 480, 720, 1080, 0][idx[0]] if idx else 0
+        if "video" in o.kinds:
+            idx = menu("Video quality (cap; anything above it is ignored)",
+                       [["240p"], ["480p"], ["720p"], ["1080p"], ["best available"]],
+                       ["quality"], extra=(), prompt="Quality", default="5")
+            o.max_height = [240, 480, 720, 1080, 0][idx[0]] if idx else 0
 
         idx = menu("Watermarks & metadata",
                    [["none", "keep everything as served"],
-                    ["metadata", "strip metadata only (lossless)"],
-                    ["visual", "strip metadata + burnt-in overlay (re-encodes video)"]],
-                   ["level", "what it does"], extra=(("none", "no"),),
-                   prompt="Strip level", default="2", multi=False)
-        o.strip = ["none", "metadata", "visual"][idx[0]] if idx else "metadata"
+                    ["metadata", "metadata only (lossless, watermark stays)"],
+                    ["visual", "metadata + remove watermarks (re-encodes video)"]],
+                   ["level", "what it does"], extra=(), prompt="Strip level", default="3",
+                   multi=False)
+        o.strip = ["none", "metadata", "visual"][idx[0]] if idx else "visual"
 
-        o.decrypt_ebooks = ask_yes("Remove the eBook PDF password", o.decrypt_ebooks)
-        idx = menu("Practice output", [["HTML (test-panel replica)"], ["PDF (print-ready)"],
-                                       ["both"]], ["format"], extra=(("none", "no"),),
-                   prompt="Formats", default="3")
-        chosen = {"html": set(), "pdf": set()}
-        for i in idx:
-            for fmt in {0: ("html",), 1: ("pdf",), 2: ("html", "pdf")}[i]:
-                chosen[fmt].add(fmt)
-        o.practice_formats = tuple(f for f in ("html", "pdf") if chosen[f])
+        if "ebook" in o.kinds:
+            o.decrypt_ebooks = ask_yes("Remove the eBook PDF password", o.decrypt_ebooks)
 
-        raw = re.sub(r"\D", "", ask("Parallel video downloads", str(o.video_concurrency)))
-        o.video_concurrency = max(1, min(8, int(raw or 2)))
-        raw = re.sub(r"\D", "", ask("Skip videos longer than N minutes (0 keeps all)", "0"))
-        o.max_video_seconds = int(raw or 0) * 60
+        if "practice" in o.kinds:
+            idx = menu("Practice output", [["HTML (test-panel replica)"],
+                                           ["PDF (print-ready)"], ["both"]],
+                       ["format"], extra=(), prompt="Formats", default="3")
+            wanted = set()
+            for i in idx:
+                wanted.update({0: ("html",), 1: ("pdf",), 2: ("html", "pdf")}[i])
+            o.practice_formats = tuple(f for f in ("html", "pdf") if f in wanted)
+
+        if "video" in o.kinds:
+            raw = re.sub(r"\D", "", ask("Parallel video downloads", str(o.video_concurrency)))
+            o.video_concurrency = max(1, min(8, int(raw or 2)))
+            raw = re.sub(r"\D", "", ask("Skip videos longer than N minutes (0 keeps all)", "0"))
+            o.max_video_seconds = int(raw or 0) * 60
 
     # -- planning ----------------------------------------------------------
     def build_plan(self):
@@ -2483,6 +2692,12 @@ class ConsoleApp:
                     f"quality={str(options.max_height) + 'p' if options.max_height else 'best'}  |  "
                     f"strip={options.strip}  |  decrypt={options.decrypt_ebooks}  |  "
                     f"formats={','.join(options.practice_formats) or 'none'}"))
+        items = [i for p in plans for i in p["items"]]
+        eta = Downloader.estimate_seconds(items, options.strip)
+        note = ""
+        if options.strip == "visual" and any(i["kind"] == "video" for i in items):
+            note = "  (overlay removal re-encodes video: CPU-bound)"
+        print(C.dim(f"  rough time ~{hms(eta)}{note}"))
         print(C.dim(f"  output={os.path.abspath(options.out_dir)}"))
 
     # -- run ---------------------------------------------------------------
@@ -2714,7 +2929,7 @@ def cli(argv=None):
     ap.add_argument("--kinds", default="video,ebook,practice")
     ap.add_argument("--max-height", type=int, default=0)
     ap.add_argument("--max-minutes", type=int, default=0, help="skip videos longer than this")
-    ap.add_argument("--strip", choices=("none", "metadata", "visual"), default="metadata")
+    ap.add_argument("--strip", choices=("none", "metadata", "visual"), default="visual")
     ap.add_argument("--no-strip-html", dest="strip_html", action="store_false",
                     help="keep comments/branding in practice HTML")
     ap.add_argument("--browse", action="store_true",
@@ -2723,6 +2938,8 @@ def cli(argv=None):
                     help="re-hash existing files against their manifest")
     ap.add_argument("--selftest", action="store_true",
                     help="run the offline self-checks and exit")
+    ap.add_argument("--install-ffmpeg", action="store_true",
+                    help="fetch a static ffmpeg into ~/.aakash/bin and exit")
     ap.add_argument("--diagnose", action="store_true",
                     help="check the environment and download one asset of each kind")
     ap.add_argument("--parallel", type=int, default=2, help="videos downloaded at once")
@@ -2739,6 +2956,10 @@ def cli(argv=None):
 
     if args.selftest:
         return selftest()
+    if args.install_ffmpeg:
+        found = install_ffmpeg(print)
+        print(f"  ffmpeg: {found}" if found else C.red("  could not install ffmpeg"))
+        return 0 if found else 1
     if args.diagnose:
         return diagnose()
 
@@ -2850,8 +3071,9 @@ def cli(argv=None):
         if args.kinds:
             print(C.dim(f"    --kinds {args.kinds} — include video,ebook,practice as needed"))
         print(C.dim("    try: python aakash.py --package 9-basic --subject physics --chapter 4 -y"))
+    eta = Downloader.estimate_seconds([i for p in plans for i in p["items"]], args.strip)
     print(f"{C.bold(str(n_items))} assets  |  {len(plans)} chapter(s)  |  "
-          f"estimated {C.green(human(total))}")
+          f"estimated {C.green(human(total))}  |  rough time ~{hms(eta)}")
     if args.dry_run:
         for p in plans:
             print(f"  {p['package'].dir}/{p['subject'].dir}: {len(p['chapters'])} ch, "

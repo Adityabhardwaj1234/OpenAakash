@@ -18,8 +18,11 @@ layout, so a library cloned by one is resumable by the other.
 python -m pip install pikepdf reportlab numpy pillow     # everything optional except ffmpeg
 ```
 
-* **ffmpeg** — needed for every video. Found via `FFMPEG=…`, then `PATH`, then
-  `node_modules/ffmpeg-static` (`npm i` in the repo puts it there).
+* **ffmpeg** — needed for every video. Found via `FFMPEG=…`, `PATH`,
+  `node_modules/ffmpeg-static`, `imageio-ffmpeg`, `~/.aakash/bin` and the usual system
+  locations. If it is missing the tool offers to fetch a static build
+  (`--install-ffmpeg` does it non-interactively), and videos fail *before* any bytes are
+  downloaded rather than after.
 * **pikepdf** — eBook decryption and PDF watermark removal. Without it the PDF is still
   saved, just still locked and watermarked.
 * **reportlab** — practice PDFs. Without it you get the HTML replica only.
@@ -89,10 +92,13 @@ Options, in order:
 1. **Output folder** — the file explorer opens; type a path if it is unavailable.
 2. **Kinds** — videos / eBooks / practice (any combination, or none).
 3. **Quality cap** — 240 / 480 / 720 / 1080 / best (the ladder above the cap is ignored).
-4. **Strip level** — `none` / `metadata` / `visual` (see §5).
-5. **eBook password** — remove it or keep it.
-6. **Practice formats** — HTML, PDF, both.
-7. **Parallelism** and an optional **duration cap** (skip long videos to save space).
+4. **Strip level** — `none` / `metadata` / `visual` (default `visual`, see §5).
+5. **eBook password** — remove it or keep it (only asked when eBooks were chosen).
+6. **Practice formats** — HTML, PDF, both (only asked when practice was chosen).
+7. **Parallelism** and an optional **duration cap** (only asked when videos were chosen).
+
+Questions you skipped are not asked: choosing only eBooks goes straight from the strip
+level to the summary.
 
 Then a summary table with per-subject counts and an estimated size, and a final menu:
 start / change selection / quit. Downloads show a pip-style bar:
@@ -120,7 +126,7 @@ python aakash.py --dry-run --package 9-advanced --subject biology -y     # estim
 | `--max-height` | best | rendition cap |
 | `--max-minutes` | 0 | skip videos longer than N minutes |
 | `--limit` | 0 | keep at most N assets of each kind per chapter (trials) |
-| `--strip` | `metadata` | `none` / `metadata` / `visual` |
+| `--strip` | `visual` | `none` / `metadata` / `visual` |
 | `--no-strip-html` | off | keep comments/branding in practice HTML |
 | `--formats` | `html,pdf` | practice output |
 | `--parallel` | 2 | videos at once |
@@ -129,6 +135,7 @@ python aakash.py --dry-run --package 9-advanced --subject biology -y     # estim
 | `--verify` | off | re-hash existing files against their manifest |
 | `--browse` | off | pick the output folder in the file explorer |
 | `--out` | `library` | output root |
+| `--install-ffmpeg` | off | fetch a static ffmpeg into `~/.aakash/bin` |
 | `--diagnose` | off | environment table + one-asset trial |
 | `--selftest` | off | 19 offline checks (no network) |
 
@@ -212,6 +219,9 @@ the rest of the frame stays pixel-identical.
                                                   /.sanitized.json        (per-file strip level)
 ```
 
+Only the kinds you asked for get folders — cloning eBooks alone leaves no empty
+`videos/` or `practice/` behind, and a folder is created only once it holds a file.
+
 Each leaf has its **own** `manifest.json` (only the files that live there) with ids,
 source URLs, sha256, resolutions, page counts and the per-file PDF password, plus
 `.sanitized.json` recording what was stripped. Multi-track olympiad subjects get a
@@ -235,7 +245,9 @@ suffix (`physics`, `physics-injso`) so nothing collides.
 
 | symptom | cause / fix |
 |---|---|
-| folders contain only `manifest.json` | nothing was written — run `--diagnose`; usually ffmpeg missing, or a duration cap (`--max-minutes`) filtered every video |
+| no videos at all, eBooks fine | ffmpeg missing — the run says so up front; accept the offer or run `--install-ffmpeg` |
+| folders contain only `manifest.json` | nothing was written — run `--diagnose`; usually a duration cap (`--max-minutes`) filtered every video |
+| a file is blank / 0 bytes | it is re-fetched automatically once and then reported as failed instead of being kept |
 | `login failed: … incorrect` | wrong credential, or the account needs an OTP: use `run.py --browser-login` once |
 | `401 Invalid Session ID` mid-run | token expired; the client re-logins by itself when it has the password |
 | `ffmpeg not found` | install ffmpeg, `npm i` for ffmpeg-static, or set `FFMPEG=` |
